@@ -1,0 +1,6 @@
+name: BurFinal
+version: '${version}'
+main: io.github.azenenen.burfinal.BurFinalPlugin
+bootstrapper: io.github.azenenen.burfinal.bootstrap.BurFinalBootstrap
+api-version: '1.21.11'
+description: Boss encounters and world generation. This version only contains the proof of concept for world generation.

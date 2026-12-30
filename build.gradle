@@ -1,0 +1,57 @@
+import java.time.Duration
+
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    compileOnly "io.papermc.paper:paper-api:${paperApiVersion}"
+
+    testImplementation platform("org.junit:junit-bom:${junitVersion}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation "io.papermc.paper:paper-api:${paperApiVersion}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Minecraft 1.21.11 servers run on Java 21 or newer.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-Xlint:all,-processing,-classfile')
+}
+
+processResources {
+    def properties = [version: project.version]
+    inputs.properties(properties)
+    filteringCharset = 'UTF-8'
+    filesMatching('paper-plugin.yml') {
+        expand(properties)
+    }
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+test {
+    useJUnitPlatform()
+    // The tests also look into the finished JAR, because Paper reads the datapack from there.
+    def pluginJar = tasks.named('jar').flatMap { it.archiveFile }
+    inputs.file(pluginJar).withPropertyName('pluginJar').withPathSensitivity(PathSensitivity.NONE)
+    jvmArgumentProviders.add({ ["-Dburfinal.jar=${pluginJar.get().asFile}".toString()] } as CommandLineArgumentProvider)
+    systemProperty 'junit.jupiter.execution.timeout.default', '30s'
+    timeout = Duration.ofMinutes(2)
+    testLogging {
+        events 'failed', 'skipped'
+        exceptionFormat = 'full'
+    }
+}
