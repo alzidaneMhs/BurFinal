@@ -1,0 +1,14 @@
+id: burfinal:floating_end_bastion
+name: "Floating End Bastion"
+dimension: END
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:astral_shard_archipelago, burfinal:gravity_broken_islands, burfinal:voidfall_cliffs]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It came up from below."
+loot-profile: burfinal:war_epic

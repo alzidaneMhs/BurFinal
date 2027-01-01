@@ -1,0 +1,5 @@
+# The books of BurEnchant in chests of common structures. How often: loot.enchantment-books in config.yml.
+id: burfinal:books_common
+entries:
+  - {item: burenchant:random, weight: 6, rarity: COMMON}
+  - {item: burenchant:random, weight: 2, rarity: RARE}

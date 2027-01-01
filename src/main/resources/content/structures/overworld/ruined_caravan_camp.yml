@@ -1,0 +1,14 @@
+id: burfinal:ruined_caravan_camp
+name: "Ruined Caravan Camp"
+dimension: OVERWORLD
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:golden_prairie_waves, burfinal:redstone_badlands, burfinal:petrified_colossus_fields, burfinal:windcarved_needles, burfinal:ancient_impact_basin]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The wheels are broken, and the wares were never delivered."
+loot-profile: burfinal:camp_common

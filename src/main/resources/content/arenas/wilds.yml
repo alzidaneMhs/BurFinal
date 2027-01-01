@@ -1,0 +1,7 @@
+# Around bosses that roam through a biome or come with an event. Running far away is allowed.
+id: burfinal:wilds
+margin: 44
+above: 36
+below: 24
+edge: LEAVE
+edge-after: 15s

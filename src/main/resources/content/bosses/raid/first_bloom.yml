@@ -1,0 +1,70 @@
+# The First Bloom, flower of the First Spring
+id: burfinal:first_bloom
+name: The First Bloom
+display-name: "<#6BBF3B><bold>The First Bloom"
+title: Flower of the First Spring
+category: RAID_BOSS
+entity:
+  type: EVOKER
+  scale: 1.9
+  width: 1.1
+  height: 3.7
+  equipment: {head: pink_petals}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1, movement-speed: 0.26, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {FIRE: -0.3, MAGIC: 0.2}
+  factors: {burpath:nether: 1.15}
+visual: {mode: HYBRID, model: burfinal:first_bloom, fallback: VANILLA, with-pack: burfinal:first_bloom_pack}
+ai: {profile: CASTER}
+skills:
+  - first_bloom/petal_storm
+  - first_bloom/pollen
+  - first_bloom/seeds
+  - first_bloom/bees_of_paradise
+  - first_bloom/second_spring
+  - first_bloom/living_hedge
+  - first_bloom/full_bloom
+phases:
+  - id: bud
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [first_bloom/petal_storm, first_bloom/pollen, first_bloom/seeds, first_bloom/bees_of_paradise]
+  - id: blossom
+    trigger: {type: HEALTH_PERCENT, value: 66}
+    transition: 2s
+    skills:
+      - first_bloom/petal_storm
+      - first_bloom/pollen
+      - first_bloom/seeds
+      - first_bloom/bees_of_paradise
+      - first_bloom/second_spring
+      - first_bloom/living_hedge
+    modifiers: {cooldown-multiplier: 0.85}
+    actions:
+      - {type: MESSAGE, text: "<#FF9ED8>It smells of summer. Your eyelids become heavy."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: wither
+    trigger: {type: HEALTH_PERCENT, value: 30}
+    transition: 2s
+    skills:
+      - first_bloom/petal_storm
+      - first_bloom/pollen
+      - first_bloom/seeds
+      - first_bloom/bees_of_paradise
+      - first_bloom/second_spring
+      - first_bloom/living_hedge
+      - first_bloom/full_bloom
+    modifiers: {damage-multiplier: 1.3, damage-taken-multiplier: 1.15, cooldown-multiplier: 0.7}
+    bar-color: YELLOW
+    actions:
+      - {type: MESSAGE, text: "<#8A6B3B>The petals fall. Now you can see the thorns."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: GREEN, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:first_bloom}
+limit: 2
+messages:
+  appears: "<gray>In the middle of the reliquary, a bud opens for the first time in a thousand years."
+  defeated: "<gray>The Bloom closes. Somewhere, a seed begins to wait."

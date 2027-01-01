@@ -1,0 +1,12 @@
+id: burfinal:dragons_rest
+structure: burfinal:dragons_rest
+boss: burfinal:hoard_dragon
+trigger: DUNGEON_ENTRY
+entry: {marker: altar, radius: 9}
+delay: 4s
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages:
+  warning: "<red>Something very large has noticed that its hoard has visitors."
+  won: "<#FFD24A>The place is quiet. It will stay like this for a while."
+  lost: "<gray>The place falls asleep again. It will remember you."

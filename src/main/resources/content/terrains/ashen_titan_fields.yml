@@ -1,0 +1,12 @@
+id: burfinal:ashen_titan_fields
+name: "Ashen Titan Fields"
+dimension: NETHER
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Grey plains of ash with pillars of titans."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ashen_watchfort, burfinal:infernal_warcamp, burfinal:infernal_observatory, burfinal:nether_rail_terminus, burfinal:lost_expedition_station, burfinal:ghast_nest_complex, burfinal:basalt_titan_grave, burfinal:cinder_crypt, burfinal:ashen_library, burfinal:magma_reservoir, burfinal:furnace_cathedral, burfinal:broken_portal_nexus, burfinal:nether_prison_pits]

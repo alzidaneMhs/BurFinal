@@ -1,0 +1,12 @@
+id: burfinal:titans_staircase
+name: "Titan's Staircase"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Steps as high as towers. Every level is a camp site and a view point."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:cloudpiercer_tower, burfinal:giants_stair_hall, burfinal:titan_burial_ground, burfinal:fallen_hero_memorial, burfinal:royal_ruins, burfinal:lost_kings_palace]

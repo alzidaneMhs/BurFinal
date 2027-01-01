@@ -1,0 +1,293 @@
+# The storm itself, with a crown of lightning. It has no feet, only a whirlwind.
+# For players with the resource pack. Everybody else sees the item of each part. Made by tools/burgen/looks_*.py.
+id: burfinal:crown_of_the_tempest_pack
+resource-pack: {pack-id: burfinal:visuals, least-version: 2}
+parts:
+  - id: body
+    item-model: burfinal:crown_of_the_tempest/body
+    position: [0, 2.15, 0]
+    scale: [1.323, 1.323, 1.323]
+    item: minecraft:light_blue_concrete
+    without-pack:
+      position: [0, -0.207, 0]
+      scale: [1.257, 1.571, 0.926]
+  - id: head
+    parent: body
+    item-model: burfinal:crown_of_the_tempest/head
+    position: [0, 0.744, 0]
+    scale: [1.323, 1.323, 1.323]
+    item: minecraft:cyan_concrete
+    without-pack:
+      position: [0, 0.595, 0.048]
+      scale: [1.654, 1.455, 1.551]
+    looks: true
+  - id: crown
+    parent: head
+    item-model: burfinal:crown_of_the_tempest/crown
+    position: [0, 1.323, 0]
+    scale: [1.323, 1.323, 1.323]
+    item: minecraft:gold_block
+    without-pack:
+      position: [0, 0.041, 0]
+      scale: [1.488, 0.215, 1.488]
+    light: 15
+  - id: arm_left
+    parent: body
+    item-model: burfinal:crown_of_the_tempest/arm_left
+    position: [0.827, 0.331, 0]
+    rotation: [0, 0, 24]
+    scale: [1.323, 1.323, 1.323]
+    item: minecraft:light_blue_concrete
+    without-pack:
+      position: [0.083, 0.033, 0]
+      scale: [0.595, 0.496, 0.595]
+  - id: fore_left
+    parent: arm_left
+    item-model: burfinal:crown_of_the_tempest/fore_left
+    position: [0.083, -0.91, 0]
+    rotation: [-36, 0, 0]
+    scale: [1.323, 1.323, 1.323]
+    item: minecraft:light_blue_concrete
+    without-pack:
+      position: [0, -0.521, 0.012]
+      scale: [0.496, 1.009, 0.554]
+  - id: arm_right
+    parent: body
+    item-model: burfinal:crown_of_the_tempest/arm_right
+    position: [-0.827, 0.331, 0]
+    rotation: [0, 0, -24]
+    scale: [1.323, 1.323, 1.323]
+    item: minecraft:light_blue_concrete
+    without-pack:
+      position: [-0.083, 0.033, 0]
+      scale: [0.595, 0.496, 0.595]
+  - id: fore_right
+    parent: arm_right
+    item-model: burfinal:crown_of_the_tempest/fore_right
+    position: [-0.083, -0.91, 0]
+    rotation: [-36, 0, 0]
+    scale: [1.323, 1.323, 1.323]
+    item: minecraft:light_blue_concrete
+    without-pack:
+      position: [0, -0.521, 0.012]
+      scale: [0.496, 1.009, 0.554]
+  - id: whirl_1
+    parent: body
+    item-model: burfinal:crown_of_the_tempest/whirl_1
+    position: [0, -0.91, 0]
+    rotation: [5, 0, 4]
+    scale: [1.588, 1.588, 1.588]
+    item: minecraft:white_stained_glass
+    without-pack:
+      position: [0, 0, 0.794]
+      scale: [0.683, 0.331, 0.116]
+  - id: whirl_2
+    parent: body
+    item-model: burfinal:crown_of_the_tempest/whirl_2
+    position: [0, -1.373, 0]
+    rotation: [-5, 0, 4]
+    scale: [1.588, 1.588, 1.588]
+  - id: whirl_3
+    parent: body
+    item-model: burfinal:crown_of_the_tempest/whirl_3
+    position: [0, -1.786, 0]
+    rotation: [5, 0, 4]
+    scale: [1.588, 1.588, 1.588]
+  - id: clouds
+    parent: body
+    item-model: burfinal:crown_of_the_tempest/clouds
+    position: [0, 0.661, 0]
+    rotation: [4, 0, -5]
+    scale: [2.646, 2.646, 2.646]
+    states: [gale, hurricane]
+  - id: bolts
+    parent: body
+    item-model: burfinal:crown_of_the_tempest/bolts
+    position: [0, -0.165, 0]
+    scale: [2.646, 2.646, 2.646]
+    states: [hurricane]
+    light: 15
+animations:
+  idle:
+    length: 64t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 16t, position: [0, 0.132, 0]}
+        - {at: 32t, position: [0, 0, 0]}
+        - {at: 48t, position: [0, -0.132, 0]}
+        - {at: 64t, position: [0, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [5, 0, 5]}
+        - {at: 32t, rotation: [0, 0, 0]}
+        - {at: 48t, rotation: [-5, 0, -5]}
+        - {at: 64t, rotation: [0, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [-5, 0, 5]}
+        - {at: 32t, rotation: [0, 0, 0]}
+        - {at: 48t, rotation: [-5, 0, 5]}
+        - {at: 64t, rotation: [0, 0, 0]}
+      whirl_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [0, 56.25, 0]}
+        - {at: 32t, rotation: [0, 112.5, 0]}
+        - {at: 48t, rotation: [0, 168.75, 0]}
+        - {at: 64t, rotation: [0, 225, 0]}
+      whirl_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [0, -56.25, 0]}
+        - {at: 32t, rotation: [0, -112.5, 0]}
+        - {at: 48t, rotation: [0, -168.75, 0]}
+        - {at: 64t, rotation: [0, -225, 0]}
+      whirl_3:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [0, 56.25, 0]}
+        - {at: 32t, rotation: [0, 112.5, 0]}
+        - {at: 48t, rotation: [0, 168.75, 0]}
+        - {at: 64t, rotation: [0, 225, 0]}
+      clouds:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [0, 18, 0]}
+        - {at: 32t, rotation: [0, 36, 0]}
+        - {at: 48t, rotation: [0, 54, 0]}
+        - {at: 64t, rotation: [0, 72, 0]}
+      bolts:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [0, -18, 0]}
+        - {at: 32t, rotation: [0, -36, 0]}
+        - {at: 48t, rotation: [0, -54, 0]}
+        - {at: 64t, rotation: [0, -72, 0]}
+  walk:
+    length: 32t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, rotation: [12, 0, 0], position: [0, 0, 0]}
+        - {at: 16t, rotation: [14, 0, 0], position: [0, 0.093, 0]}
+        - {at: 32t, rotation: [12, 0, 0], position: [0, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [20, 0, 0]}
+        - {at: 16t, rotation: [32, 0, 0]}
+        - {at: 32t, rotation: [20, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [20, 0, 0]}
+        - {at: 16t, rotation: [32, 0, 0]}
+        - {at: 32t, rotation: [20, 0, 0]}
+      whirl_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 33.75, 0]}
+        - {at: 16t, rotation: [0, 67.5, 0]}
+        - {at: 24t, rotation: [0, 101.25, 0]}
+        - {at: 32t, rotation: [0, 135, 0]}
+      whirl_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, -33.75, 0]}
+        - {at: 16t, rotation: [0, -67.5, 0]}
+        - {at: 24t, rotation: [0, -101.25, 0]}
+        - {at: 32t, rotation: [0, -135, 0]}
+      whirl_3:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 33.75, 0]}
+        - {at: 16t, rotation: [0, 67.5, 0]}
+        - {at: 24t, rotation: [0, 101.25, 0]}
+        - {at: 32t, rotation: [0, 135, 0]}
+      clouds:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 18, 0]}
+        - {at: 16t, rotation: [0, 36, 0]}
+        - {at: 24t, rotation: [0, 54, 0]}
+        - {at: 32t, rotation: [0, 72, 0]}
+      bolts:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, -18, 0]}
+        - {at: 16t, rotation: [0, -36, 0]}
+        - {at: 24t, rotation: [0, -54, 0]}
+        - {at: 32t, rotation: [0, -72, 0]}
+  cast:
+    length: 26t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 18t, scale: [0.92, 0.92, 0.92], position: [0, 0.132, 0]}
+        - {at: 26t, scale: [1.08, 1.08, 1.08], position: [0, 0.132, 0]}
+      whirl_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 200, 0]}
+        - {at: 26t, rotation: [0, 360, 0]}
+      whirl_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, -200, 0]}
+        - {at: 26t, rotation: [0, -360, 0]}
+      whirl_3:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 200, 0]}
+        - {at: 26t, rotation: [0, 360, 0]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [-130, 0, 20]}
+        - {at: 26t, rotation: [-140, 0, 24]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [-130, 0, -20]}
+        - {at: 26t, rotation: [-140, 0, -24]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [-14, 0, 0]}
+        - {at: 26t, rotation: [-16, 0, 0]}
+  attack:
+    length: 18t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [-16, 0, 0]}
+        - {at: 4t, rotation: [26, 0, 0], position: [0, 0, 0.331]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [-40, 0, 0]}
+        - {at: 4t, rotation: [38, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [-40, 0, 0]}
+        - {at: 4t, rotation: [38, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 0]}
+  hurt:
+    length: 8t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [-8, 10, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+  phase-transition:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 12t, scale: [0.86, 0.86, 0.86]}
+        - {at: 20t, scale: [1.16, 1.16, 1.16]}
+        - {at: 28t, scale: [0.96, 0.96, 0.96]}
+        - {at: 40t, scale: [1, 1, 1]}
+      whirl_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 40t, rotation: [0, 720, 0]}
+      whirl_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 40t, rotation: [0, -720, 0]}
+      whirl_3:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 40t, rotation: [0, 720, 0]}
+  death:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 10t, scale: [1.2, 1.2, 1.2]}
+        - {at: 40t, scale: [0.05, 0.05, 0.05], position: [0, -0.496, 0]}

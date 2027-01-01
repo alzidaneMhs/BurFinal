@@ -1,0 +1,17 @@
+# What fits to structures with the theme 'war'.
+id: burfinal:war
+entries:
+  - {item: minecraft:arrow, weight: 10, amount: 6-20}
+  - {item: minecraft:spectral_arrow, weight: 5, amount: 4-10}
+  - {item: minecraft:iron_sword, weight: 5, enchant-level: 14}
+  - {item: minecraft:iron_axe, weight: 4, enchant-level: 14}
+  - {item: minecraft:bow, weight: 4, enchant-level: 16}
+  - {item: minecraft:crossbow, weight: 4, enchant-level: 16}
+  - {item: minecraft:shield, weight: 4}
+  - {item: minecraft:iron_chestplate, weight: 3, enchant-level: 14}
+  - {item: minecraft:iron_helmet, weight: 3, enchant-level: 14}
+  - {item: minecraft:chainmail_leggings, weight: 3, enchant-level: 10}
+  - {item: minecraft:golden_apple, weight: 3, amount: 1-2}
+  - {item: minecraft:gunpowder, weight: 5, amount: 2-6}
+  - {item: minecraft:saddle, weight: 2}
+  - {item: minecraft:goat_horn, weight: 1}

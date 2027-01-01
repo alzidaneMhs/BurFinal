@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:fossil",
+ "config": {
+  "fossil_structures": [
+   "burfinal:landmark/sculk_pillar_1",
+   "burfinal:landmark/sculk_pillar_2",
+   "burfinal:landmark/sculk_pillar_3",
+   "burfinal:landmark/sculk_pillar_4"
+  ],
+  "overlay_structures": [
+   "burfinal:landmark/sculk_pillar_1_veins",
+   "burfinal:landmark/sculk_pillar_2_veins",
+   "burfinal:landmark/sculk_pillar_3_veins",
+   "burfinal:landmark/sculk_pillar_4_veins"
+  ],
+  "fossil_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building"
+    }
+   ]
+  },
+  "overlay_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:block_rot",
+     "integrity": 0.55
+    },
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building_only"
+    }
+   ]
+  },
+  "max_empty_corners_allowed": 5
+ }
+}

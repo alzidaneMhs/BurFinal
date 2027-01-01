@@ -1,0 +1,14 @@
+id: burfinal:void_observatory
+name: "Void Observatory"
+dimension: END
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:voidfall_cliffs, burfinal:gravity_broken_islands, burfinal:silent_expanse]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The telescope points down."
+loot-profile: burfinal:lore_rare

@@ -1,0 +1,14 @@
+id: burfinal:enderman_sovereign_court
+name: "Enderman Sovereign Court"
+dimension: END
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:silent_expanse, burfinal:chorus_cathedral_groves, burfinal:obsidian_starfall_craters]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Lower your eyes."
+loot-profile: burfinal:treasure_legendary

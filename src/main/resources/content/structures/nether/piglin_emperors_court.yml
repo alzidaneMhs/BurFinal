@@ -1,0 +1,14 @@
+id: burfinal:piglin_emperors_court
+name: "Piglin Emperor's Court"
+dimension: NETHER
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:crimson_spirelands, burfinal:magma_ocean_shelves, burfinal:infernal_crown_caldera]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Bow, or bring gold."
+loot-profile: burfinal:treasure_legendary

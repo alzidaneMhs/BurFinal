@@ -1,0 +1,143 @@
+# What Reliquary Guardian can do.
+skills:
+  relic_guardian/dragons_breath:
+    name: "Dragon's Breath"
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 24, width: 5}
+    distance: "3-24"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 26, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: PORTAL, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 3s, level: 1}
+  relic_guardian/lingering_breath:
+    name: Lingering Breath
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 4
+        arm: 24t
+        duration: 240t
+        every: 20t
+        particle: PORTAL
+        color: "#C45CFF"
+        at: RANDOM
+        count: 4
+        actions:
+          - {type: DAMAGE, amount: 6.5, kind: [MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 2s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+  relic_guardian/wing_beat:
+    name: Wing Beat
+    description: Lowers its head and runs through everything in its way.
+    avoid: Step off the line. It cannot turn while it runs.
+    cooldown: 11s
+    cast: 24t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 17, width: 4}
+    distance: "4-17"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.2, speed: 2.4}
+      - {type: DAMAGE, amount: 27.5, kind: [MAGIC], delay: 4t}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.4, delay: 4t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+  relic_guardian/bone_crusher:
+    name: Bone Crusher
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 8}
+    distance: "0-9"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 23, kind: [MAGIC], at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1.3, lift: 0.45}
+      - {type: PARTICLE, particle: PORTAL, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+  relic_guardian/endermites:
+    name: Endermites
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 9}
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: ENDERMITE, count: "4-6", radius: 6, health: 12, damage: 4, most-alive: 10, lifetime: 90s}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 0.8}
+  relic_guardian/tail_of_bones:
+    name: Tail of Bones
+    description: Everything burns except for the ground right next to it.
+    avoid: "Go close to the boss, into the middle of the ring."
+    cooldown: 13s
+    cast: 36t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 13, inner-radius: 4}
+    distance: "0-13"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 28.5, kind: [MAGIC]}
+      - {type: PARTICLE, particle: PORTAL, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 4s, level: 1}
+  relic_guardian/relics_blessing:
+    name: "Relic's Blessing"
+    description: Heals 7 percent of its health if nobody stops it.
+    avoid: "Deal 60 damage while it casts, and it is interrupted."
+    cooldown: 45s
+    cast: 80t
+    recover: 10t
+    target: SELF
+    distance: "0-48"
+    interrupt-damage: 60
+    condition: {health-below: 70}
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, outline: false, action-bar: "<yellow>It is healing. Interrupt it!"}
+    actions:
+      - {type: HEAL, percent: 7}
+      - {type: PARTICLE, particle: PORTAL, at: BOSS, count: 25, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.power_select, volume: 1.4}
+    on-cancel:
+      - {type: PLAY_SOUND, sound: minecraft:entity.item.break, volume: 1.4}
+      - {type: PARTICLE, particle: PORTAL, at: BOSS, count: 10, spread: 0.3}
+  relic_guardian/elegy:
+    name: Elegy
+    description: Gathers all of its power for one enormous strike.
+    avoid: "Go to the boss: right next to it is the only safe place."
+    cooldown: 50s
+    cast: 70t
+    recover: 60t
+    weight: 14
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 25, inner-radius: 5}
+    distance: "0-32"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, fill: true, title: "<#C45CFF>It sings for the dead."}
+    actions:
+      - {type: DAMAGE, amount: 38, kind: [MAGIC], at-edge: 0.5}
+      - {type: KNOCKBACK, strength: 1.6, lift: 0.7}
+      - {type: PARTICLE, particle: PORTAL, at: AREA, count: 4, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4, pitch: 0.6}

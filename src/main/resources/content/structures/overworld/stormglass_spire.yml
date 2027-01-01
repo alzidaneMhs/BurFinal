@@ -1,0 +1,14 @@
+id: burfinal:stormglass_spire
+name: "Stormglass Spire"
+dimension: OVERWORLD
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:tempest_crown]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It was struck so often that it began to strike back."
+loot-profile: burfinal:storm_legendary

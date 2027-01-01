@@ -1,0 +1,34 @@
+id: burfinal:glacierfall_basin
+name: "Glacierfall Basin"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A frozen lake below glacier walls, with crevasses that hide caves."
+# Given once, for the first visit.
+first-visit-experience: 30
+# Dangers of this place. Every one of them warns first and can be avoided.
+hazards:
+    - id: blizzard
+      # Leather armor, a fire nearby or a roof help.
+      when: {sky: true, dimension-weather: STORM}
+      grace: 30s
+      every: 5s
+      warning: "<aqua>The blizzard bites.</aqua> <gray>Wear leather, light a fire or get under a roof."
+      freeze: 100
+      effects: [{effect: minecraft:slowness, level: 1, duration: 6s}]
+      protection: {armor: [LEATHER_HELMET, LEATHER_CHESTPLATE, LEATHER_LEGGINGS, LEATHER_BOOTS], near: [CAMPFIRE, SOUL_CAMPFIRE, FIRE, LAVA], near-distance: 5}
+      particle: minecraft:snowflake
+# Bosses that live here. A try only happens while somebody explores this biome, never when they cross its border.
+roaming-bosses:
+  - boss: burfinal:glacial_behemoth
+    chance: 0.08
+    every: 10m
+    after-entering: 90s
+    cooldown: 90m
+    distance: 28-44
+    limit: 1
+    when: {}
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:broken_airship_wreck, burfinal:colossal_skeleton_site, burfinal:ancient_battlefield, burfinal:frozen_expedition_camp, burfinal:glacierheart_vault]

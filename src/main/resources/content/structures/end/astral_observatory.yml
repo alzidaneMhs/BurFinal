@@ -1,0 +1,14 @@
+id: burfinal:astral_observatory
+name: "Astral Observatory"
+dimension: END
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:astral_shard_archipelago, burfinal:silent_expanse, burfinal:voidfall_cliffs]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The map on the ceiling is of somewhere else."
+loot-profile: burfinal:lore_rare

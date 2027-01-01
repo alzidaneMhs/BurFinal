@@ -1,0 +1,24 @@
+id: burfinal:the_outer_dark_citadel
+structure: burfinal:the_outer_dark_citadel
+boss: burfinal:outer_dark
+trigger: DUNGEON_ENTRY
+entry: {marker: entrance, radius: 12}
+stages:
+  - {type: TOUCH, marker: seal, text: "<dark_purple>Six seals, spread over the whole citadel. Break them.", keep: true}
+  - type: WAVES
+    marker: seal
+    text: "<dark_purple>Something has noticed that the seals are gone."
+    waves:
+      - creatures:
+          - {entity: ENDERMAN, count: "3", health: 50, damage: 9, name: "<obfuscated>Nameless"}
+      - creatures:
+          - {entity: ENDERMAN, count: "3", health: 50, damage: 9, name: "<obfuscated>Nameless"}
+          - {entity: SHULKER, count: "2", health: 40, damage: 6}
+  - {type: BOSS, boss: voidglass_sentinel, text: "<dark_purple>The last guard of the citadel steps out of a mirror."}
+  - type: TOUCH
+    marker: altar
+    text: "<dark_purple>Two star fragments on the altar, or the light in here will not be enough."
+    item: {id: star_fragment, amount: 2, consumed: true}
+arena: burfinal:citadel
+rules: {on-empty: PAUSE, empty-after: 60s, pause-limit: 30m, time-limit: 2h, cooldown: 12h, failure-cooldown: 1m, locks-loot: true, least-players: 1}
+messages: {won: "<#D85A4A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

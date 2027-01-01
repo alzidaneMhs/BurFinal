@@ -1,0 +1,12 @@
+id: burfinal:underground_dwarven_hall
+structure: burfinal:underground_dwarven_hall
+boss: burfinal:halls_forgekeeper
+trigger: STRUCTURE_DISCOVERY
+entry: {marker: altar, radius: 24}
+delay: 8s
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages:
+  warning: "<gold>Hammer blows, deep below. They stop, one by one, as you come closer."
+  won: "<#C9B48A>The place is quiet. It will stay like this for a while."
+  lost: "<gray>The place falls asleep again. It will remember you."

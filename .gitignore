@@ -6,4 +6,4 @@ build/
 bin/
 out/
 run/
-tools/__pycache__/
+__pycache__/

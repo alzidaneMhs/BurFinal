@@ -1,0 +1,12 @@
+# lockout: how long somebody who has finished it gets no rewards here again. 0s for no limit.
+id: burfinal:the_drowned_dominion
+name: The Drowned Dominion
+structure: burfinal:the_drowned_dominion
+encounter: burfinal:the_drowned_dominion
+entry:
+  marker: entrance
+  radius: 10
+  title: "<#2F9FD6>The Drowned Dominion"
+  subtitle: "<gray>Three wings, three keys, one gate."
+  sound: minecraft:ambient.underwater.enter
+lockout: 20h

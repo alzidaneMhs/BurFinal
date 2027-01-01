@@ -1,0 +1,168 @@
+{
+ "has_precipitation": false,
+ "temperature": 1.4,
+ "downfall": 0.1,
+ "attributes": {
+  "minecraft:visual/sky_color": "#b8b8b0",
+  "minecraft:visual/fog_color": "#c8c4b8",
+  "minecraft:visual/water_fog_color": "#2c383c",
+  "minecraft:audio/background_music": {
+   "default": {
+    "sound": "minecraft:music.game",
+    "min_delay": 12000,
+    "max_delay": 24000
+   }
+  },
+  "minecraft:audio/ambient_sounds": {
+   "mood": {
+    "sound": "minecraft:ambient.cave",
+    "tick_delay": 6000,
+    "block_search_extent": 8,
+    "offset": 2.0
+   }
+  }
+ },
+ "effects": {
+  "water_color": "#6a7f86",
+  "grass_color": "#98967a",
+  "foliage_color": "#88866c",
+  "dry_foliage_color": "#88866c"
+ },
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:husk",
+    "weight": 100,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:skeleton",
+    "weight": 60,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:spider",
+    "weight": 60,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:creeper",
+    "weight": 50,
+    "minCount": 1,
+    "maxCount": 2
+   },
+   {
+    "type": "minecraft:enderman",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "creature": [
+   {
+    "type": "minecraft:camel",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+   },
+   {
+    "type": "minecraft:rabbit",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:armadillo",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "ambient": [
+   {
+    "type": "minecraft:bat",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 6
+   }
+  ],
+  "axolotls": [],
+  "underground_water_creature": [
+   {
+    "type": "minecraft:glow_squid",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": []
+ },
+ "spawn_costs": {},
+ "carvers": [
+  "minecraft:cave",
+  "minecraft:canyon"
+ ],
+ "features": [
+  [],
+  [
+   "minecraft:lake_lava_underground"
+  ],
+  [
+   "minecraft:amethyst_geode",
+   "burfinal:petrified_tree",
+   "burfinal:andesite_boulder"
+  ],
+  [
+   "minecraft:monster_room",
+   "minecraft:monster_room_deep"
+  ],
+  [],
+  [],
+  [
+   "minecraft:ore_dirt",
+   "minecraft:ore_gravel",
+   "minecraft:ore_granite_upper",
+   "minecraft:ore_granite_lower",
+   "minecraft:ore_diorite_upper",
+   "minecraft:ore_diorite_lower",
+   "minecraft:ore_andesite_upper",
+   "minecraft:ore_andesite_lower",
+   "minecraft:ore_tuff",
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_medium",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:underwater_magma"
+  ],
+  [],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava"
+  ],
+  [
+   "minecraft:glow_lichen",
+   "minecraft:patch_dry_grass_desert",
+   "minecraft:patch_dead_bush"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ]
+}

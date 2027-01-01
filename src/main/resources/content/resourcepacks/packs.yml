@@ -1,0 +1,20 @@
+# Resource packs that BurFinal offers to players. It does not host any files itself. BurFinal-ResourcePack.zip with the models of all bosses is in
+# this plugin's folder. Upload it somewhere, for example to your own web space, or let ResourcePackManager deliver it.
+# The guide docs/RESOURCE-PACK.md explains it step by step.
+#
+# policy: DISABLED  the pack is not offered. Bosses look like in Minecraft, or are put together from ordinary blocks.
+#                   Leave it like this with ResourcePackManager: BurFinal notices by itself who has loaded a pack that includes its models
+#         OPTIONAL  players are asked and can say no
+#         REQUIRED  whoever says no cannot play. Only use this after you have tested the address with a real client
+#         EXTERNAL  something else sends it to everybody, for example resource-pack in server.properties. BurFinal then believes that every
+#                   player has it. Whoever does not have it sees black and violet cubes
+
+burfinal:visuals:
+  policy: DISABLED
+  # What is in the file at that address. The models of the bosses need 2.
+  version: 2
+  url: ""
+  # The SHA-1 of the file. Empty means: it is the BurFinal-ResourcePack.zip from this folder, unchanged.
+  # For a changed file: Get-FileHash BurFinal-ResourcePack.zip -Algorithm SHA1
+  sha1: ""
+  prompt: "<gray>The bosses of BurFinal have their own models. Do you want to see them?"

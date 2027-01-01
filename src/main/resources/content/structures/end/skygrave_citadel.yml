@@ -1,0 +1,14 @@
+id: burfinal:skygrave_citadel
+name: "Skygrave Citadel"
+dimension: END
+rarity: MYTHIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 20
+  biomes: [burfinal:astral_skyreach]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Kings were not buried here. They were launched."
+loot-profile: burfinal:astral_mythic

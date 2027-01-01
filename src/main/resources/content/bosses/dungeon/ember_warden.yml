@@ -1,0 +1,48 @@
+# Ember Warden, guard of the Vault
+id: burfinal:ember_warden
+name: Ember Warden
+display-name: "<#FF8C1A><bold>Ember Warden"
+title: Guard of the Vault
+category: DUNGEON_BOSS
+entity: {type: BLAZE, scale: 1.9, width: 1.1, height: 3.4}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {FIRE: 1, FROST: -0.3}
+  factors: {burpath:tide: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:ember_warden_pack}
+ai: {profile: FLYER, hover-height: 2, preferred-range: "5-12"}
+skills:
+  - ember_warden/ember_shot
+  - ember_warden/ring_of_fire
+  - ember_warden/sparks
+  - ember_warden/cinders
+  - ember_warden/fireproof_door
+  - ember_warden/cutting_torch
+phases:
+  - id: embers
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [ember_warden/ember_shot, ember_warden/ring_of_fire, ember_warden/sparks, ember_warden/cinders]
+  - id: open_flame
+    trigger: {type: HEALTH_PERCENT, value: 50}
+    transition: 2s
+    skills:
+      - ember_warden/ember_shot
+      - ember_warden/ring_of_fire
+      - ember_warden/sparks
+      - ember_warden/cinders
+      - ember_warden/fireproof_door
+      - ember_warden/cutting_torch
+    modifiers: {damage-multiplier: 1.1, cooldown-multiplier: 0.7}
+    actions:
+      - {type: MESSAGE, text: "<gold>The Warden burns white."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: YELLOW, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:ember_warden}
+limit: 5
+messages:
+  appears: "<gray>The ashes in the vault glow, and gather."
+  defeated: "<gray>The Warden burns out. The vault is yours, and still very warm."

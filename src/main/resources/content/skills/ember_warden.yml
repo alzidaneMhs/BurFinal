@@ -1,0 +1,108 @@
+# What Ember Warden can do.
+skills:
+  ember_warden/ember_shot:
+    name: Ember Shot
+    description: Shoots at its target.
+    avoid: Strafe or hide behind something solid.
+    cooldown: 5s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 4
+        spread: 30
+        speed: 0.9
+        homing: 0
+        range: 36
+        particle: FLAME
+        color: "#FF8C1A"
+        on-hit:
+          - {type: DAMAGE, amount: 13, kind: [FIRE], fire: 60t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+  ember_warden/ring_of_fire:
+    name: Ring of Fire
+    description: Everything burns except for the ground right next to it.
+    avoid: "Go close to the boss, into the middle of the ring."
+    cooldown: 13s
+    cast: 36t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 13, inner-radius: 4}
+    distance: "0-13"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 23, kind: [FIRE], fire: 60t}
+      - {type: PARTICLE, particle: FLAME, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+  ember_warden/sparks:
+    name: Sparks
+    description: Shots into all directions.
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 14
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 1
+        every: 14t
+        particle: FLAME
+        color: "#FF8C1A"
+        on-hit:
+          - {type: DAMAGE, amount: 12, kind: [FIRE], fire: 60t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4, times: 1, every: 14t}
+  ember_warden/cinders:
+    name: Cinders
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 2}
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: BLAZE, count: "1-2", radius: 6, health: 18, damage: 4, most-alive: 3, lifetime: 90s}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 0.8}
+  ember_warden/fireproof_door:
+    name: Fireproof Door
+    description: Locks its target in for a moment.
+    avoid: Break through or jump over it with help. It falls down by itself after a few seconds.
+    cooldown: 24s
+    cast: 22t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 5}
+    distance: "3-26"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient}
+    actions:
+      - {type: SET_BLOCK_WITH_REVERT, block: minecraft:nether_bricks, at: OUTLINE, height: 3, duration: 6s, most: 40}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+  ember_warden/cutting_torch:
+    name: Cutting Torch
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 24, width: 3}
+    distance: "3-24"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 21, kind: [FIRE], fire: 60t}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: FLAME, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}

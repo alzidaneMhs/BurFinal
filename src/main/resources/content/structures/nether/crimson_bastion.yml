@@ -1,0 +1,14 @@
+id: burfinal:crimson_bastion
+name: "Crimson Bastion"
+dimension: NETHER
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:crimson_spirelands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Roots grow through its walls, and it grows through them."
+loot-profile: burfinal:war_epic

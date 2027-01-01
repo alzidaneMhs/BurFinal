@@ -1,0 +1,14 @@
+id: burfinal:ender_dragon_reliquary
+name: "Ender Dragon Reliquary"
+dimension: END
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:obsidian_starfall_craters, burfinal:voidfall_cliffs, burfinal:chorus_cathedral_groves]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It is not the dragon. It is what the dragon was afraid of losing."
+loot-profile: burfinal:treasure_legendary

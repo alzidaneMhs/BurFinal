@@ -1,0 +1,154 @@
+# What Heir of the Crimson Throne can do.
+skills:
+  crimson_throne/gore:
+    name: Gore
+    description: Lowers its head and runs through everything in its way.
+    avoid: Step off the line. It cannot turn while it runs.
+    cooldown: 11s
+    cast: 24t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 18, width: 4}
+    distance: "4-18"
+    telegraph: {color: "#C2182B", sound: minecraft:entity.ravager.ambient, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.2, speed: 2.4}
+      - {type: DAMAGE, amount: 27.5, kind: [MAGIC], delay: 4t}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.4, delay: 4t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.attack.crit, volume: 1.4}
+  crimson_throne/tremor:
+    name: Tremor
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 8}
+    distance: "0-9"
+    telegraph: {color: "#C2182B", sound: minecraft:entity.ravager.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 23, kind: [MAGIC], at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1.6, lift: 0.45}
+      - {type: PARTICLE, particle: CRIMSON_SPORE, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.attack.crit, volume: 1.4}
+  crimson_throne/crimson_growth:
+    name: Crimson Growth
+    description: Locks its target in for a moment.
+    avoid: Break through or jump over it with help. It falls down by itself after a few seconds.
+    cooldown: 24s
+    cast: 22t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "3-26"
+    telegraph: {color: "#C2182B", sound: minecraft:entity.ravager.ambient}
+    actions:
+      - {type: SET_BLOCK_WITH_REVERT, block: minecraft:crimson_hyphae, at: OUTLINE, height: 4, duration: 6s, most: 40}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.attack.crit, volume: 1.4}
+  crimson_throne/blood_spores:
+    name: Blood Spores
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#C2182B", sound: minecraft:entity.ravager.ambient, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 4
+        arm: 24t
+        duration: 200t
+        every: 20t
+        particle: CRIMSON_SPORE
+        color: "#C2182B"
+        at: RANDOM
+        count: 4
+        actions:
+          - {type: DAMAGE, amount: 6.5, kind: [MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:wither, duration: 2s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.attack.crit, volume: 1.4}
+  crimson_throne/throne_guard:
+    name: Throne Guard
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 2}
+    telegraph: {color: "#C2182B", sound: minecraft:entity.ravager.ambient, outline: false}
+    actions:
+      - type: SUMMON_ENTITY
+        entity: PIGLIN_BRUTE
+        count: "1-2"
+        radius: 6
+        health: 40
+        damage: 7.5
+        most-alive: 3
+        lifetime: 90s
+        name: "<red>Throne Guard"
+        equipment: {main-hand: golden_axe}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.attack.crit, volume: 0.8}
+  crimson_throne/royal_blood:
+    name: Royal Blood
+    description: Heals 8 percent of its health if nobody stops it.
+    avoid: "Deal 60 damage while it casts, and it is interrupted."
+    cooldown: 45s
+    cast: 80t
+    recover: 10t
+    target: SELF
+    distance: "0-48"
+    interrupt-damage: 60
+    condition: {health-below: 70}
+    telegraph: {color: "#C2182B", sound: minecraft:entity.ravager.ambient, outline: false, action-bar: "<yellow>It is healing. Interrupt it!"}
+    actions:
+      - {type: HEAL, percent: 8}
+      - {type: PARTICLE, particle: CRIMSON_SPORE, at: BOSS, count: 25, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.power_select, volume: 1.4}
+    on-cancel:
+      - {type: PLAY_SOUND, sound: minecraft:entity.item.break, volume: 1.4}
+      - {type: PARTICLE, particle: CRIMSON_SPORE, at: BOSS, count: 10, spread: 0.3}
+  crimson_throne/bloodlust:
+    name: Bloodlust
+    description: Becomes much faster for a moment.
+    avoid: Keep your distance until it calms down.
+    cooldown: 30s
+    cast: 16t
+    recover: 0t
+    target: SELF
+    distance: "0-48"
+    telegraph: {color: "#C2182B", sound: minecraft:entity.ravager.ambient, outline: false}
+    actions:
+      - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: 0.35, duration: 8s}
+      - {type: PARTICLE, particle: CRIMSON_SPORE, at: BOSS, count: 6, spread: 0.3, times: 16, every: 10t, height: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.ravager.ambient, volume: 1.4, pitch: 0.7}
+  crimson_throne/weeping_vines:
+    name: Weeping Vines
+    description: The ground breaks open again and again around the place where its target was.
+    avoid: Leave the area. Each small circle shows a moment before where it will hit.
+    cooldown: 8s
+    cast: 24t
+    recover: 10t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "0-28"
+    telegraph: {color: "#C2182B", sound: minecraft:entity.ravager.ambient, fill: true}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2
+        arm: 18t
+        duration: 4t
+        every: 14t
+        particle: CRIMSON_SPORE
+        color: "#C2182B"
+        at: RANDOM
+        times: 7
+        actions:
+          - {type: DAMAGE, amount: 21, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.attack.crit, volume: 1.4}

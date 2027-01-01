@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:fossil",
+ "config": {
+  "fossil_structures": [
+   "burfinal:landmark/abyss_mushroom_1",
+   "burfinal:landmark/abyss_mushroom_2",
+   "burfinal:landmark/abyss_mushroom_3",
+   "burfinal:landmark/abyss_mushroom_4"
+  ],
+  "overlay_structures": [
+   "burfinal:landmark/nothing",
+   "burfinal:landmark/nothing",
+   "burfinal:landmark/nothing",
+   "burfinal:landmark/nothing"
+  ],
+  "fossil_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building"
+    }
+   ]
+  },
+  "overlay_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:block_rot",
+     "integrity": 0.55
+    },
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building_only"
+    }
+   ]
+  },
+  "max_empty_corners_allowed": 5
+ }
+}

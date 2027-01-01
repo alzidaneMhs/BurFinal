@@ -1,0 +1,103 @@
+# What Crownspine Guardian can do.
+skills:
+  crownspine_guardian/landslide:
+    name: Landslide
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 8}
+    distance: "0-9"
+    telegraph: {color: "#C9B48A", sound: minecraft:entity.iron_golem.damage, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 18.5, kind: [MELEE], at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1.5, lift: 0.45}
+      - {type: PARTICLE, particle: CRIT, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.iron_golem.attack, volume: 1.4}
+  crownspine_guardian/rockfall:
+    name: Rockfall
+    description: Lowers its head and runs through everything in its way.
+    avoid: Step off the line. It cannot turn while it runs.
+    cooldown: 11s
+    cast: 24t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 16, width: 4}
+    distance: "4-16"
+    telegraph: {color: "#C9B48A", sound: minecraft:entity.iron_golem.damage, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.2, speed: 2.4}
+      - {type: DAMAGE, amount: 22, kind: [MELEE], delay: 4t}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.4, delay: 4t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.iron_golem.attack, volume: 1.4}
+  crownspine_guardian/falling_stones:
+    name: Falling Stones
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 14}
+    distance: "0-22"
+    telegraph: {color: "#C9B48A", sound: minecraft:entity.iron_golem.damage, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: CRIT
+        color: "#C9B48A"
+        at: RANDOM
+        times: 10
+        actions:
+          - {type: DAMAGE, amount: 18.5, kind: [MELEE]}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.iron_golem.attack, volume: 1.4, times: 3, every: 18t}
+  crownspine_guardian/raise_the_ramparts:
+    name: Raise the Ramparts
+    description: Locks its target in for a moment.
+    avoid: Break through or jump over it with help. It falls down by itself after a few seconds.
+    cooldown: 24s
+    cast: 22t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "3-26"
+    telegraph: {color: "#C9B48A", sound: minecraft:entity.iron_golem.damage}
+    actions:
+      - {type: SET_BLOCK_WITH_REVERT, block: minecraft:stone_bricks, at: OUTLINE, height: 3, duration: 6s, most: 40}
+      - {type: PLAY_SOUND, sound: minecraft:entity.iron_golem.attack, volume: 1.4}
+  crownspine_guardian/fault_lines:
+    name: Fault Lines
+    description: "Four lines at once, in the shape of a cross."
+    avoid: Stand between the lines.
+    cooldown: 12s
+    cast: 32t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CROSS, radius: 18, width: 3}
+    distance: "0-18"
+    telegraph: {color: "#C9B48A", sound: minecraft:entity.iron_golem.damage, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 20.5, kind: [MELEE]}
+      - {type: KNOCKBACK, strength: 0.6}
+      - {type: PARTICLE, particle: CRIT, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.iron_golem.attack, volume: 1.4}
+  crownspine_guardian/mountains_wrath:
+    name: "Mountain's Wrath"
+    description: Becomes much faster for a moment.
+    avoid: Keep your distance until it calms down.
+    cooldown: 30s
+    cast: 16t
+    recover: 0t
+    target: SELF
+    distance: "0-48"
+    telegraph: {color: "#C9B48A", sound: minecraft:entity.iron_golem.damage, outline: false}
+    actions:
+      - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: 0.3, duration: 8s}
+      - {type: PARTICLE, particle: CRIT, at: BOSS, count: 6, spread: 0.3, times: 16, every: 10t, height: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.iron_golem.damage, volume: 1.4, pitch: 0.7}

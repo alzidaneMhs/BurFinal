@@ -1,0 +1,113 @@
+# What Thunderbound Knight can do.
+skills:
+  thunderbound_knight/thunderclap:
+    name: Thunderclap
+    description: A wide blow to the front.
+    avoid: Get behind it. The direction no longer changes once the cone is drawn.
+    cooldown: 6s
+    cast: 20t
+    recover: 14t
+    target: AREA_AROUND_BOSS
+    area: {shape: CONE, radius: 6, angle: 110}
+    distance: "0-6"
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge}
+    actions:
+      - {type: DAMAGE, amount: 17, kind: [LIGHTNING]}
+      - {type: KNOCKBACK, strength: 0.5, lift: 0.25}
+      - {type: PARTICLE, particle: ELECTRIC_SPARK, at: AREA, count: 1, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.lightning_bolt.impact, volume: 1.4}
+  thunderbound_knight/lightning_charge:
+    name: Lightning Charge
+    description: Lowers its head and runs through everything in its way.
+    avoid: Step off the line. It cannot turn while it runs.
+    cooldown: 11s
+    cast: 24t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 18, width: 3}
+    distance: "4-18"
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.2, speed: 2.4}
+      - {type: DAMAGE, amount: 22, kind: [LIGHTNING], delay: 4t}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.4, delay: 4t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.lightning_bolt.impact, volume: 1.4}
+  thunderbound_knight/call_the_storm:
+    name: Call the Storm
+    description: Lightning all over the arena. It never sets anything on fire.
+    avoid: Leave the circles. Lightning comes one second after they appear.
+    cooldown: 15s
+    cast: 24t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 13}
+    distance: "0-23"
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 8t
+        particle: ELECTRIC_SPARK
+        color: "#F2E94E"
+        at: RANDOM
+        times: 6
+        actions:
+          - {type: DAMAGE, amount: 19.5, kind: [LIGHTNING]}
+          - {type: LIGHTNING, at: CENTER}
+  thunderbound_knight/oath:
+    name: Oath
+    description: A shield that holds back damage worth 7 percent of its health.
+    avoid: "Hit it with everything you have. When the shield breaks, it can hardly move."
+    cooldown: 40s
+    cast: 20t
+    recover: 4t
+    target: SELF
+    distance: "0-48"
+    tags: [defense]
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge, outline: false}
+    actions:
+      - type: SHIELD
+        percent: 7
+        duration: 10s
+        on-break:
+          - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: -0.9, duration: 4s}
+          - {type: PLAY_SOUND, sound: minecraft:item.shield.break, volume: 1.4}
+          - {type: PARTICLE, particle: ELECTRIC_SPARK, at: BOSS, count: 20, spread: 0.3}
+          - {type: ACTION_BAR, text: "<yellow>His oath breaks. So does his guard!"}
+      - {type: PARTICLE, particle: ELECTRIC_SPARK, at: BOSS, count: 20, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.activate, volume: 1.4}
+  thunderbound_knight/hammerfall:
+    name: Hammerfall
+    description: Jumps at its target and lands hard.
+    avoid: Leave the circle while it is in the air.
+    cooldown: 10s
+    cast: 16t
+    recover: 20t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "5-22"
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.75, speed: 1.7}
+      - {type: DAMAGE, amount: 19.5, kind: [LIGHTNING], delay: 18t}
+      - {type: KNOCKBACK, strength: 0.9, lift: 0.45, delay: 18t}
+      - {type: PARTICLE, particle: ELECTRIC_SPARK, at: AREA, count: 2, spread: 0.3, delay: 18t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.lightning_bolt.impact, volume: 1.4, delay: 18t}
+  thunderbound_knight/forked_lightning:
+    name: Forked Lightning
+    description: "Four lines at once, in the shape of a cross."
+    avoid: Stand between the lines.
+    cooldown: 12s
+    cast: 32t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CROSS, radius: 15, width: 3}
+    distance: "0-15"
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 20.5, kind: [LIGHTNING]}
+      - {type: KNOCKBACK, strength: 0.6}
+      - {type: PARTICLE, particle: ELECTRIC_SPARK, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.lightning_bolt.impact, volume: 1.4}

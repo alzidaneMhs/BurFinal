@@ -1,0 +1,113 @@
+# BurFinal. After a change, use /burfinal reload. Everything below "worldgen" and in the folder worldgen/ is only read when the server starts.
+# A mistake in any file is reported with its exact place, and the settings from before stay active until it is corrected.
+
+# The language of the console and of commands. Texts for players are in messages.yml and can be translated there.
+language: EN
+
+# Writes to the console what bosses decide, and why.
+debug: false
+
+worldgen:
+  # The three worlds of BurFinal: burfinal:overworld, burfinal:nether and burfinal:end. Your own worlds are never changed.
+  #
+  # Do not turn this off on a server that has already used these worlds. Minecraft remembers them in level.dat,
+  # and without the plugin's data the server may refuse to start.
+  enabled: true
+  # How extreme the terrain is. The profiles are in worldgen/profiles.yml.
+  # Only choose this before you explore: chunks that already exist stay as they are, and the edge to new ones can be a cliff.
+  profile: EXTREME
+
+# Protects the server. What is above a limit does not appear, or the oldest is taken away.
+limits:
+  bosses: 24
+  encounters: 16
+  encounters-per-world: 10
+  projectiles-per-encounter: 200
+  hazards-per-encounter: 40
+  adds-per-encounter: 30
+  blocks-per-encounter: 600
+  # Bosses with more parts than this are shown as the creature of Minecraft.
+  model-parts-per-boss: 64
+  models-per-world: 16
+
+# Who has helped how much. The four numbers are weights: only how large they are compared to each other counts.
+contribution:
+  damage: 0.6
+  damage-taken: 0.15
+  # Seals, relics, crystals, guards and helpers of the boss.
+  objectives: 0.15
+  time: 0.1
+  # More damage than this in one minute does not count as helping, so nobody gets a reward for being hit on purpose.
+  damage-taken-cap-per-minute: 80
+  # Whoever has done less than this part of everything, or was there for a shorter time, gets no reward.
+  least-share: 0.03
+  least-time: 15s
+  # Players who neither move nor fight for this long do not collect time any more.
+  away-after: 45s
+  show-summary: true
+
+rewards:
+  # What happens with things that do not fit into an inventory. DROP: they fall to the ground, and only their owner can take them.
+  # KEEP: they are stored until the player uses /burfinal rewards.
+  full-inventory: DROP
+  # Commands that reward tables can use by their name. Only commands in this list are ever run, by the console.
+  # {player} is the name and {uuid} the ID of the player.
+  commands: {}
+  #  coins: "eco give {player} 500"
+
+loot:
+  # For profiles that refill at a certain time of the day. "server" is the time zone of the machine.
+  time-zone: server
+  # Tells players when the chests of a profile with a common time are full again.
+  notify: true
+  # The chance in percent that a chest also has a book of BurEnchant, by the rarity of the structure. Only if BurEnchant is installed.
+  # BurEnchant itself decides nothing about this. Which books: loot/tables/books_<rarity>.yml. It counts for chests that are filled from now on.
+  enchantment-books:
+    common: 30
+    uncommon: 45
+    rare: 60
+    epic: 75
+    legendary: 90
+    mythic: 100
+
+exploration:
+  # How often it is checked where players are.
+  check-interval: 1s
+  # Dangers of some biomes, such as heat and spores. What helps against them is in terrains/.
+  biome-hazards: true
+  # Bosses that can appear while somebody travels through their biome.
+  roaming-bosses: true
+  # Minecraft lets rocks and trees grow into buildings now and then, and an altar can disappear. Such a building is made whole again when somebody
+  # comes closer. Buildings that players have used are only repaired if an altar or a seal is missing, and never if somebody keeps something in there.
+  repair-structures: true
+
+# What helps players to find their way. The texts of the book are in guide.yml.
+guide:
+  # Tells everybody once, wherever they are, that the worlds of BurFinal exist and how to get there.
+  invitation: true
+  # Everybody gets the Wanderer's Guide when they enter a world of BurFinal for the first time. /burfinal guide opens it at any time.
+  give-book: true
+  # Floating texts above altars and seals, and a message about what a building wants.
+  signs: true
+  # /burfinal track, links in the guide and a right-click with a key item show the way to a building.
+  tracker: true
+  tracker-cooldown: 20s
+  # Everybody can use /burfinal world enter, which the guide shows as well. false: only those with the permission burfinal.command.world.enter.
+  travel-for-everyone: true
+
+encounters:
+  # Removes arrows and other projectiles of the boss and its helpers when a fight ends.
+  clear-projectiles: true
+  # No single hit of a skill takes away more than this many half hearts, before armor. A safety net against mistakes in files.
+  most-damage-per-hit: 60
+  # Events from the folder spawns/.
+  schedules: true
+
+# Other plugins. They are used when they are installed. false: BurFinal ignores the plugin.
+integrations:
+  burcore: true
+  burpath: true
+  burenchant: true
+  akashic: true
+  worldguard: true
+  placeholderapi: true

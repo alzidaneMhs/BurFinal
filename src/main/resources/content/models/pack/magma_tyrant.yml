@@ -1,0 +1,276 @@
+# Master of the caldera: layers of crust with a sea of fire between them.
+# For players with the resource pack. Everybody else sees the item of each part. Made by tools/burgen/looks_*.py.
+id: burfinal:magma_tyrant_pack
+resource-pack: {pack-id: burfinal:visuals, least-version: 2}
+parts:
+  - id: body
+    item-model: burfinal:magma_tyrant/body
+    position: [0, 0.15, 0]
+    scale: [1.956, 1.956, 1.956]
+    item: minecraft:magma_block
+    without-pack:
+      position: [0, 1.425, 0]
+      scale: [2.25, 3, 2.25]
+    light: 15
+  - id: slab_1
+    parent: body
+    item-model: burfinal:magma_tyrant/slab_1
+    position: [0, -0.15, 0]
+    scale: [1.68, 1.68, 1.68]
+    item: minecraft:blackstone
+    without-pack:
+      position: [0, 0.412, 0]
+      scale: [3.51, 0.825, 3.51]
+  - id: slab_2
+    parent: body
+    item-model: burfinal:magma_tyrant/slab_2
+    position: [0, 0.825, 0]
+    scale: [1.68, 1.68, 1.68]
+    item: minecraft:magma_block
+    without-pack:
+      position: [0, 0.417, 0.004]
+      scale: [3.81, 0.966, 3.817]
+  - id: slab_3
+    parent: body
+    item-model: burfinal:magma_tyrant/slab_3
+    position: [0, 1.875, 0]
+    scale: [1.68, 1.68, 1.68]
+    item: minecraft:blackstone
+    without-pack:
+      position: [0, 0.412, 0]
+      scale: [3.51, 0.825, 3.51]
+  - id: head
+    parent: slab_3
+    item-model: burfinal:magma_tyrant/head
+    position: [0, 0, 0]
+    scale: [2.004, 2.004, 2.004]
+    item: minecraft:blackstone
+    without-pack:
+      position: [0, 1.361, 0]
+      scale: [2.7, 1.073, 2.7]
+    looks: true
+  - id: arm_left
+    parent: slab_2
+    item-model: burfinal:magma_tyrant/arm_left
+    position: [2.025, 0.525, 0.3]
+    rotation: [0, 0, 8]
+    scale: [1.68, 1.68, 1.68]
+    item: minecraft:blackstone
+    without-pack:
+      position: [0.338, -0.45, 0.225]
+      scale: [1.125, 1.35, 1.2]
+  - id: arm_right
+    parent: slab_2
+    item-model: burfinal:magma_tyrant/arm_right
+    position: [-2.025, 0.525, 0.3]
+    rotation: [0, 0, -8]
+    scale: [1.68, 1.68, 1.68]
+    item: minecraft:blackstone
+    without-pack:
+      position: [-0.338, -0.45, 0.225]
+      scale: [1.125, 1.35, 1.2]
+  - id: eruption
+    parent: head
+    item-model: burfinal:magma_tyrant/eruption
+    position: [0, 1.725, -0.15]
+    scale: [1.92, 1.92, 1.92]
+    states: [boiling, bursting]
+    light: 15
+  - id: bombs
+    parent: body
+    item-model: burfinal:magma_tyrant/bombs
+    position: [0, 2.1, 0]
+    rotation: [6, 0, 4]
+    scale: [2.4, 2.4, 2.4]
+    states: [bursting]
+    light: 15
+animations:
+  idle:
+    length: 48t
+    loop: true
+    smooth: true
+    tracks:
+      slab_1:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 24t, position: [0, 0.083, 0]}
+        - {at: 48t, position: [0, 0, 0]}
+      slab_2:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 24t, position: [0, 0.165, 0]}
+        - {at: 48t, position: [0, 0, 0]}
+      slab_3:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 24t, position: [0, 0.247, 0]}
+        - {at: 48t, position: [0, 0, 0]}
+      body:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 24t, scale: [1.04, 1.04, 1.04]}
+        - {at: 48t, scale: [1, 1, 1]}
+      eruption:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 12t, scale: [1.16, 1.16, 1.16]}
+        - {at: 24t, scale: [0.92, 0.92, 0.92]}
+        - {at: 36t, scale: [1.1, 1.1, 1.1]}
+        - {at: 48t, scale: [1, 1, 1]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, 7]}
+        - {at: 48t, rotation: [0, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, -7]}
+        - {at: 48t, rotation: [0, 0, 0]}
+      bombs:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 25.714, 0]}
+        - {at: 24t, rotation: [0, 51.429, 0]}
+        - {at: 36t, rotation: [0, 77.143, 0]}
+        - {at: 48t, rotation: [0, 102.857, 0]}
+  walk:
+    length: 24t
+    loop: true
+    smooth: true
+    tracks:
+      slab_1:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 6t, position: [0, 0.195, 0]}
+        - {at: 12t, position: [0, 0, 0]}
+        - {at: 18t, position: [0, -0.045, 0]}
+        - {at: 24t, position: [0, 0, 0]}
+      slab_2:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 6t, position: [0, 0.39, 0]}
+        - {at: 12t, position: [0, 0, 0]}
+        - {at: 18t, position: [0, -0.09, 0]}
+        - {at: 24t, position: [0, 0, 0]}
+      slab_3:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 6t, position: [0, 0.585, 0]}
+        - {at: 12t, position: [0, 0, 0]}
+        - {at: 18t, position: [0, -0.135, 0]}
+        - {at: 24t, position: [0, 0, 0]}
+      body:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 6t, position: [0, 0.525, 0]}
+        - {at: 12t, position: [0, 0, 0]}
+        - {at: 18t, position: [0, -0.037, 0]}
+        - {at: 24t, position: [0, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 34]}
+        - {at: 24t, rotation: [0, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -34]}
+        - {at: 24t, rotation: [0, 0, 0]}
+      bombs:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 6t, rotation: [0, 12.857, 0]}
+        - {at: 12t, rotation: [0, 25.714, 0]}
+        - {at: 18t, rotation: [0, 38.571, 0]}
+        - {at: 24t, rotation: [0, 51.429, 0]}
+  attack:
+    length: 20t
+    loop: false
+    tracks:
+      slab_1:
+        - {at: 0t, position: [0, 0.255, 0]}
+        - {at: 5t, position: [0, -0.06, 0]}
+        - {at: 20t, position: [0, 0, 0]}
+      slab_2:
+        - {at: 0t, position: [0, 0.51, 0]}
+        - {at: 5t, position: [0, -0.12, 0]}
+        - {at: 20t, position: [0, 0, 0]}
+      slab_3:
+        - {at: 0t, position: [0, 0.765, 0]}
+        - {at: 5t, position: [0, -0.18, 0]}
+        - {at: 20t, position: [0, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [-140, 0, 20]}
+        - {at: 5t, rotation: [-30, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [-140, 0, -20]}
+        - {at: 5t, rotation: [-30, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+  cast:
+    length: 28t
+    loop: false
+    tracks:
+      slab_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, -14, 0], position: [0, 0.195, 0]}
+        - {at: 28t, rotation: [0, -16, 0], position: [0, 0.225, 0]}
+      slab_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 14, 0], position: [0, 0.39, 0]}
+        - {at: 28t, rotation: [0, 16, 0], position: [0, 0.45, 0]}
+      slab_3:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, -14, 0], position: [0, 0.585, 0]}
+        - {at: 28t, rotation: [0, -16, 0], position: [0, 0.675, 0]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 100]}
+        - {at: 28t, rotation: [0, 0, 108]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 0, -100]}
+        - {at: 28t, rotation: [0, 0, -108]}
+  hurt:
+    length: 8t
+    loop: false
+    tracks:
+      slab_3:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [-6, 8, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+      slab_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [0, -6, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+  phase-transition:
+    length: 44t
+    loop: false
+    tracks:
+      slab_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, position: [0, -0.068, 0]}
+        - {at: 26t, rotation: [0, -90, 0], position: [0, 0.375, 0]}
+        - {at: 44t, rotation: [0, -360, 0], position: [0, 0, 0]}
+      slab_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, position: [0, -0.135, 0]}
+        - {at: 26t, rotation: [0, 90, 0], position: [0, 0.75, 0]}
+        - {at: 44t, rotation: [0, 360, 0], position: [0, 0, 0]}
+      slab_3:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, position: [0, -0.203, 0]}
+        - {at: 26t, rotation: [0, -90, 0], position: [0, 1.125, 0]}
+        - {at: 44t, rotation: [0, -360, 0], position: [0, 0, 0]}
+  death:
+    length: 40t
+    loop: false
+    tracks:
+      slab_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, position: [0, 0.3, 0]}
+        - {at: 40t, rotation: [-6, 20, 7], position: [-0.225, 0, 0]}
+      slab_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, position: [0, 0.6, 0]}
+        - {at: 40t, rotation: [6, 40, 7], position: [0.225, -0.705, 0]}
+      slab_3:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, position: [0, 0.9, 0]}
+        - {at: 40t, rotation: [-6, 60, 7], position: [-0.225, -1.41, 0]}
+      body:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 14t, scale: [1.1, 1.1, 1.1]}
+        - {at: 40t, scale: [0.1, 0.1, 0.1]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 40t, rotation: [0, 0, 70], position: [0.3, -1.05, 0]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 40t, rotation: [0, 0, -70], position: [-0.3, -1.05, 0]}

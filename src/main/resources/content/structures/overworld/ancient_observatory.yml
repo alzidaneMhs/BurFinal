@@ -1,0 +1,14 @@
+id: burfinal:ancient_observatory
+name: "Ancient Observatory"
+dimension: OVERWORLD
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:skybreaker_range, burfinal:crownspine_peaks, burfinal:glassfrost_summit, burfinal:crystalback_range, burfinal:sunken_highlands, burfinal:thunderhead_highlands, burfinal:cloudsea_plateaus]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The lens still follows a star that no longer exists."
+loot-profile: burfinal:lore_uncommon

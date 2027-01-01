@@ -1,0 +1,9 @@
+id: burfinal:celestial_bridgeworks
+structure: burfinal:celestial_bridgeworks
+boss: burfinal:starforged_sentinel
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>The toll for the bridge is paid at the altar."}
+arena: burfinal:islands
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#7FA8FF>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

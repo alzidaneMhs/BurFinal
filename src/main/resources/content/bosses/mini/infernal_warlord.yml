@@ -1,0 +1,39 @@
+# Infernal Warlord, scourge of the Warcamp
+id: burfinal:infernal_warlord
+name: Infernal Warlord
+display-name: "<#FFD24A><bold>Infernal Warlord"
+title: Scourge of the Warcamp
+category: MINI_BOSS
+entity:
+  type: PIGLIN_BRUTE
+  scale: 1.5
+  width: 0.9
+  height: 2.9
+  equipment: {head: golden_helmet, chest: golden_chestplate, legs: golden_leggings, feet: golden_boots, main-hand: "golden_axe*"}
+attributes: {max-health: 860, attack-damage: 10.5, armor: 4, knockback-resistance: 0.6, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: VANILLA_ENHANCED
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 129, max-per-second: 322}
+  resistances: {LIGHTNING: -0.2}
+  factors: {}
+visual: {mode: VANILLA, with-pack: burfinal:infernal_warlord_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills: [infernal_warlord/butcher, infernal_warlord/raid, infernal_warlord/reinforcements, infernal_warlord/war_drums]
+phases:
+  - id: command
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [infernal_warlord/butcher, infernal_warlord/raid, infernal_warlord/reinforcements]
+  - id: last_stand
+    trigger: {type: HEALTH_PERCENT, value: 40}
+    transition: 2s
+    skills: [infernal_warlord/butcher, infernal_warlord/raid, infernal_warlord/reinforcements, infernal_warlord/war_drums]
+    modifiers: {damage-multiplier: 1.2, cooldown-multiplier: 0.75}
+    actions:
+      - {type: MESSAGE, text: "<red><i>Stand and fight, you cowards! All of you!"}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: YELLOW, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:infernal_warlord}
+limit: 5
+messages: {appears: "<gray>The last wave falls. The drums in the camp do not stop.", defeated: "<gray>The drums stop."}

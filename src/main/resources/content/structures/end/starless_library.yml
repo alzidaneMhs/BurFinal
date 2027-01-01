@@ -1,0 +1,14 @@
+id: burfinal:starless_library
+name: "Starless Library"
+dimension: END
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:silent_expanse, burfinal:voidfall_cliffs, burfinal:astral_shard_archipelago]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Every page is black. Some of them are blacker."
+loot-profile: burfinal:lore_rare

@@ -1,0 +1,12 @@
+# lockout: how long somebody who has finished it gets no rewards here again. 0s for no limit.
+id: burfinal:heart_of_the_end_sanctum
+name: Heart of the End Sanctum
+structure: burfinal:heart_of_the_end_sanctum
+encounter: burfinal:heart_of_the_end_sanctum
+entry:
+  marker: entrance
+  radius: 10
+  title: "<#FFD24A>Heart of the End Sanctum"
+  subtitle: "<gray>Listen. It beats."
+  sound: minecraft:entity.warden.heartbeat
+lockout: 0s

@@ -1,0 +1,43 @@
+{
+ "type": "minecraft:block_column",
+ "config": {
+  "direction": "down",
+  "allowed_placement": {
+   "type": "minecraft:matching_blocks",
+   "blocks": "minecraft:air"
+  },
+  "prioritize_tip": true,
+  "layers": [
+   {
+    "height": {
+     "type": "minecraft:biased_to_bottom",
+     "min_inclusive": 1,
+     "max_inclusive": 22
+    },
+    "provider": {
+     "type": "minecraft:weighted_state_provider",
+     "entries": [
+      {
+       "data": {
+        "Name": "minecraft:mangrove_roots",
+        "Properties": {
+         "waterlogged": "false"
+        }
+       },
+       "weight": 5
+      },
+      {
+       "data": {
+        "Name": "minecraft:muddy_mangrove_roots",
+        "Properties": {
+         "axis": "y"
+        }
+       },
+       "weight": 2
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

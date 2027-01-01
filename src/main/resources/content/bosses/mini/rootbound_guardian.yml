@@ -1,0 +1,36 @@
+# Rootbound Guardian, keeper of the Shrine
+id: burfinal:rootbound_guardian
+name: Rootbound Guardian
+display-name: "<#6BBF3B><bold>Rootbound Guardian"
+title: Keeper of the Shrine
+category: MINI_BOSS
+entity: {type: CREAKING, scale: 1.2, width: 1.1, height: 3.2}
+attributes: {max-health: 500, attack-damage: 8, armor: 4, knockback-resistance: 0.6}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 75, max-per-second: 188}
+  resistances: {FIRE: -0.3, MAGIC: 0.2}
+  factors: {akashic:elderwood: 0.8, burpath:wild: 0.85, burpath:nether: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:rootbound_guardian_pack}
+ai: {profile: FLYER, hover-height: 0, preferred-range: "2-6"}
+skills: [rootbound_guardian/roots, rootbound_guardian/stamp, rootbound_guardian/bramble_ring, rootbound_guardian/thorns]
+phases:
+  - id: asleep
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [rootbound_guardian/roots, rootbound_guardian/stamp, rootbound_guardian/bramble_ring]
+  - id: awake
+    trigger: {type: HEALTH_PERCENT, value: 45}
+    transition: 2s
+    skills: [rootbound_guardian/roots, rootbound_guardian/stamp, rootbound_guardian/bramble_ring, rootbound_guardian/thorns]
+    modifiers: {cooldown-multiplier: 0.75}
+    actions:
+      - {type: MESSAGE, text: "<#6BBF3B>The roots of the shrine begin to move."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: GREEN, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:rootbound_guardian}
+limit: 5
+messages:
+  appears: "<gray>The shrine was not empty. It was only standing very still."
+  defeated: "<gray>The Guardian takes root again. You are allowed to pass."

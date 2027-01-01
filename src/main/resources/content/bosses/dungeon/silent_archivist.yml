@@ -1,0 +1,48 @@
+# Silent Archivist, keeper of Unspoken Words
+id: burfinal:silent_archivist
+name: Silent Archivist
+display-name: "<#C45CFF><bold>Silent Archivist"
+title: Keeper of Unspoken Words
+category: DUNGEON_BOSS
+entity: {type: EVOKER, scale: 1.7, width: 1, height: 3.3}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1, movement-speed: 0.26, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {MAGIC: 0.3}
+  factors: {burpath:echo: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:silent_archivist_pack}
+ai: {profile: CASTER}
+skills:
+  - silent_archivist/hush
+  - silent_archivist/unwritten
+  - silent_archivist/restricted_section
+  - silent_archivist/between_the_lines
+  - silent_archivist/marginalia
+  - silent_archivist/erase
+phases:
+  - id: quiet
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [silent_archivist/hush, silent_archivist/unwritten, silent_archivist/restricted_section, silent_archivist/between_the_lines]
+  - id: silence
+    trigger: {type: HEALTH_PERCENT, value: 50}
+    transition: 2s
+    skills:
+      - silent_archivist/hush
+      - silent_archivist/unwritten
+      - silent_archivist/restricted_section
+      - silent_archivist/between_the_lines
+      - silent_archivist/marginalia
+      - silent_archivist/erase
+    modifiers: {cooldown-multiplier: 0.7}
+    actions:
+      - {type: MESSAGE, text: "<#C45CFF>He puts a finger to his lips. You can no longer hear your own steps."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PURPLE, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:silent_archivist}
+limit: 5
+messages:
+  appears: "<gray>A sign on the wall asks for silence. Somebody enforces it."
+  defeated: "<gray>He says a single word. It is the last one in the archive."

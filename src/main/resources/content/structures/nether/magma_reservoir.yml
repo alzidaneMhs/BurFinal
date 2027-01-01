@@ -1,0 +1,14 @@
+id: burfinal:magma_reservoir
+name: "Magma Reservoir"
+dimension: NETHER
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:infernal_crown_caldera, burfinal:magma_ocean_shelves, burfinal:blackglass_inferno_peaks, burfinal:ashen_titan_fields]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Someone saved it for later."
+loot-profile: burfinal:mine_uncommon

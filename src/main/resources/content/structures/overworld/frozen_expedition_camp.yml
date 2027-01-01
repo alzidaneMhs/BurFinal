@@ -1,0 +1,14 @@
+id: burfinal:frozen_expedition_camp
+name: "Frozen Expedition Camp"
+dimension: OVERWORLD
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:glacierfall_basin, burfinal:glassfrost_summit, burfinal:frostfang_expanse, burfinal:skybreaker_range]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The last entry in the journal is only a number."
+loot-profile: burfinal:camp_common

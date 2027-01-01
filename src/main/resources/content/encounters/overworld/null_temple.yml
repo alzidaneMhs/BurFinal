@@ -1,0 +1,12 @@
+id: burfinal:null_temple
+structure: burfinal:null_temple
+boss: burfinal:hollow_sovereign
+trigger: BOSS_SUMMON
+stages:
+  - type: TOUCH
+    marker: altar
+    text: "<gray>There are two empty sockets in the altar. They look like rift shards."
+    item: {id: rift_shard, amount: 2, consumed: true}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#8A2BE2>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

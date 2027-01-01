@@ -1,0 +1,14 @@
+id: burfinal:astral_forge
+name: "Astral Forge"
+dimension: END
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:obsidian_starfall_craters, burfinal:astral_shard_archipelago]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Stars are only metal that nobody has claimed."
+loot-profile: burfinal:mine_epic

@@ -1,0 +1,146 @@
+# What Vharos, Keeper of the Hoard can do.
+skills:
+  hoard_dragon/claws:
+    name: Claws
+    description: A wide blow to the front.
+    avoid: Get behind it. The direction no longer changes once the cone is drawn.
+    cooldown: 6s
+    cast: 20t
+    recover: 14t
+    target: AREA_AROUND_BOSS
+    area: {shape: CONE, radius: 7, angle: 110}
+    distance: "0-7"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop}
+    actions:
+      - {type: DAMAGE, amount: 21, kind: [FIRE], fire: 80t}
+      - {type: KNOCKBACK, strength: 0.5, lift: 0.25}
+      - {type: PARTICLE, particle: LAVA, at: AREA, count: 1, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4}
+  hoard_dragon/breath_of_fire:
+    name: Breath of Fire
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 24, width: 5}
+    distance: "3-24"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 26, kind: [FIRE], fire: 80t}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: LAVA, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4}
+  hoard_dragon/bull_rush:
+    name: Bull Rush
+    description: Lowers its head and runs through everything in its way.
+    avoid: Step off the line. It cannot turn while it runs.
+    cooldown: 11s
+    cast: 24t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 18, width: 4}
+    distance: "4-18"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.2, speed: 2.4}
+      - {type: DAMAGE, amount: 27.5, kind: [FIRE], fire: 80t, delay: 4t}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.4, delay: 4t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4}
+  hoard_dragon/burning_gold:
+    name: Burning Gold
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 15}
+    distance: "0-23"
+    telegraph: {color: "#FFD24A", sound: minecraft:entity.piglin.angry, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: WAX_ON
+        color: "#FFD24A"
+        at: RANDOM
+        times: 11
+        actions:
+          - {type: DAMAGE, amount: 23, kind: [MELEE]}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:block.anvil.land, volume: 1.4, times: 3, every: 18t}
+  hoard_dragon/tail_sweep:
+    name: Tail Sweep
+    description: Everything burns except for the ground right next to it.
+    avoid: "Go close to the boss, into the middle of the ring."
+    cooldown: 13s
+    cast: 36t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 11, inner-radius: 3}
+    distance: "0-11"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 28.5, kind: [FIRE], fire: 80t}
+      - {type: PARTICLE, particle: LAVA, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4}
+  hoard_dragon/smoldering_ground:
+    name: Smoldering Ground
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3
+        arm: 24t
+        duration: 200t
+        every: 20t
+        particle: LAVA
+        color: "#FF4E1A"
+        at: RANDOM
+        count: 4
+        actions:
+          - {type: DAMAGE, amount: 6.5, kind: [FIRE], fire: 80t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4}
+  hoard_dragon/greed:
+    name: Greed
+    description: Becomes much faster for a moment.
+    avoid: Keep your distance until it calms down.
+    cooldown: 30s
+    cast: 16t
+    recover: 0t
+    target: SELF
+    distance: "0-48"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, outline: false}
+    actions:
+      - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: 0.35, duration: 8s}
+      - {type: PARTICLE, particle: LAVA, at: BOSS, count: 6, spread: 0.3, times: 16, every: 10t, height: 1}
+      - {type: PLAY_SOUND, sound: minecraft:block.lava.pop, volume: 1.4, pitch: 0.7}
+  hoard_dragon/dragonfire:
+    name: Dragonfire
+    description: Gathers all of its power for one enormous strike.
+    avoid: "Go to the boss: right next to it is the only safe place."
+    cooldown: 50s
+    cast: 70t
+    recover: 60t
+    weight: 14
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 25, inner-radius: 5}
+    distance: "0-32"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, fill: true, title: "<red>It takes a very deep breath."}
+    actions:
+      - {type: DAMAGE, amount: 38, kind: [FIRE], fire: 80t, at-edge: 0.5}
+      - {type: KNOCKBACK, strength: 1.6, lift: 0.7}
+      - {type: PARTICLE, particle: LAVA, at: AREA, count: 4, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4, pitch: 0.6}

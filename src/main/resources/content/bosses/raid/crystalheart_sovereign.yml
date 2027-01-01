@@ -1,0 +1,73 @@
+# Crystalheart Sovereign, the Mountain's Pulse
+id: burfinal:crystalheart_sovereign
+name: Crystalheart Sovereign
+display-name: "<#E79BFF><bold>Crystalheart Sovereign"
+title: "The Mountain's Pulse"
+category: RAID_BOSS
+entity: {type: SHULKER, scale: 3, width: 3, height: 3}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {MAGIC: 0.4, SOUND: -0.3, PROJECTILE: 0.2}
+  factors: {burpath:echo: 1.15}
+visual: {mode: RESOURCE_PACK_MODEL, model: burfinal:crystalheart_sovereign, fallback: VANILLA}
+ai: {profile: SENTINEL}
+skills:
+  - crystalheart_sovereign/heartbeat
+  - crystalheart_sovereign/veins
+  - crystalheart_sovereign/pulse
+  - crystalheart_sovereign/inner_light
+  - crystalheart_sovereign/crystal_growth
+  - crystalheart_sovereign/shards
+  - crystalheart_sovereign/fractures
+  - crystalheart_sovereign/heartbreak
+phases:
+  - id: slow_pulse
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills:
+      - crystalheart_sovereign/heartbeat
+      - crystalheart_sovereign/veins
+      - crystalheart_sovereign/pulse
+      - crystalheart_sovereign/inner_light
+      - crystalheart_sovereign/crystal_growth
+  - id: racing_pulse
+    trigger: {type: HEALTH_PERCENT, value: 60}
+    transition: 2s
+    skills:
+      - crystalheart_sovereign/heartbeat
+      - crystalheart_sovereign/veins
+      - crystalheart_sovereign/pulse
+      - crystalheart_sovereign/inner_light
+      - crystalheart_sovereign/crystal_growth
+      - crystalheart_sovereign/shards
+      - crystalheart_sovereign/fractures
+    modifiers: {cooldown-multiplier: 0.75}
+    actions:
+      - {type: MESSAGE, text: "<#E79BFF>The heart beats faster. The whole cave beats with it."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: arrhythmia
+    trigger: {type: HEALTH_PERCENT, value: 25}
+    transition: 2s
+    skills:
+      - crystalheart_sovereign/heartbeat
+      - crystalheart_sovereign/veins
+      - crystalheart_sovereign/pulse
+      - crystalheart_sovereign/inner_light
+      - crystalheart_sovereign/crystal_growth
+      - crystalheart_sovereign/shards
+      - crystalheart_sovereign/fractures
+      - crystalheart_sovereign/heartbreak
+    modifiers: {damage-taken-multiplier: 1.2, cooldown-multiplier: 0.55}
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<#E79BFF>There is no rhythm left."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PINK, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:crystalheart_sovereign}
+limit: 2
+messages:
+  appears: "<gray>Four pylons light up. Whatever lies in the middle is well protected."
+  defeated: "<gray>The heart stops. The crystals keep glowing, for now."

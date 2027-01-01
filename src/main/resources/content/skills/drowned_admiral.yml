@@ -1,0 +1,131 @@
+# What Drowned Admiral can do.
+skills:
+  drowned_admiral/harpoon:
+    name: Harpoon
+    description: Shoots at its target.
+    avoid: Strafe or hide behind something solid.
+    cooldown: 5s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 1
+        spread: 0
+        speed: 1.4
+        homing: 0
+        range: 36
+        particle: SPLASH
+        color: "#2F9FD6"
+        item: TRIDENT
+        on-hit:
+          - {type: DAMAGE, amount: 13, kind: [MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 3s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4}
+  drowned_admiral/boarding_cut:
+    name: Boarding Cut
+    description: A wide blow to the front.
+    avoid: Get behind it. The direction no longer changes once the cone is drawn.
+    cooldown: 6s
+    cast: 20t
+    recover: 14t
+    target: AREA_AROUND_BOSS
+    area: {shape: CONE, radius: 6, angle: 100}
+    distance: "0-6"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient}
+    actions:
+      - {type: DAMAGE, amount: 17, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.5, lift: 0.25}
+      - {type: PARTICLE, particle: SPLASH, at: AREA, count: 1, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4}
+  drowned_admiral/broadside:
+    name: Broadside
+    description: The ground breaks open again and again around the place where its target was.
+    avoid: Leave the area. Each small circle shows a moment before where it will hit.
+    cooldown: 8s
+    cast: 24t
+    recover: 10t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "0-28"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, fill: true}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2
+        arm: 18t
+        duration: 4t
+        every: 10t
+        particle: SPLASH
+        color: "#2F9FD6"
+        at: RANDOM
+        times: 6
+        actions:
+          - {type: DAMAGE, amount: 17, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4}
+  drowned_admiral/all_hands_on_deck:
+    name: All Hands on Deck
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 5}
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, outline: false}
+    actions:
+      - type: SUMMON_ENTITY
+        entity: DROWNED
+        count: "3"
+        radius: 6
+        health: 24
+        damage: 6
+        most-alive: 6
+        lifetime: 90s
+        name: "<blue>Drowned Sailor"
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 0.8}
+  drowned_admiral/ramming_speed:
+    name: Ramming Speed
+    description: Lowers its head and runs through everything in its way.
+    avoid: Step off the line. It cannot turn while it runs.
+    cooldown: 11s
+    cast: 24t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 14, width: 3}
+    distance: "4-14"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.2, speed: 2.4}
+      - {type: DAMAGE, amount: 22, kind: [MAGIC], delay: 4t}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.4, delay: 4t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4}
+  drowned_admiral/cannonade:
+    name: Cannonade
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 14}
+    distance: "0-22"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: SPLASH
+        color: "#2F9FD6"
+        at: RANDOM
+        times: 10
+        actions:
+          - {type: DAMAGE, amount: 18.5, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4, times: 3, every: 18t}

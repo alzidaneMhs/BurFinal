@@ -1,0 +1,23 @@
+# The generation of the world burfinal:nether. Read when the server starts, for chunks that do not exist yet.
+dimension: burfinal:nether
+
+# How large biomes and regions are. 1 is normal, 2 is twice as large. From 0.4 to 4.
+region-size: 1
+
+# Biomes that are not generated. Their neighbors take their place. Example: [burfinal:void_wastes]
+disabled-biomes: []
+
+# How far apart structures are, in chunks. spacing is the average distance and separation the least one, which must be smaller.
+# Lower numbers mean more structures, and more work for the server while it generates chunks.
+structures:
+  nether: {spacing: 20, separation: 9}
+
+# How often structures of a rarity are chosen, compared to normal. 0 turns them off, 2 makes them twice as likely.
+# The weight of a single structure is in its file in the folder structures/.
+rarity-multipliers:
+  COMMON: 1
+  UNCOMMON: 1
+  RARE: 1
+  EPIC: 1
+  LEGENDARY: 1
+  MYTHIC: 1

@@ -1,0 +1,14 @@
+id: burfinal:dragons_rest
+name: "Dragon's Rest"
+dimension: OVERWORLD
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:embercrag_mountains, burfinal:obsidian_divide, burfinal:skybreaker_range, burfinal:crystalback_range]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It sleeps on what it took. Tread softly."
+loot-profile: burfinal:treasure_legendary

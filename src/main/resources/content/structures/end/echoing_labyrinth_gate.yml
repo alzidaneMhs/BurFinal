@@ -1,0 +1,14 @@
+id: burfinal:echoing_labyrinth_gate
+name: "Echoing Labyrinth Gate"
+dimension: END
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:silent_expanse, burfinal:pale_endstone_barrens, burfinal:obsidian_starfall_craters]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "You will hear yourself walking behind you."
+loot-profile: burfinal:treasure_rare

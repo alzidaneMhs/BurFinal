@@ -1,0 +1,12 @@
+id: burfinal:blackglass_inferno_peaks
+name: "Blackglass Inferno Peaks"
+dimension: NETHER
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Mountains of obsidian and basalt."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ashen_watchfort, burfinal:wither_reliquary, burfinal:ancient_blaze_foundry, burfinal:obsidian_chain_fortress, burfinal:lavafall_citadel, burfinal:infernal_observatory, burfinal:lost_expedition_station, burfinal:fossilized_dragon_shrine, burfinal:cinder_crypt, burfinal:ember_vault, burfinal:magma_reservoir, burfinal:broken_portal_nexus]

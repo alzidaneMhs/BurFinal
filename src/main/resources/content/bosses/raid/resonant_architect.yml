@@ -1,0 +1,66 @@
+# The Resonant Architect, builder of the Choir
+id: burfinal:resonant_architect
+name: The Resonant Architect
+display-name: "<#E79BFF><bold>The Resonant Architect"
+title: Builder of the Choir
+category: RAID_BOSS
+entity: {type: ILLUSIONER, scale: 1.8, width: 1.1, height: 3.5}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1, movement-speed: 0.26, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {MAGIC: 0.4, SOUND: -0.3, PROJECTILE: 0.2}
+  factors: {burpath:echo: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:resonant_architect_pack}
+ai: {profile: CASTER}
+skills:
+  - resonant_architect/tuning_fork
+  - resonant_architect/blueprint
+  - resonant_architect/harmony
+  - resonant_architect/octave
+  - resonant_architect/rearrange
+  - resonant_architect/echo
+  - resonant_architect/chord
+  - resonant_architect/finale
+phases:
+  - id: prelude
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [resonant_architect/tuning_fork, resonant_architect/blueprint, resonant_architect/harmony, resonant_architect/octave]
+  - id: fugue
+    trigger: {type: HEALTH_PERCENT, value: 66}
+    transition: 2s
+    skills:
+      - resonant_architect/tuning_fork
+      - resonant_architect/blueprint
+      - resonant_architect/harmony
+      - resonant_architect/octave
+      - resonant_architect/rearrange
+      - resonant_architect/echo
+      - resonant_architect/chord
+    modifiers: {cooldown-multiplier: 0.85}
+    actions:
+      - {type: MESSAGE, text: "<#E79BFF><i>You found the melody. Now listen to the second voice."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: finale
+    trigger: {type: HEALTH_PERCENT, value: 28}
+    transition: 2s
+    skills:
+      - resonant_architect/tuning_fork
+      - resonant_architect/blueprint
+      - resonant_architect/harmony
+      - resonant_architect/octave
+      - resonant_architect/rearrange
+      - resonant_architect/chord
+      - resonant_architect/finale
+    reset-cooldowns: true
+    modifiers: {damage-multiplier: 1.1, cooldown-multiplier: 0.55}
+    bar-color: WHITE
+    actions:
+      - {type: MESSAGE, text: "<#E79BFF><i>No more rests."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PINK, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:resonant_architect}
+limit: 2
+messages: {appears: "<gray>The four tones hang in the air and take the shape of a man.", defeated: "<gray>The last chord fades. It was in tune."}

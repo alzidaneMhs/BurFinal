@@ -1,0 +1,9 @@
+id: burfinal:tempest_beacon
+structure: burfinal:tempest_beacon
+boss: burfinal:storm_roc
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>Light the beacon at the altar. Somebody will see it."}
+arena: burfinal:ruins
+rules: {on-empty: RESET, empty-after: 20s, pause-limit: 5m, time-limit: 15m, cooldown: 2h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#F2E94E>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

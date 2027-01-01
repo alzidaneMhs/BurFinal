@@ -1,0 +1,108 @@
+# What Abyssal Archivist can do.
+skills:
+  abyssal_archivist/ink:
+    name: Ink
+    description: Shoots at its target.
+    avoid: Strafe or hide behind something solid.
+    cooldown: 5s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 3
+        spread: 24
+        speed: 0.9
+        homing: 0
+        range: 36
+        particle: SPLASH
+        color: "#2F9FD6"
+        on-hit:
+          - {type: DAMAGE, amount: 13, kind: [MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 3s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4}
+  abyssal_archivist/blot_out:
+    name: Blot Out
+    description: Weakens somebody who thinks they are far enough away.
+    avoid: "Stay in the middle of the group, or drink milk."
+    cooldown: 16s
+    cast: 14t
+    recover: 6t
+    target: RANDOM_VALID_PLAYER
+    distance: "0-40"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, outline: false}
+    actions:
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:blindness, duration: 5s, level: 1}
+      - {type: PARTICLE, particle: SPLASH, at: TARGETS, count: 20, spread: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:entity.elder_guardian.ambient, volume: 1.4, pitch: 1.4}
+  abyssal_archivist/shelves:
+    name: Shelves
+    description: Locks its target in for a moment.
+    avoid: Break through or jump over it with help. It falls down by itself after a few seconds.
+    cooldown: 24s
+    cast: 22t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 4}
+    distance: "3-26"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient}
+    actions:
+      - {type: SET_BLOCK_WITH_REVERT, block: minecraft:chiseled_bookshelf, at: OUTLINE, height: 3, duration: 6s, most: 40}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4}
+  abyssal_archivist/loose_pages:
+    name: Loose Pages
+    description: Shots into all directions.
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 14
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 1
+        every: 14t
+        particle: SPLASH
+        color: "#2F9FD6"
+        on-hit:
+          - {type: DAMAGE, amount: 12, kind: [MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4, times: 1, every: 14t}
+  abyssal_archivist/footnotes:
+    name: Footnotes
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 5}
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: VEX, count: "2", radius: 6, health: 14, damage: 4, most-alive: 6, lifetime: 90s, name: "<blue>Footnote"}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 0.8}
+  abyssal_archivist/index:
+    name: Index
+    description: "Four lines at once, in the shape of a cross."
+    avoid: Stand between the lines.
+    cooldown: 12s
+    cast: 32t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CROSS, radius: 16, width: 3}
+    distance: "0-16"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 20.5, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.6}
+      - {type: PARTICLE, particle: SPLASH, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4}

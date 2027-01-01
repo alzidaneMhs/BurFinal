@@ -1,0 +1,14 @@
+id: burfinal:echo_monastery
+name: "Echo Monastery"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:echoing_deep]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "They took a vow of silence. It kept them alive for eleven years."
+loot-profile: burfinal:echo_rare

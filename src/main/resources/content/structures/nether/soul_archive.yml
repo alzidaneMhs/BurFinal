@@ -1,0 +1,14 @@
+id: burfinal:soul_archive
+name: "Soul Archive"
+dimension: NETHER
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:soulfire_chasm, burfinal:warped_sky_bridges]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Names are filed under what they regretted."
+loot-profile: burfinal:lore_uncommon

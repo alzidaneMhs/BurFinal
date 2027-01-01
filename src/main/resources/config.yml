@@ -1,8 +1,0 @@
-# BurFinal configuration. Changes are read when the server starts.
-
-worldgen:
-  # Adds the biome, terrain and structures of BurFinal, and the world burfinal:poc.
-  #
-  # Only turn this off in a test world, or when the server does not start because of the world generation.
-  # Without it, the world burfinal:poc is no longer loaded.
-  enabled: true

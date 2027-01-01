@@ -1,0 +1,121 @@
+# What Astral Smith can do.
+skills:
+  astral_smith/starhammer:
+    name: Starhammer
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 7}
+    distance: "0-8"
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 18.5, kind: [MAGIC], at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1.3, lift: 0.45}
+      - {type: PARTICLE, particle: END_ROD, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4}
+  astral_smith/hot_stars:
+    name: Hot Stars
+    description: The ground breaks open again and again around the place where its target was.
+    avoid: Leave the area. Each small circle shows a moment before where it will hit.
+    cooldown: 8s
+    cast: 24t
+    recover: 10t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "0-28"
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, fill: true}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2
+        arm: 18t
+        duration: 4t
+        every: 14t
+        particle: END_ROD
+        color: "#7FA8FF"
+        at: RANDOM
+        times: 5
+        actions:
+          - {type: DAMAGE, amount: 17, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4}
+  astral_smith/meteor_strike:
+    name: Meteor Strike
+    description: Jumps at its target and lands hard.
+    avoid: Leave the circle while it is in the air.
+    cooldown: 10s
+    cast: 16t
+    recover: 20t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "5-22"
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.75, speed: 1.7}
+      - {type: DAMAGE, amount: 19.5, kind: [MAGIC], delay: 18t}
+      - {type: KNOCKBACK, strength: 0.9, lift: 0.45, delay: 18t}
+      - {type: PARTICLE, particle: END_ROD, at: AREA, count: 2, spread: 0.3, delay: 18t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4, delay: 18t}
+  astral_smith/unfinished_stars:
+    name: Unfinished Stars
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 5}
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: VEX, count: "2", radius: 6, health: 14, damage: 4, most-alive: 6, lifetime: 90s, name: "<aqua>Unfinished Star"}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 0.8}
+  astral_smith/star_metal:
+    name: Star Metal
+    description: A shield that holds back damage worth 8 percent of its health.
+    avoid: "Hit it with everything you have. When the shield breaks, it can hardly move."
+    cooldown: 40s
+    cast: 20t
+    recover: 4t
+    target: SELF
+    distance: "0-48"
+    tags: [defense]
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, outline: false}
+    actions:
+      - type: SHIELD
+        percent: 8
+        duration: 12s
+        on-break:
+          - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: -0.9, duration: 4s}
+          - {type: PLAY_SOUND, sound: minecraft:item.shield.break, volume: 1.4}
+          - {type: PARTICLE, particle: END_ROD, at: BOSS, count: 20, spread: 0.3}
+          - {type: ACTION_BAR, text: "<aqua>The star metal breaks!"}
+      - {type: PARTICLE, particle: END_ROD, at: BOSS, count: 20, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.activate, volume: 1.4}
+  astral_smith/sparks_of_the_anvil:
+    name: Sparks of the Anvil
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 13}
+    distance: "0-21"
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: END_ROD
+        color: "#7FA8FF"
+        at: RANDOM
+        times: 10
+        actions:
+          - {type: DAMAGE, amount: 18.5, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4, times: 3, every: 18t}

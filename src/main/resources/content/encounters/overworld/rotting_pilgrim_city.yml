@@ -1,0 +1,9 @@
+id: burfinal:rotting_pilgrim_city
+structure: burfinal:rotting_pilgrim_city
+boss: burfinal:rotmire_abomination
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>The pilgrims have left offerings at the altar. Do not take any."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#A05BD6>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

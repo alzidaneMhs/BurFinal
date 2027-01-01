@@ -1,0 +1,130 @@
+# What The Glass Pharaoh can do.
+skills:
+  glass_pharaoh/burning_glass:
+    name: Burning Glass
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 24, width: 3}
+    distance: "3-24"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 21, kind: [FIRE], fire: 60t}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: FLAME, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+  glass_pharaoh/molten_sand:
+    name: Molten Sand
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3
+        arm: 24t
+        duration: 200t
+        every: 20t
+        particle: FLAME
+        color: "#FF8C1A"
+        at: RANDOM
+        count: 3
+        actions:
+          - {type: DAMAGE, amount: 5, kind: [FIRE], fire: 60t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+  glass_pharaoh/servants:
+    name: Servants
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 7}
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: HUSK, count: "2-4", radius: 6, health: 18, damage: 4, most-alive: 8, lifetime: 90s, name: "<yellow>Servant"}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 0.8}
+  glass_pharaoh/splinters:
+    name: Splinters
+    description: Shots into all directions.
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 16
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 1
+        every: 14t
+        particle: FLAME
+        color: "#FF8C1A"
+        on-hit:
+          - {type: DAMAGE, amount: 12, kind: [FIRE], fire: 60t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4, times: 1, every: 14t}
+  glass_pharaoh/mirage:
+    name: Mirage
+    description: "Vanishes, appears behind its target and strikes."
+    avoid: Turn around and step back when it vanishes. The circle shows where it will hit.
+    cooldown: 11s
+    cast: 14t
+    recover: 18t
+    target: CURRENT_TARGET
+    distance: "4-24"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - {type: PARTICLE, particle: FLAME, at: BOSS, count: 12, spread: 0.3}
+      - {type: TELEPORT, to: BEHIND_TARGET, distance: 2.5}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 16t
+        duration: 4t
+        every: 20t
+        particle: FLAME
+        color: "#FF8C1A"
+        at: TARGETS
+        actions:
+          - {type: DAMAGE, amount: 18, kind: [FIRE], fire: 60t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4, delay: 16t}
+  glass_pharaoh/rain_of_glass:
+    name: Rain of Glass
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 13}
+    distance: "0-21"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: FLAME
+        color: "#FF8C1A"
+        at: RANDOM
+        times: 10
+        actions:
+          - {type: DAMAGE, amount: 18.5, kind: [FIRE], fire: 60t}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4, times: 3, every: 18t}

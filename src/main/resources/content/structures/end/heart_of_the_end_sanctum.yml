@@ -1,0 +1,14 @@
+id: burfinal:heart_of_the_end_sanctum
+name: "Heart of the End Sanctum"
+dimension: END
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:gravity_broken_islands, burfinal:astral_shard_archipelago, burfinal:silent_expanse]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It beats in the ground, and the ground beats back."
+loot-profile: burfinal:treasure_legendary

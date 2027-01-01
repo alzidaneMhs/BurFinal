@@ -1,0 +1,14 @@
+id: burfinal:aerial_trading_post
+name: "Aerial Trading Post"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:cloudsea_plateaus, burfinal:floating_crown_isles, burfinal:hanging_garden_isles, burfinal:shattered_sky_archipelago]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Prices are high up here."
+loot-profile: burfinal:treasure_rare

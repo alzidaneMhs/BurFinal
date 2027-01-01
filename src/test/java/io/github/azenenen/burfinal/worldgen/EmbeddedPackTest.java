@@ -8,7 +8,7 @@ import io.papermc.paper.datapack.DatapackRegistrar;
 import io.papermc.paper.datapack.DiscoveredDatapack;
 import java.io.IOException;
 import java.lang.reflect.Proxy;
-import java.net.URI;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -20,7 +20,7 @@ import org.slf4j.helpers.NOPLogger;
 class EmbeddedPackTest {
 
     private interface Answer {
-        Object discover(URI folder, String id) throws IOException;
+        Object discover(Object folder, String id) throws IOException;
     }
 
     private final List<Object> options = new ArrayList<>();
@@ -32,11 +32,13 @@ class EmbeddedPackTest {
             assertEquals(3, arguments.length);
             @SuppressWarnings("unchecked")
             var configure = (Consumer<DatapackRegistrar.Configurer>) arguments[2];
-            configure.accept(fake(DatapackRegistrar.Configurer.class, (option, values) -> {
+            var self = new DatapackRegistrar.Configurer[1];
+            self[0] = fake(DatapackRegistrar.Configurer.class, (option, values) -> {
                 options.add(option + "=" + values[0]);
-                return null;
-            }));
-            return answer.discover((URI) arguments[0], (String) arguments[1]);
+                return self[0];
+            });
+            configure.accept(self[0]);
+            return answer.discover(arguments[0], (String) arguments[1]);
         });
     }
 
@@ -62,8 +64,7 @@ class EmbeddedPackTest {
         var pack = new EmbeddedPack();
         assertTrue(pack.problem().isPresent(), "nothing has been found yet");
         pack.discover(server((folder, id) -> {
-            assertTrue(folder.getPath().endsWith("burfinal_worldgen/") || folder.getPath().endsWith("burfinal_worldgen"),
-                    folder.toString());
+            assertTrue(folder.toString().matches(".*burfinal_worldgen/?"), folder.toString());
             return found("BurFinal/" + id);
         }), NOPLogger.NOP_LOGGER);
         assertEquals(Optional.of("BurFinal/worldgen"), pack.name());
@@ -84,6 +85,22 @@ class EmbeddedPackTest {
 
         pack.discover(server((folder, id) -> null), NOPLogger.NOP_LOGGER);
         assertTrue(pack.problem().orElseThrow().contains("did not accept"));
+    }
+
+    /** The settings of the owner lie above the pack of the plugin. */
+    @Test
+    void theSettingsAreASecondPack() {
+        var pack = new EmbeddedPack();
+        var ids = new ArrayList<String>();
+        pack.settings(Path.of("settings"), 3);
+        pack.discover(server((folder, id) -> {
+            ids.add(id + (folder instanceof Path ? " " + folder : ""));
+            return found("BurFinal/" + id);
+        }), NOPLogger.NOP_LOGGER);
+        assertEquals(List.of("worldgen", "worldgen_settings settings"), ids);
+        assertEquals(List.of("autoEnableOnServerStart=true", "autoEnableOnServerStart=true", "position=true"), options);
+        assertEquals(3, pack.changes());
+        assertEquals(Optional.of("BurFinal/worldgen"), pack.name());
     }
 
     @Test

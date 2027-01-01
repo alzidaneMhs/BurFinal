@@ -1,0 +1,73 @@
+# Enderman Sovereign, do Not Look at the King
+id: burfinal:enderman_sovereign
+name: Enderman Sovereign
+display-name: "<#C45CFF><bold>Enderman Sovereign"
+title: Do Not Look at the King
+category: RAID_BOSS
+entity: {type: ENDERMAN, scale: 1.7, width: 1, height: 4.9}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {MAGIC: 0.3}
+  factors: {burpath:echo: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:enderman_sovereign_pack}
+ai: {profile: SKIRMISHER}
+skills:
+  - enderman_sovereign/royal_prerogative
+  - enderman_sovereign/stare
+  - enderman_sovereign/courtiers
+  - enderman_sovereign/bow_before_me
+  - enderman_sovereign/pearls
+  - enderman_sovereign/banishment
+  - enderman_sovereign/purple_carpet
+  - enderman_sovereign/look_away
+phases:
+  - id: court
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills:
+      - enderman_sovereign/royal_prerogative
+      - enderman_sovereign/stare
+      - enderman_sovereign/courtiers
+      - enderman_sovereign/bow_before_me
+      - enderman_sovereign/pearls
+  - id: insulted
+    trigger: {type: HEALTH_PERCENT, value: 66}
+    transition: 2s
+    skills:
+      - enderman_sovereign/royal_prerogative
+      - enderman_sovereign/stare
+      - enderman_sovereign/courtiers
+      - enderman_sovereign/bow_before_me
+      - enderman_sovereign/pearls
+      - enderman_sovereign/banishment
+      - enderman_sovereign/purple_carpet
+    modifiers: {cooldown-multiplier: 0.8}
+    actions:
+      - {type: MESSAGE, text: "<#C45CFF><i>You looked."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: exile
+    trigger: {type: HEALTH_PERCENT, value: 28}
+    transition: 2s
+    skills:
+      - enderman_sovereign/royal_prerogative
+      - enderman_sovereign/stare
+      - enderman_sovereign/courtiers
+      - enderman_sovereign/bow_before_me
+      - enderman_sovereign/pearls
+      - enderman_sovereign/banishment
+      - enderman_sovereign/purple_carpet
+      - enderman_sovereign/look_away
+    modifiers: {damage-multiplier: 1.25, speed-multiplier: 1.2, cooldown-multiplier: 0.6}
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<#C45CFF>The court disappears. He stays."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PURPLE, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:enderman_sovereign}
+limit: 2
+messages:
+  appears: "<gray>Everybody in the hall turns away. It would be wise to do the same."
+  defeated: "<gray>The Sovereign closes his eyes. Now you may look."

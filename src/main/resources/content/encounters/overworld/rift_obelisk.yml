@@ -1,0 +1,12 @@
+id: burfinal:rift_obelisk
+structure: burfinal:rift_obelisk
+boss: burfinal:null_herald
+trigger: BOSS_SUMMON
+stages:
+  - type: TOUCH
+    marker: altar
+    text: "<gray>The altar of the obelisk wants an ender pearl."
+    item: {id: minecraft:ender_pearl, amount: 1, consumed: true}
+arena: burfinal:ruins
+rules: {on-empty: RESET, empty-after: 20s, pause-limit: 5m, time-limit: 10m, cooldown: 1h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#8A2BE2>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

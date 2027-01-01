@@ -1,0 +1,282 @@
+{
+ "type": "burfinal:end",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "burfinal:end",
+  "biome_source": {
+   "type": "minecraft:multi_noise",
+   "biomes": [
+    {
+     "biome": "burfinal:silent_expanse",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.0023
+      ],
+      "humidity": [
+       -2.0,
+       -0.213
+      ],
+      "continentalness": [
+       0.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:pale_endstone_barrens",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.0023
+      ],
+      "humidity": [
+       -0.213,
+       -0.0023
+      ],
+      "continentalness": [
+       0.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:voidfall_cliffs",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.0023
+      ],
+      "humidity": [
+       -0.0023,
+       0.211
+      ],
+      "continentalness": [
+       0.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:obsidian_starfall_craters",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.0023
+      ],
+      "humidity": [
+       0.211,
+       2.0
+      ],
+      "continentalness": [
+       0.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:astral_shard_archipelago",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       -0.2408
+      ],
+      "continentalness": [
+       0.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:chorus_cathedral_groves",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       2.0
+      ],
+      "humidity": [
+       -0.2408,
+       -0.0464
+      ],
+      "continentalness": [
+       0.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:gravity_broken_islands",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       2.0
+      ],
+      "humidity": [
+       -0.0464,
+       0.1344
+      ],
+      "continentalness": [
+       0.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:astral_skyreach",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       2.0
+      ],
+      "humidity": [
+       0.1344,
+       2.0
+      ],
+      "continentalness": [
+       0.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:outer_void",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       0.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

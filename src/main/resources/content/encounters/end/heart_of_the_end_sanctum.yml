@@ -1,0 +1,14 @@
+id: burfinal:heart_of_the_end_sanctum
+structure: burfinal:heart_of_the_end_sanctum
+boss: burfinal:heart_of_the_end
+trigger: DUNGEON_ENTRY
+entry: {marker: entrance, radius: 10}
+wards: {marker: pylon, hits: 5}
+stages:
+  - {type: TOUCH, marker: altar, text: "<#C45CFF>The heart is asleep. Touch the altar to wake it."}
+arena: burfinal:islands
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages:
+  begins: "<#C45CFF>Six crystals protect the heart. Destroy them, and watch your step!"
+  won: "<#FFD24A>The place is quiet. It will stay like this for a while."
+  lost: "<gray>The place falls asleep again. It will remember you."

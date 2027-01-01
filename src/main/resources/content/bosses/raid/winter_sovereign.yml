@@ -1,0 +1,67 @@
+# Winter Sovereign, the King Under the Ice
+id: burfinal:winter_sovereign
+name: Winter Sovereign
+display-name: "<#9BE3FF><bold>Winter Sovereign"
+title: The King Under the Ice
+category: RAID_BOSS
+entity:
+  type: SKELETON
+  scale: 2.1
+  width: 1.3
+  height: 4.1
+  equipment: {head: "diamond_helmet*", chest: "diamond_chestplate*", legs: "diamond_leggings*", feet: "diamond_boots*", main-hand: "diamond_sword*"}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {FROST: 1, FIRE: -0.3}
+  factors: {akashic:winters_grasp: 0.8, akashic:phoenix_lance: 1.2, burpath:sun: 1.15}
+visual: {mode: HYBRID, model: burfinal:winter_sovereign, fallback: VANILLA, with-pack: burfinal:winter_sovereign_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills:
+  - winter_sovereign/blade_of_hoarfrost
+  - winter_sovereign/four_winds
+  - winter_sovereign/tomb_of_ice
+  - winter_sovereign/hail
+  - winter_sovereign/frozen_guard
+  - winter_sovereign/endless_winter
+  - winter_sovereign/absolute_zero
+phases:
+  - id: first_snow
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [winter_sovereign/blade_of_hoarfrost, winter_sovereign/four_winds, winter_sovereign/tomb_of_ice]
+  - id: deep_winter
+    trigger: {type: HEALTH_PERCENT, value: 65}
+    transition: 2s
+    skills:
+      - winter_sovereign/blade_of_hoarfrost
+      - winter_sovereign/four_winds
+      - winter_sovereign/tomb_of_ice
+      - winter_sovereign/hail
+      - winter_sovereign/frozen_guard
+      - winter_sovereign/endless_winter
+    modifiers: {cooldown-multiplier: 0.85}
+    actions:
+      - {type: MESSAGE, text: "<#9BE3FF>The doors freeze shut. There is still a way out, but it will be cold."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: last_frost
+    trigger: {type: HEALTH_PERCENT, value: 28}
+    transition: 2s
+    skills:
+      - winter_sovereign/blade_of_hoarfrost
+      - winter_sovereign/four_winds
+      - winter_sovereign/tomb_of_ice
+      - winter_sovereign/hail
+      - winter_sovereign/absolute_zero
+    modifiers: {damage-multiplier: 1.2, speed-multiplier: 1.2, cooldown-multiplier: 0.7}
+    ai: {profile: BERSERKER, skill-interval: 50t}
+    bar-color: WHITE
+    actions:
+      - {type: MESSAGE, text: "<#9BE3FF>He throws away his shield. Kings do not need one twice."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: BLUE, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:winter_sovereign}
+limit: 2
+messages: {appears: "<gray>The ice on the altar cracks from the inside.", defeated: "<gray>The Sovereign becomes snow. Outside, it stops falling."}

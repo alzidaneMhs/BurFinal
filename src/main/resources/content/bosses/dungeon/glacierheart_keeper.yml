@@ -1,0 +1,51 @@
+# Glacierheart Keeper, warden of the Frozen Vault
+id: burfinal:glacierheart_keeper
+name: Glacierheart Keeper
+display-name: "<#9BE3FF><bold>Glacierheart Keeper"
+title: Warden of the Frozen Vault
+category: DUNGEON_BOSS
+entity:
+  type: STRAY
+  scale: 1.7
+  width: 1
+  height: 3.3
+  equipment: {head: blue_ice, chest: chainmail_chestplate, legs: chainmail_leggings, feet: chainmail_boots, main-hand: "diamond_axe*"}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {FROST: 1, FIRE: -0.3}
+  factors: {burpath:sun: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:glacierheart_keeper_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills:
+  - glacierheart_keeper/ice_axe
+  - glacierheart_keeper/lock_the_vault
+  - glacierheart_keeper/cold_snap
+  - glacierheart_keeper/winters_breath
+  - glacierheart_keeper/permafrost
+  - glacierheart_keeper/icicles
+phases:
+  - id: locked
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [glacierheart_keeper/ice_axe, glacierheart_keeper/lock_the_vault, glacierheart_keeper/cold_snap, glacierheart_keeper/winters_breath]
+  - id: broken_lock
+    trigger: {type: HEALTH_PERCENT, value: 50}
+    transition: 2s
+    skills:
+      - glacierheart_keeper/ice_axe
+      - glacierheart_keeper/lock_the_vault
+      - glacierheart_keeper/cold_snap
+      - glacierheart_keeper/winters_breath
+      - glacierheart_keeper/permafrost
+      - glacierheart_keeper/icicles
+    modifiers: {damage-multiplier: 1.1, cooldown-multiplier: 0.7}
+    actions:
+      - {type: MESSAGE, text: "<#9BE3FF>He breaks the key in two and swallows both halves."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: BLUE, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:glacierheart_keeper}
+limit: 5
+messages: {appears: "<gray>The vault is open. Its keeper is still inside.", defeated: "<gray>The Keeper hands you the key. It melts in your hand."}

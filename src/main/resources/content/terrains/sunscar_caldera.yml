@@ -1,0 +1,24 @@
+id: burfinal:sunscar_caldera
+name: "The Sunscar Caldera"
+dimension: OVERWORLD
+signature: true
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A colossal volcano. Its crater holds a lake of lava."
+  sound: minecraft:ui.toast.challenge_complete
+# Given once, for the first visit.
+first-visit-experience: 120
+# Dangers of this place. Every one of them warns first and can be avoided.
+hazards:
+    - id: heat
+      # Midday sun and lava. Water, shade or fire resistance help.
+      when: {sky: true, time: DAY, dimension-weather: CLEAR}
+      grace: 40s
+      every: 6s
+      warning: "<gold>The heat is unbearable.</gold> <gray>Find shade or water, or drink fire resistance."
+      effects: [{effect: minecraft:hunger, level: 1, duration: 8s}, {effect: minecraft:slowness, level: 1, duration: 8s}]
+      protection: {effects: [minecraft:fire_resistance, minecraft:water_breathing], armor: [], water: true}
+      particle: minecraft:small_flame
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:sunken_forge, burfinal:solar_crucible, burfinal:ember_crown_fortress, burfinal:caldera_sanctum]

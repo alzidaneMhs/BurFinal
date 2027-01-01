@@ -1,0 +1,73 @@
+# Heart of the End, what Keeps the Islands Afloat
+id: burfinal:heart_of_the_end
+name: Heart of the End
+display-name: "<#C45CFF><bold>Heart of the End"
+title: What Keeps the Islands Afloat
+category: RAID_BOSS
+entity: {type: SHULKER, scale: 3.4, width: 3.4, height: 3.4}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {MAGIC: 0.3}
+  factors: {burpath:echo: 1.15}
+visual: {mode: RESOURCE_PACK_MODEL, model: burfinal:heart_of_the_end, fallback: VANILLA}
+ai: {profile: SENTINEL}
+skills:
+  - heart_of_the_end/rising_stones
+  - heart_of_the_end/levitating_pulse
+  - heart_of_the_end/beat
+  - heart_of_the_end/void_below
+  - heart_of_the_end/contraction
+  - heart_of_the_end/antibodies
+  - heart_of_the_end/arteries
+  - heart_of_the_end/last_beat
+phases:
+  - id: resting_heart
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills:
+      - heart_of_the_end/rising_stones
+      - heart_of_the_end/levitating_pulse
+      - heart_of_the_end/beat
+      - heart_of_the_end/void_below
+      - heart_of_the_end/contraction
+  - id: awake
+    trigger: {type: HEALTH_PERCENT, value: 60}
+    transition: 2s
+    skills:
+      - heart_of_the_end/rising_stones
+      - heart_of_the_end/levitating_pulse
+      - heart_of_the_end/beat
+      - heart_of_the_end/void_below
+      - heart_of_the_end/contraction
+      - heart_of_the_end/antibodies
+      - heart_of_the_end/arteries
+    modifiers: {cooldown-multiplier: 0.8}
+    actions:
+      - {type: MESSAGE, text: "<#C45CFF>The islands begin to shake."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: panic
+    trigger: {type: HEALTH_PERCENT, value: 25}
+    transition: 2s
+    skills:
+      - heart_of_the_end/rising_stones
+      - heart_of_the_end/levitating_pulse
+      - heart_of_the_end/beat
+      - heart_of_the_end/void_below
+      - heart_of_the_end/contraction
+      - heart_of_the_end/antibodies
+      - heart_of_the_end/arteries
+      - heart_of_the_end/last_beat
+    modifiers: {damage-taken-multiplier: 1.2, cooldown-multiplier: 0.55}
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<#C45CFF>It beats so fast that you can no longer hear the pauses."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PURPLE, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:heart_of_the_end}
+limit: 2
+messages:
+  appears: "<gray>Six crystals protect the heart. It beats once, and the ground beats with it."
+  defeated: "<gray>The heart slows down, but it does not stop. The islands stay where they are."

@@ -1,0 +1,13 @@
+# What fits to structures with the theme 'faith'.
+id: burfinal:faith
+entries:
+  - {item: minecraft:candle, weight: 8, amount: 1-4}
+  - {item: minecraft:gold_nugget, weight: 8, amount: 4-14}
+  - {item: minecraft:experience_bottle, weight: 7, amount: 1-4}
+  - {item: minecraft:golden_apple, weight: 5, amount: 1-2}
+  - {item: minecraft:book, weight: 4, enchant-level: 18}
+  - {item: minecraft:gold_ingot, weight: 6, amount: 1-4}
+  - {item: minecraft:bell, weight: 1}
+  - {item: minecraft:amethyst_shard, weight: 6, amount: 2-6}
+  - {item: minecraft:golden_helmet, weight: 3, enchant-level: 16}
+  - {item: minecraft:glow_ink_sac, weight: 3, amount: 1-3}

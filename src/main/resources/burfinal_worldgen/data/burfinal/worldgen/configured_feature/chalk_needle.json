@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:fossil",
+ "config": {
+  "fossil_structures": [
+   "burfinal:landmark/chalk_needle_1",
+   "burfinal:landmark/chalk_needle_2",
+   "burfinal:landmark/chalk_needle_3",
+   "burfinal:landmark/chalk_needle_4"
+  ],
+  "overlay_structures": [
+   "burfinal:landmark/chalk_needle_1_veins",
+   "burfinal:landmark/chalk_needle_2_veins",
+   "burfinal:landmark/chalk_needle_3_veins",
+   "burfinal:landmark/chalk_needle_4_veins"
+  ],
+  "fossil_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building"
+    }
+   ]
+  },
+  "overlay_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:block_rot",
+     "integrity": 0.55
+    },
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building_only"
+    }
+   ]
+  },
+  "max_empty_corners_allowed": 5
+ }
+}

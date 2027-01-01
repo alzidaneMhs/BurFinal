@@ -1,0 +1,73 @@
+# What Glacial Behemoth can do.
+skills:
+  glacial_behemoth/avalanche:
+    name: Avalanche
+    description: Lowers its head and runs through everything in its way.
+    avoid: Step off the line. It cannot turn while it runs.
+    cooldown: 11s
+    cast: 24t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 18, width: 5}
+    distance: "4-18"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.2, speed: 2.4}
+      - {type: DAMAGE, amount: 22, kind: [FROST], freeze: 140t, delay: 4t}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.4, delay: 4t}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4}
+  glacial_behemoth/shatter_the_ice:
+    name: Shatter the Ice
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 8}
+    distance: "0-9"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 18.5, kind: [FROST], freeze: 140t, at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.45}
+      - {type: PARTICLE, particle: SNOWFLAKE, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4}
+  glacial_behemoth/frozen_cage:
+    name: Frozen Cage
+    description: Locks its target in for a moment.
+    avoid: Break through or jump over it with help. It falls down by itself after a few seconds.
+    cooldown: 24s
+    cast: 22t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 5}
+    distance: "3-26"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step}
+    actions:
+      - {type: SET_BLOCK_WITH_REVERT, block: minecraft:packed_ice, at: OUTLINE, height: 3, duration: 6s, most: 40}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4}
+  glacial_behemoth/icefall:
+    name: Icefall
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 13}
+    distance: "0-21"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: SNOWFLAKE
+        color: "#9BE3FF"
+        at: RANDOM
+        times: 9
+        actions:
+          - {type: DAMAGE, amount: 18.5, kind: [FROST], freeze: 140t}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4, times: 3, every: 18t}

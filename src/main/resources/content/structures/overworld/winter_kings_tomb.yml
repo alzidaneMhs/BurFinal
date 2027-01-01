@@ -1,0 +1,14 @@
+id: burfinal:winter_kings_tomb
+name: "Winter King's Tomb"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 60
+  biomes: [burfinal:frostfang_expanse]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "He asked to be buried where nothing would ever wake him."
+loot-profile: burfinal:frost_epic

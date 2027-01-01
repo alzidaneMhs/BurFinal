@@ -1,0 +1,96 @@
+# What Magma Tyrant can do.
+skills:
+  magma_tyrant/crushing_weight:
+    name: Crushing Weight
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 8}
+    distance: "0-9"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 18.5, kind: [FIRE], fire: 80t, at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1.2, lift: 0.45}
+      - {type: PARTICLE, particle: LAVA, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4}
+  magma_tyrant/lava_spill:
+    name: Lava Spill
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3
+        arm: 24t
+        duration: 200t
+        every: 20t
+        particle: LAVA
+        color: "#FF4E1A"
+        at: RANDOM
+        count: 3
+        actions:
+          - {type: DAMAGE, amount: 5, kind: [FIRE], fire: 80t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4}
+  magma_tyrant/eruption:
+    name: Eruption
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 13}
+    distance: "0-21"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: LAVA
+        color: "#FF4E1A"
+        at: RANDOM
+        times: 9
+        actions:
+          - {type: DAMAGE, amount: 18.5, kind: [FIRE], fire: 80t}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4, times: 3, every: 18t}
+  magma_tyrant/split_off:
+    name: Split Off
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 5}
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: MAGMA_CUBE, count: "2-3", radius: 6, health: 16, damage: 5, most-alive: 6, lifetime: 90s}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 0.8}
+  magma_tyrant/heat_wave:
+    name: Heat Wave
+    description: Everything burns except for the ground right next to it.
+    avoid: "Go close to the boss, into the middle of the ring."
+    cooldown: 13s
+    cast: 36t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 12, inner-radius: 4}
+    distance: "0-12"
+    telegraph: {color: "#FF4E1A", sound: minecraft:block.lava.pop, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 23, kind: [FIRE], fire: 80t}
+      - {type: PARTICLE, particle: LAVA, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4}

@@ -1,0 +1,14 @@
+id: burfinal:void_gate_ruins
+name: "Void Gate Ruins"
+dimension: OVERWORLD
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:void_wastes]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It was closed from the other side."
+loot-profile: burfinal:void_uncommon

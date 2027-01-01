@@ -1,0 +1,14 @@
+# What fits to structures with the theme 'crystal'.
+id: burfinal:crystal
+entries:
+  - {item: minecraft:amethyst_shard, weight: 10, amount: 4-14}
+  - {item: minecraft:quartz, weight: 8, amount: 3-12}
+  - {item: minecraft:diamond, weight: 5, amount: 1-3}
+  - {item: minecraft:spyglass, weight: 4}
+  - {item: minecraft:lapis_lazuli, weight: 7, amount: 3-10}
+  - {item: minecraft:glowstone, weight: 5, amount: 1-4}
+  - {item: minecraft:prismarine_crystals, weight: 5, amount: 1-5}
+  - {item: minecraft:book, weight: 5, enchant-level: 24}
+  - {item: minecraft:emerald, weight: 5, amount: 1-4}
+  - {item: minecraft:tinted_glass, weight: 4, amount: 1-4}
+  - {item: burfinal:prism_lens, weight: 3}

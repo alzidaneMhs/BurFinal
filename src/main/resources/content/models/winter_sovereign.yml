@@ -1,0 +1,75 @@
+# A crown of icicles and a collar of frost.
+id: burfinal:winter_sovereign
+parts:
+  - {id: crown, item: minecraft:stone, position: [0, 4.9, 0], scale: [0, 0, 0]}
+  - {id: crown_1, parent: crown, item: minecraft:blue_ice, position: [0, 0, 0.6], rotation: [-16, 0, 0], scale: [0.13, 0.8, 0.13]}
+  - {id: crown_2, parent: crown, item: minecraft:packed_ice, position: [0.424, 0, 0.424], rotation: [-16, 45, 0], scale: [0.13, 0.8, 0.13]}
+  - {id: crown_3, parent: crown, item: minecraft:blue_ice, position: [0.6, 0, 0], rotation: [-16, 90, 0], scale: [0.13, 0.8, 0.13]}
+  - {id: crown_4, parent: crown, item: minecraft:packed_ice, position: [0.424, 0, -0.424], rotation: [-16, 135, 0], scale: [0.13, 0.8, 0.13]}
+  - {id: crown_5, parent: crown, item: minecraft:blue_ice, position: [0, 0, -0.6], rotation: [-16, 180, 0], scale: [0.13, 0.8, 0.13]}
+  - {id: crown_6, parent: crown, item: minecraft:packed_ice, position: [-0.424, 0, -0.424], rotation: [-16, 225, 0], scale: [0.13, 0.8, 0.13]}
+  - {id: crown_7, parent: crown, item: minecraft:blue_ice, position: [-0.6, 0, 0], rotation: [-16, 270, 0], scale: [0.13, 0.8, 0.13]}
+  - {id: crown_8, parent: crown, item: minecraft:packed_ice, position: [-0.424, 0, 0.424], rotation: [-16, 315, 0], scale: [0.13, 0.8, 0.13]}
+  - {id: frost, item: minecraft:stone, position: [0, 1.6, 0], scale: [0, 0, 0]}
+  - id: frost_1
+    parent: frost
+    item: minecraft:ice
+    position: [0, 0, 2.4]
+    rotation: [0, 0, 14]
+    scale: [0.22, 1.1, 0.22]
+    states: [deep_winter, last_frost]
+  - id: frost_2
+    parent: frost
+    item: minecraft:ice
+    position: [2.078, 0, 1.2]
+    rotation: [0, 60, 14]
+    scale: [0.22, 1.1, 0.22]
+    states: [deep_winter, last_frost]
+  - id: frost_3
+    parent: frost
+    item: minecraft:ice
+    position: [2.078, 0, -1.2]
+    rotation: [0, 120, 14]
+    scale: [0.22, 1.1, 0.22]
+    states: [deep_winter, last_frost]
+  - id: frost_4
+    parent: frost
+    item: minecraft:ice
+    position: [0, 0, -2.4]
+    rotation: [0, 180, 14]
+    scale: [0.22, 1.1, 0.22]
+    states: [deep_winter, last_frost]
+  - id: frost_5
+    parent: frost
+    item: minecraft:ice
+    position: [-2.078, 0, -1.2]
+    rotation: [0, 240, 14]
+    scale: [0.22, 1.1, 0.22]
+    states: [deep_winter, last_frost]
+  - id: frost_6
+    parent: frost
+    item: minecraft:ice
+    position: [-2.078, 0, 1.2]
+    rotation: [0, 300, 14]
+    scale: [0.22, 1.1, 0.22]
+    states: [deep_winter, last_frost]
+animations:
+  idle:
+    length: 320t
+    loop: true
+    linear: true
+    tracks:
+      crown:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 320t, rotation: [0, 360, 0]}
+      frost:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 320t, rotation: [0, -360, 0]}
+  cast:
+    length: 20t
+    loop: false
+    tracks:
+      crown:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [0, 120, 0], position: [0, 0.5, 0]}
+        - {at: 20t, rotation: [0, 360, 0]}

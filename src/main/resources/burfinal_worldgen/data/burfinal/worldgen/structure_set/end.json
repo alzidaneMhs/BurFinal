@@ -1,0 +1,146 @@
+{
+ "structures": [
+  {
+   "structure": "burfinal:endwatch_spire",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:voidwalker_shrine",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:astral_observatory",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:shattered_end_cathedral",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:chorus_palace",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:endstone_colosseum",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:voidglass_citadel",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:starless_library",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:fallen_endship",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:astral_dockyard",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:ender_dragon_reliquary",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:dragonbone_graveyard",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:voidfall_monastery",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:gravity_anomaly_station",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:floating_end_bastion",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:shardkeeper_tower",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:pale_endstone_temple",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:the_silent_archive",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:forgotten_portal_chamber",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:enderman_sovereign_court",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:nullstone_vault",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:celestial_prison",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:broken_moon_shrine",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:void_observatory",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:echoing_labyrinth_gate",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:shattered_crown_palace",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:the_last_pilgrim_camp",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:astral_forge",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:heart_of_the_end_sanctum",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:the_outer_dark_citadel",
+   "weight": 20
+  },
+  {
+   "structure": "burfinal:astral_archive",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:celestial_bridgeworks",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:starfall_sanctuary",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:skygrave_citadel",
+   "weight": 20
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 22,
+  "separation": 9,
+  "salt": 106979135
+ }
+}

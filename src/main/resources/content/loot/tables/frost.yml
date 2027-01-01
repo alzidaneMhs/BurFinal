@@ -1,0 +1,15 @@
+# What fits to structures with the theme 'frost'.
+id: burfinal:frost
+entries:
+  - {item: minecraft:packed_ice, weight: 7, amount: 3-10}
+  - {item: minecraft:blue_ice, weight: 4, amount: 1-4}
+  - {item: minecraft:snow_block, weight: 6, amount: 3-9}
+  - {item: minecraft:powder_snow_bucket, weight: 3}
+  - {item: minecraft:leather_chestplate, weight: 5, enchant-level: 18}
+  - {item: minecraft:cooked_salmon, weight: 8, amount: 2-6}
+  - {item: minecraft:iron_boots, weight: 4, enchant-level: 20}
+  - {item: minecraft:diamond, weight: 4, amount: 1-2}
+  - {item: minecraft:golden_carrot, weight: 6, amount: 2-5}
+  - {item: minecraft:bow, weight: 3, enchant-level: 22}
+  - {item: minecraft:rabbit_hide, weight: 4, amount: 2-6}
+  - {item: burfinal:winter_seal, weight: 3}

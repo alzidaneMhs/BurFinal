@@ -1,0 +1,14 @@
+id: burfinal:crystal_choir_temple
+name: "Crystal Choir Temple"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:crystal_reverie]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "If you hum, the pillars answer in thirds."
+loot-profile: burfinal:crystal_rare

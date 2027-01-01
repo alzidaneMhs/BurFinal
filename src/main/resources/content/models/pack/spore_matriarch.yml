@@ -1,0 +1,480 @@
+# Mother of the colony. Everything that grows on her back looks at you.
+# For players with the resource pack. Everybody else sees the item of each part. Made by tools/burgen/looks_*.py.
+id: burfinal:spore_matriarch_pack
+resource-pack: {pack-id: burfinal:visuals, least-version: 2}
+parts:
+  - id: body
+    item-model: burfinal:spore_matriarch/body
+    position: [0, 1.347, 0]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mycelium
+    without-pack:
+      position: [0, 0.307, 0.027]
+      scale: [1.6, 1.76, 2.213]
+  - {id: neck, parent: body, item-model: burfinal:spore_matriarch/neck, position: [0, 0.397, 1], scale: [1.067, 1.067, 1.067]}
+  - id: head
+    parent: neck
+    item-model: burfinal:spore_matriarch/head
+    position: [0, 0, 0.4]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:red_mushroom_block
+    without-pack:
+      position: [0.002, -0.017, 0.502]
+      scale: [0.937, 0.9, 1.137]
+    looks: true
+  - id: front_left
+    parent: body
+    item-model: burfinal:spore_matriarch/front_left
+    position: [0.613, -0.347, 0.787]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [0.02, -0.217, 0.02]
+      scale: [0.627, 0.7, 0.627]
+  - id: front_shin_left
+    parent: front_left
+    item-model: burfinal:spore_matriarch/front_shin_left
+    position: [0, -0.533, 0]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [0, -0.233, 0.033]
+      scale: [0.48, 0.467, 0.52]
+  - id: front_right
+    parent: body
+    item-model: burfinal:spore_matriarch/front_right
+    position: [-0.613, -0.347, 0.787]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [-0.02, -0.217, 0.02]
+      scale: [0.627, 0.7, 0.627]
+  - id: front_shin_right
+    parent: front_right
+    item-model: burfinal:spore_matriarch/front_shin_right
+    position: [0, -0.533, 0]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [0, -0.233, 0.033]
+      scale: [0.48, 0.467, 0.52]
+  - id: back_left
+    parent: body
+    item-model: burfinal:spore_matriarch/back_left
+    position: [0.613, -0.347, -0.787]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [0.02, -0.217, -0.007]
+      scale: [0.627, 0.7, 0.627]
+  - id: back_shin_left
+    parent: back_left
+    item-model: burfinal:spore_matriarch/back_shin_left
+    position: [0, -0.533, 0]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [0, -0.233, 0.033]
+      scale: [0.48, 0.467, 0.52]
+  - id: back_right
+    parent: body
+    item-model: burfinal:spore_matriarch/back_right
+    position: [-0.613, -0.347, -0.787]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [-0.02, -0.217, -0.007]
+      scale: [0.627, 0.7, 0.627]
+  - id: back_shin_right
+    parent: back_right
+    item-model: burfinal:spore_matriarch/back_shin_right
+    position: [0, -0.533, 0]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [0, -0.233, 0.033]
+      scale: [0.48, 0.467, 0.52]
+  - id: tail_1
+    parent: body
+    item-model: burfinal:spore_matriarch/tail_1
+    position: [0, 0.42, -1.067]
+    rotation: [18, 0, 0]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [0, 0, -0.15]
+      scale: [0.227, 0.227, 0.367]
+  - id: tail_2
+    parent: tail_1
+    item-model: burfinal:spore_matriarch/tail_2
+    position: [0, 0, -0.333]
+    rotation: [8, 0, 0]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [0, 0, -0.15]
+      scale: [0.177, 0.177, 0.367]
+  - id: tail_3
+    parent: tail_2
+    item-model: burfinal:spore_matriarch/tail_3
+    position: [0, 0, -0.333]
+    rotation: [8, 0, 0]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:mushroom_stem
+    without-pack:
+      position: [0, 0, -0.15]
+      scale: [0.138, 0.138, 0.367]
+  - id: cap
+    parent: body
+    item-model: burfinal:spore_matriarch/cap
+    position: [0, 0.72, -0.2]
+    scale: [1.493, 1.493, 1.493]
+    item: minecraft:red_mushroom_block
+    without-pack:
+      position: [0, 1.033, 0]
+      scale: [2.267, 0.92, 2.267]
+  - id: spores
+    parent: body
+    item-model: burfinal:spore_matriarch/spores
+    position: [0, 1.32, 0]
+    rotation: [4, 0, 4]
+    scale: [1.92, 1.92, 1.92]
+    light: 15
+  - id: colony
+    parent: body
+    item-model: burfinal:spore_matriarch/colony
+    position: [0, -0.947, 0]
+    scale: [1.92, 1.92, 1.92]
+    states: [protecting]
+    light: 10
+animations:
+  idle:
+    length: 100t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 50t, position: [0, -0.033, 0]}
+        - {at: 100t, position: [0, 0, 0]}
+      neck:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 25t, rotation: [3, 5, 0]}
+        - {at: 50t, rotation: [1, 0, 0]}
+        - {at: 75t, rotation: [3, -5, 0]}
+        - {at: 100t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 25t, rotation: [-2, 4, 0]}
+        - {at: 50t, rotation: [2, 0, 0]}
+        - {at: 75t, rotation: [-2, -4, 0]}
+        - {at: 100t, rotation: [0, 0, 0]}
+      tail_1:
+        - {at: 0t, rotation: [0, 5, 0]}
+        - {at: 50t, rotation: [0, -5, 0]}
+        - {at: 100t, rotation: [0, 5, 0]}
+      tail_2:
+        - {at: 0t, rotation: [0, 5, 0]}
+        - {at: 50t, rotation: [0, -5, 0]}
+        - {at: 100t, rotation: [0, 5, 0]}
+      tail_3:
+        - {at: 0t, rotation: [0, 5, 0]}
+        - {at: 50t, rotation: [0, -5, 0]}
+        - {at: 100t, rotation: [0, 5, 0]}
+      spores:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 25t, rotation: [0, 90, 0]}
+        - {at: 50t, rotation: [0, 180, 0]}
+        - {at: 75t, rotation: [0, 270, 0]}
+        - {at: 100t, rotation: [0, 360, 0]}
+      cap:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 25t, scale: [1.03, 1.03, 1.03], rotation: [2, 0, 1]}
+        - {at: 50t, scale: [1, 1, 1]}
+        - {at: 75t, scale: [1.03, 1.03, 1.03], rotation: [-1, 0, -1]}
+        - {at: 100t, scale: [1, 1, 1]}
+  walk:
+    length: 42t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 1.5]}
+        - {at: 10t, rotation: [0, 0, 0], position: [0, 0.047, 0]}
+        - {at: 21t, rotation: [0, 0, -1.5]}
+        - {at: 32t, rotation: [0, 0, 0], position: [0, 0.047, 0]}
+        - {at: 42t, rotation: [0, 0, 1.5]}
+      neck:
+        - {at: 0t, rotation: [3, 0, 0]}
+        - {at: 21t, rotation: [-3, 0, 0]}
+        - {at: 42t, rotation: [3, 0, 0]}
+      head:
+        - {at: 0t, rotation: [-3, 0, 0]}
+        - {at: 21t, rotation: [3, 0, 0]}
+        - {at: 42t, rotation: [-3, 0, 0]}
+      front_left:
+        - {at: 0t, rotation: [-24, 0, 0]}
+        - {at: 10t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [24, 0, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+        - {at: 42t, rotation: [-24, 0, 0]}
+      front_right:
+        - {at: 0t, rotation: [24, 0, 0]}
+        - {at: 10t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [-24, 0, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+        - {at: 42t, rotation: [24, 0, 0]}
+      back_left:
+        - {at: 0t, rotation: [24, 0, 0]}
+        - {at: 10t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [-24, 0, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+        - {at: 42t, rotation: [24, 0, 0]}
+      back_right:
+        - {at: 0t, rotation: [-24, 0, 0]}
+        - {at: 10t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [24, 0, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+        - {at: 42t, rotation: [-24, 0, 0]}
+      front_shin_left:
+        - {at: 0t, rotation: [6, 0, 0]}
+        - {at: 10t, rotation: [4, 0, 0]}
+        - {at: 21t, rotation: [12, 0, 0]}
+        - {at: 32t, rotation: [40, 0, 0]}
+        - {at: 42t, rotation: [6, 0, 0]}
+      front_shin_right:
+        - {at: 0t, rotation: [12, 0, 0]}
+        - {at: 10t, rotation: [40, 0, 0]}
+        - {at: 21t, rotation: [6, 0, 0]}
+        - {at: 32t, rotation: [4, 0, 0]}
+        - {at: 42t, rotation: [12, 0, 0]}
+      back_shin_left:
+        - {at: 0t, rotation: [12, 0, 0]}
+        - {at: 10t, rotation: [40, 0, 0]}
+        - {at: 21t, rotation: [6, 0, 0]}
+        - {at: 32t, rotation: [4, 0, 0]}
+        - {at: 42t, rotation: [12, 0, 0]}
+      back_shin_right:
+        - {at: 0t, rotation: [6, 0, 0]}
+        - {at: 10t, rotation: [4, 0, 0]}
+        - {at: 21t, rotation: [12, 0, 0]}
+        - {at: 32t, rotation: [40, 0, 0]}
+        - {at: 42t, rotation: [6, 0, 0]}
+      tail_1:
+        - {at: 0t, rotation: [0, 8, 0]}
+        - {at: 21t, rotation: [0, -8, 0]}
+        - {at: 42t, rotation: [0, 8, 0]}
+      tail_2:
+        - {at: 0t, rotation: [0, 8, 0]}
+        - {at: 21t, rotation: [0, -8, 0]}
+        - {at: 42t, rotation: [0, 8, 0]}
+      tail_3:
+        - {at: 0t, rotation: [0, 8, 0]}
+        - {at: 21t, rotation: [0, -8, 0]}
+        - {at: 42t, rotation: [0, 8, 0]}
+      spores:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [0, 90, 0]}
+        - {at: 21t, rotation: [0, 180, 0]}
+        - {at: 32t, rotation: [0, 270, 0]}
+        - {at: 42t, rotation: [0, 360, 0]}
+      cap:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 10t, scale: [1.03, 1.03, 1.03], rotation: [2, 0, 1]}
+        - {at: 21t, scale: [1, 1, 1]}
+        - {at: 32t, scale: [1.03, 1.03, 1.03], rotation: [-1, 0, -1]}
+        - {at: 42t, scale: [1, 1, 1]}
+  attack:
+    length: 28t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [-9.6, 0, 0]}
+        - {at: 7t, rotation: [9, 0, 0], position: [0, -0.1, 0.2]}
+        - {at: 28t, rotation: [0, 0, 0]}
+      neck:
+        - {at: 0t, rotation: [-24, 0, 0]}
+        - {at: 7t, rotation: [28, 0, 0]}
+        - {at: 28t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [-14, 0, 0]}
+        - {at: 7t, rotation: [12, 0, 0]}
+        - {at: 28t, rotation: [0, 0, 0]}
+      front_left:
+        - {at: 0t, rotation: [-46, 0, 0]}
+        - {at: 7t, rotation: [-12, 0, 0]}
+        - {at: 28t, rotation: [0, 0, 0]}
+      front_right:
+        - {at: 0t, rotation: [-46, 0, 0]}
+        - {at: 7t, rotation: [-12, 0, 0]}
+        - {at: 28t, rotation: [0, 0, 0]}
+  cast:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [-16, 0, 0], position: [0, 0.363, -0.133]}
+        - {at: 40t, rotation: [-17, 0, 0], position: [0, 0.363, -0.133]}
+      neck:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [-22, 0, 0]}
+        - {at: 40t, rotation: [-24, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [8, 0, 0]}
+        - {at: 40t, rotation: [8, 0, 0]}
+      front_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [-40, 0, 0]}
+        - {at: 40t, rotation: [-44, 0, 0]}
+      front_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [-40, 0, 0]}
+        - {at: 40t, rotation: [-44, 0, 0]}
+      front_shin_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [62, 0, 0]}
+        - {at: 40t, rotation: [66, 0, 0]}
+      front_shin_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [62, 0, 0]}
+        - {at: 40t, rotation: [66, 0, 0]}
+      back_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [16, 0, 0]}
+        - {at: 40t, rotation: [16, 0, 0]}
+      back_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [16, 0, 0]}
+        - {at: 40t, rotation: [16, 0, 0]}
+  hurt:
+    length: 8t
+    loop: false
+    tracks:
+      neck:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [-8, 14, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [6, 8, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+  phase-transition:
+    length: 44t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [7, 0, 0], position: [0, -0.26, 0]}
+        - {at: 28t, rotation: [7, 0, 0], position: [0, -0.26, 0]}
+        - {at: 36t, rotation: [-8, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      neck:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [26, 0, 0]}
+        - {at: 28t, rotation: [28, 0, 0]}
+        - {at: 34t, rotation: [-34, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      front_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [-26, 0, 0]}
+        - {at: 28t, rotation: [-26, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      front_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [-26, 0, 0]}
+        - {at: 28t, rotation: [-26, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      back_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [-26, 0, 0]}
+        - {at: 28t, rotation: [-26, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      back_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [-26, 0, 0]}
+        - {at: 28t, rotation: [-26, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      front_shin_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [52, 0, 0]}
+        - {at: 28t, rotation: [52, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      front_shin_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [52, 0, 0]}
+        - {at: 28t, rotation: [52, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      back_shin_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [52, 0, 0]}
+        - {at: 28t, rotation: [52, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      back_shin_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [52, 0, 0]}
+        - {at: 28t, rotation: [52, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+  death:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [8, 0, 0], position: [0, -0.433, 0]}
+        - {at: 30t, rotation: [4, 0, 74], position: [0, -0.477, 0]}
+        - {at: 40t, rotation: [4, 0, 78], position: [0, -0.52, 0]}
+      neck:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [20, 0, 0]}
+        - {at: 30t, rotation: [14, -14, 0]}
+        - {at: 40t, rotation: [16, -16, 0]}
+      front_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [-30, 0, 0]}
+        - {at: 30t, rotation: [16, 0, 0]}
+        - {at: 40t, rotation: [18, 0, 0]}
+      front_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [-30, 0, 0]}
+        - {at: 30t, rotation: [16, 0, 0]}
+        - {at: 40t, rotation: [18, 0, 0]}
+      back_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [-30, 0, 0]}
+        - {at: 30t, rotation: [16, 0, 0]}
+        - {at: 40t, rotation: [18, 0, 0]}
+      back_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [-30, 0, 0]}
+        - {at: 30t, rotation: [16, 0, 0]}
+        - {at: 40t, rotation: [18, 0, 0]}
+      front_shin_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [60, 0, 0]}
+        - {at: 30t, rotation: [18, 0, 0]}
+        - {at: 40t, rotation: [18, 0, 0]}
+      front_shin_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [60, 0, 0]}
+        - {at: 30t, rotation: [18, 0, 0]}
+        - {at: 40t, rotation: [18, 0, 0]}
+      back_shin_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [60, 0, 0]}
+        - {at: 30t, rotation: [18, 0, 0]}
+        - {at: 40t, rotation: [18, 0, 0]}
+      back_shin_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [60, 0, 0]}
+        - {at: 30t, rotation: [18, 0, 0]}
+        - {at: 40t, rotation: [18, 0, 0]}

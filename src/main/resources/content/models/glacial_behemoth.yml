@@ -1,0 +1,14 @@
+# Ice that has grown on its back.
+id: burfinal:glacial_behemoth
+parts:
+  - {id: spike_1, item: minecraft:blue_ice, position: [0, 4.3, 0.6], rotation: [-18, 30, 8], scale: [0.45, 2.25, 0.45], states: [wandering]}
+  - {id: stump_1, item: minecraft:packed_ice, position: [0, 3.9, 0.6], rotation: [-18, 30, 8], scale: [0.5, 0.6, 0.5], states: [thaw]}
+  - {id: spike_2, item: minecraft:packed_ice, position: [0.8, 4, -0.5], rotation: [-18, 60, -16], scale: [0.45, 1.65, 0.45], states: [wandering]}
+  - {id: stump_2, item: minecraft:packed_ice, position: [0.8, 3.6, -0.5], rotation: [-18, 60, -16], scale: [0.5, 0.6, 0.5], states: [thaw]}
+  - {id: spike_3, item: minecraft:blue_ice, position: [-0.8, 4, -0.3], rotation: [-18, 90, 18], scale: [0.45, 1.8, 0.45], states: [wandering]}
+  - {id: stump_3, item: minecraft:packed_ice, position: [-0.8, 3.6, -0.3], rotation: [-18, 90, 18], scale: [0.5, 0.6, 0.5], states: [thaw]}
+  - {id: spike_4, item: minecraft:packed_ice, position: [0.3, 3.9, -1.5], rotation: [-18, 120, -8], scale: [0.45, 1.35, 0.45], states: [wandering]}
+  - {id: stump_4, item: minecraft:packed_ice, position: [0.3, 3.5, -1.5], rotation: [-18, 120, -8], scale: [0.5, 0.6, 0.5], states: [thaw]}
+  - {id: spike_5, item: minecraft:blue_ice, position: [-0.5, 4.1, 1.6], rotation: [-18, 150, 12], scale: [0.45, 1.35, 0.45], states: [wandering]}
+  - {id: stump_5, item: minecraft:packed_ice, position: [-0.5, 3.7, 1.6], rotation: [-18, 150, 12], scale: [0.5, 0.6, 0.5], states: [thaw]}
+animations: {}

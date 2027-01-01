@@ -1,0 +1,14 @@
+id: burfinal:the_last_pilgrim_camp
+name: "The Last Pilgrim Camp"
+dimension: END
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:silent_expanse, burfinal:pale_endstone_barrens, burfinal:voidfall_cliffs, burfinal:obsidian_starfall_craters, burfinal:chorus_cathedral_groves, burfinal:astral_shard_archipelago, burfinal:gravity_broken_islands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The tea is cold, but there is tea."
+loot-profile: burfinal:camp_common

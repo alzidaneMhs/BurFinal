@@ -1,0 +1,14 @@
+id: burfinal:redwater_catacombs
+name: "Redwater Catacombs"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:scarlet_tide]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The dead are stacked by the tide that brought them."
+loot-profile: burfinal:sea_rare

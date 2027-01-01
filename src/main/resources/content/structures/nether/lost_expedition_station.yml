@@ -1,0 +1,14 @@
+id: burfinal:lost_expedition_station
+name: "Lost Expedition Station"
+dimension: NETHER
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:ashen_titan_fields, burfinal:withered_bone_wastes, burfinal:infernal_crown_caldera, burfinal:magma_ocean_shelves, burfinal:soulfire_chasm, burfinal:blackglass_inferno_peaks, burfinal:crimson_spirelands, burfinal:warped_sky_bridges]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "They drew the way back on the floor. It ends at the wall."
+loot-profile: burfinal:camp_common

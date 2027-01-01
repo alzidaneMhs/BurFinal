@@ -1,0 +1,25 @@
+id: burfinal:tempest_crown
+name: "The Tempest Crown"
+dimension: OVERWORLD
+signature: true
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Exposed ridges, timed storm windows and copper monoliths."
+  sound: minecraft:ui.toast.challenge_complete
+# Given once, for the first visit.
+first-visit-experience: 120
+# Dangers of this place. Every one of them warns first and can be avoided.
+hazards:
+    - id: charged_air
+      # Never real lightning: it would set buildings on fire.
+      when: {sky: true, dimension-weather: STORM, y-above: 150}
+      grace: 25s
+      every: 10s
+      warning: "<yellow>Your hair stands on end.</yellow> <gray>Get off the ridge, or take off iron and gold."
+      damage: 3
+      strike: true
+      protection: {without-armor: [IRON, GOLDEN, CHAINMAIL, COPPER], roof: true}
+      particle: minecraft:electric_spark
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:mountain_monastery, burfinal:skybridge_bastion, burfinal:windcaller_altar, burfinal:wyvern_roost, burfinal:stormglass_spire, burfinal:thunder_bastion, burfinal:skybreaker_monastery, burfinal:tempest_beacon]

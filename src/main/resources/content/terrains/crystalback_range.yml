@@ -1,0 +1,22 @@
+id: burfinal:crystalback_range
+name: "Crystalback Range"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Ridges with crystals on their backs, rich in ore."
+# Given once, for the first visit.
+first-visit-experience: 30
+# Bosses that live here. A try only happens while somebody explores this biome, never when they cross its border.
+roaming-bosses:
+  - boss: burfinal:shardwing
+    chance: 0.08
+    every: 10m
+    after-entering: 90s
+    cooldown: 90m
+    distance: 28-44
+    limit: 1
+    when: {}
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ancient_observatory, burfinal:mountain_monastery, burfinal:dragons_rest, burfinal:wyvern_roost, burfinal:crystal_quarry]

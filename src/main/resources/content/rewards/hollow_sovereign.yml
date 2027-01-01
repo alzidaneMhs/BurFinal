@@ -1,0 +1,18 @@
+# What everybody gets who has helped to defeat The Hollow Sovereign.
+id: burfinal:hollow_sovereign
+guaranteed:
+  - {experience: "1400-2000"}
+  - {item: minecraft:diamond, amount: "6-10"}
+  - {item: minecraft:netherite_scrap, amount: "1-2"}
+  - {item: minecraft:crying_obsidian, amount: "4-10"}
+bonus-rolls: "2-4"
+bonus:
+  - {item: minecraft:enchanted_golden_apple, weight: 10}
+  - {item: minecraft:book, enchant-level: 42, weight: 8}
+  - {item: minecraft:netherite_ingot, weight: 6}
+  - {item: minecraft:totem_of_undying, weight: 4}
+  - {item: minecraft:diamond_pickaxe, enchant-level: 40, weight: 2}
+  - {item: minecraft:netherite_upgrade_smithing_template, weight: 1}
+first-clear:
+  - {item: burfinal:hollow_sovereign_trophy}
+  - {item: minecraft:netherite_ingot}

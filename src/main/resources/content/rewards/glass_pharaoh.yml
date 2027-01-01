@@ -1,0 +1,13 @@
+# What everybody gets who has helped to defeat The Glass Pharaoh.
+id: burfinal:glass_pharaoh
+guaranteed:
+  - {experience: "600-900"}
+  - {item: minecraft:diamond, amount: "3-6"}
+  - {item: minecraft:blaze_rod, amount: "4-8"}
+bonus-rolls: "2-3"
+bonus:
+  - {item: minecraft:golden_apple, amount: "2-3", weight: 10}
+  - {item: minecraft:book, enchant-level: 34, weight: 8}
+  - {item: minecraft:netherite_scrap, amount: "1-2", weight: 6}
+  - {item: minecraft:diamond_chestplate, enchant-level: 32, weight: 4}
+  - {item: minecraft:totem_of_undying, weight: 2}

@@ -1,0 +1,14 @@
+id: burfinal:gravity_anomaly_station
+name: "Gravity Anomaly Station"
+dimension: END
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:gravity_broken_islands, burfinal:astral_shard_archipelago]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Instruments fall upwards on Tuesdays."
+loot-profile: burfinal:lore_rare

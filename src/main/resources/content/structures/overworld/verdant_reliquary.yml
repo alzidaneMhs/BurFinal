@@ -1,0 +1,14 @@
+id: burfinal:verdant_reliquary
+name: "Verdant Reliquary"
+dimension: OVERWORLD
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:elderwild_reach]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The first flower opened here, before there were eyes to see it."
+loot-profile: burfinal:nature_legendary

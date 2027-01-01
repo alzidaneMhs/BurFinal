@@ -1,0 +1,80 @@
+# Voidglass Sentinel, trial of the Citadel
+id: burfinal:voidglass_sentinel
+name: Voidglass Sentinel
+display-name: "<#8A2BE2><bold>Voidglass Sentinel"
+title: Trial of the Citadel
+category: RAID_BOSS
+entity:
+  type: WITHER_SKELETON
+  scale: 2.1
+  width: 1.5
+  height: 5
+  equipment:
+    head: purple_stained_glass
+    chest: "netherite_chestplate*"
+    legs: "netherite_leggings*"
+    feet: "netherite_boots*"
+    main-hand: "netherite_spear*"
+    off-hand: shield
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {VOID: 0.5, MAGIC: 0.2}
+  factors: {burpath:sun: 1.15}
+visual: {mode: HYBRID, model: burfinal:voidglass_sentinel, fallback: VANILLA, with-pack: burfinal:voidglass_sentinel_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills:
+  - voidglass_sentinel/glass_edge
+  - voidglass_sentinel/refraction
+  - voidglass_sentinel/panes
+  - voidglass_sentinel/fracture_lines
+  - voidglass_sentinel/reflection
+  - voidglass_sentinel/shrapnel
+  - voidglass_sentinel/tempered_glass
+  - voidglass_sentinel/raining_panes
+phases:
+  - id: first_trial
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [voidglass_sentinel/glass_edge, voidglass_sentinel/refraction, voidglass_sentinel/panes, voidglass_sentinel/fracture_lines]
+  - id: second_trial
+    trigger: {type: HEALTH_PERCENT, value: 66}
+    transition: 2s
+    skills:
+      - voidglass_sentinel/glass_edge
+      - voidglass_sentinel/refraction
+      - voidglass_sentinel/panes
+      - voidglass_sentinel/fracture_lines
+      - voidglass_sentinel/reflection
+      - voidglass_sentinel/shrapnel
+      - voidglass_sentinel/tempered_glass
+    modifiers: {cooldown-multiplier: 0.85}
+    ai: {profile: SKIRMISHER, skill-interval: 45t}
+    actions:
+      - {type: MESSAGE, text: "<#8A2BE2><i>You can fight. But can you follow?"}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: third_trial
+    trigger: {type: HEALTH_PERCENT, value: 33}
+    transition: 2s
+    skills:
+      - voidglass_sentinel/glass_edge
+      - voidglass_sentinel/refraction
+      - voidglass_sentinel/panes
+      - voidglass_sentinel/fracture_lines
+      - voidglass_sentinel/reflection
+      - voidglass_sentinel/shrapnel
+      - voidglass_sentinel/raining_panes
+    modifiers: {damage-multiplier: 1.25, cooldown-multiplier: 0.7}
+    ai: {profile: BERSERKER, skill-interval: 45t}
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<#8A2BE2><i>And can you stand your ground?"}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PURPLE, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:voidglass_sentinel}
+limit: 2
+messages:
+  appears: "<gray>Your reflection in the voidglass draws its weapon first."
+  defeated: "<gray><i>Passed.</i> The Sentinel cracks from top to bottom."

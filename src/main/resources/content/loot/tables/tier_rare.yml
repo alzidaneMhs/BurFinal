@@ -1,0 +1,11 @@
+# The better part of the loot of rare structures.
+id: burfinal:tier_rare
+entries:
+  - {item: minecraft:gold_ingot, weight: 8, amount: 2-7}
+  - {item: minecraft:diamond, weight: 5, amount: 1-2}
+  - {item: minecraft:emerald, weight: 7, amount: 2-5}
+  - {item: minecraft:golden_apple, weight: 5}
+  - {item: minecraft:book, weight: 6, enchant-level: 20}
+  - {item: minecraft:iron_sword, weight: 4, enchant-level: 20}
+  - {item: minecraft:experience_bottle, weight: 6, amount: 2-5}
+  - {item: minecraft:ender_pearl, weight: 5, amount: 1-2}

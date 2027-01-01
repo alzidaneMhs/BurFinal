@@ -1,0 +1,14 @@
+id: burfinal:fallen_hero_memorial
+name: "Fallen Hero Memorial"
+dimension: OVERWORLD
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:golden_prairie_waves, burfinal:sunken_highlands, burfinal:celestial_monolith_fields, burfinal:floating_crown_isles, burfinal:titans_staircase, burfinal:moonlit_chalk_cliffs, burfinal:cloudsea_plateaus, burfinal:shattered_sky_archipelago]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The name was scratched out. The flowers are fresh."
+loot-profile: burfinal:faith_common

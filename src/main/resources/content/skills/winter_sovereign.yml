@@ -1,0 +1,133 @@
+# What Winter Sovereign can do.
+skills:
+  winter_sovereign/blade_of_hoarfrost:
+    name: Blade of Hoarfrost
+    description: A wide blow to the front.
+    avoid: Get behind it. The direction no longer changes once the cone is drawn.
+    cooldown: 6s
+    cast: 20t
+    recover: 14t
+    target: AREA_AROUND_BOSS
+    area: {shape: CONE, radius: 7, angle: 110}
+    distance: "0-7"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step}
+    actions:
+      - {type: DAMAGE, amount: 21, kind: [FROST], freeze: 140t}
+      - {type: KNOCKBACK, strength: 0.5, lift: 0.25}
+      - {type: PARTICLE, particle: SNOWFLAKE, at: AREA, count: 1, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4}
+  winter_sovereign/four_winds:
+    name: Four Winds
+    description: "Four lines at once, in the shape of a cross."
+    avoid: Stand between the lines.
+    cooldown: 12s
+    cast: 32t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CROSS, radius: 16, width: 3}
+    distance: "0-16"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 25, kind: [FROST], freeze: 140t}
+      - {type: KNOCKBACK, strength: 0.6}
+      - {type: PARTICLE, particle: SNOWFLAKE, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4}
+  winter_sovereign/tomb_of_ice:
+    name: Tomb of Ice
+    description: Locks its target in for a moment.
+    avoid: Break through or jump over it with help. It falls down by itself after a few seconds.
+    cooldown: 24s
+    cast: 22t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 4}
+    distance: "3-26"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step}
+    actions:
+      - {type: SET_BLOCK_WITH_REVERT, block: minecraft:blue_ice, at: OUTLINE, height: 4, duration: 6s, most: 40}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4}
+  winter_sovereign/hail:
+    name: Hail
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 15}
+    distance: "0-23"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: SNOWFLAKE
+        color: "#9BE3FF"
+        at: RANDOM
+        times: 11
+        actions:
+          - {type: DAMAGE, amount: 23, kind: [FROST], freeze: 140t}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4, times: 3, every: 18t}
+  winter_sovereign/frozen_guard:
+    name: Frozen Guard
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 5}
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, outline: false}
+    actions:
+      - type: SUMMON_ENTITY
+        entity: STRAY
+        count: "2-3"
+        radius: 6
+        health: 34
+        damage: 7.5
+        most-alive: 6
+        lifetime: 90s
+        name: "<aqua>Frozen Guard"
+        equipment: {head: iron_helmet, main-hand: iron_sword}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 0.8}
+  winter_sovereign/endless_winter:
+    name: Endless Winter
+    description: Heals 6 percent of its health if nobody stops it.
+    avoid: "Deal 55 damage while it casts, and it is interrupted."
+    cooldown: 45s
+    cast: 80t
+    recover: 10t
+    target: SELF
+    distance: "0-48"
+    interrupt-damage: 55
+    condition: {health-below: 70}
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, outline: false, action-bar: "<yellow>It is healing. Interrupt it!"}
+    actions:
+      - {type: HEAL, percent: 6}
+      - {type: PARTICLE, particle: SNOWFLAKE, at: BOSS, count: 25, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.power_select, volume: 1.4}
+    on-cancel:
+      - {type: PLAY_SOUND, sound: minecraft:entity.item.break, volume: 1.4}
+      - {type: PARTICLE, particle: SNOWFLAKE, at: BOSS, count: 10, spread: 0.3}
+  winter_sovereign/absolute_zero:
+    name: Absolute Zero
+    description: Gathers all of its power for one enormous strike.
+    avoid: "Go to the boss: right next to it is the only safe place."
+    cooldown: 50s
+    cast: 70t
+    recover: 60t
+    weight: 14
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 24, inner-radius: 5}
+    distance: "0-32"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, fill: true, title: "<#9BE3FF>Everything stands still."}
+    actions:
+      - {type: DAMAGE, amount: 38, kind: [FROST], freeze: 140t, at-edge: 0.5}
+      - {type: KNOCKBACK, strength: 1.6, lift: 0.7}
+      - {type: PARTICLE, particle: SNOWFLAKE, at: AREA, count: 4, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4, pitch: 0.6}

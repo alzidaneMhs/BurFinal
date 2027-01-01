@@ -1,0 +1,16 @@
+# What fits to structures with the theme 'camp'.
+id: burfinal:camp
+entries:
+  - {item: minecraft:bread, weight: 10, amount: 2-5}
+  - {item: minecraft:baked_potato, weight: 8, amount: 2-6}
+  - {item: minecraft:cooked_beef, weight: 6, amount: 1-4}
+  - {item: minecraft:torch, weight: 10, amount: 6-16}
+  - {item: minecraft:leather_boots, weight: 4, enchant-level: 8}
+  - {item: minecraft:compass, weight: 4}
+  - {item: minecraft:map, weight: 3}
+  - {item: minecraft:lead, weight: 4, amount: 1-2}
+  - {item: minecraft:fishing_rod, weight: 3, enchant-level: 10}
+  - {item: minecraft:campfire, weight: 4}
+  - {item: minecraft:coal, weight: 8, amount: 3-10}
+  - {item: minecraft:bundle, weight: 2}
+  - {item: minecraft:iron_shovel, weight: 3, enchant-level: 8}

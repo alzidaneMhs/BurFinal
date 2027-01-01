@@ -1,0 +1,14 @@
+id: burfinal:royal_ruins
+name: "Royal Ruins"
+dimension: OVERWORLD
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:golden_prairie_waves, burfinal:sunken_highlands, burfinal:celestial_monolith_fields, burfinal:floating_crown_isles, burfinal:titans_staircase, burfinal:mistfall_valley, burfinal:moonlit_chalk_cliffs, burfinal:verdant_giant_steps]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A crown was made here, and lost here."
+loot-profile: burfinal:treasure_uncommon

@@ -1,0 +1,12 @@
+# lockout: how long somebody who has finished it gets no rewards here again. 0s for no limit.
+id: burfinal:skygrave_citadel
+name: Skygrave Citadel
+structure: burfinal:skygrave_citadel
+encounter: burfinal:skygrave_citadel
+entry:
+  marker: entrance
+  radius: 10
+  title: "<#7FA8FF>Skygrave Citadel"
+  subtitle: "<gray>Rulers of the sky are buried here. One of them is not dead."
+  sound: minecraft:block.beacon.ambient
+lockout: 20h

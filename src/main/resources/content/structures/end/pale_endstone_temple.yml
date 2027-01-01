@@ -1,0 +1,14 @@
+id: burfinal:pale_endstone_temple
+name: "Pale Endstone Temple"
+dimension: END
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:silent_expanse, burfinal:pale_endstone_barrens]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "So clean that it must be cleaned by someone."
+loot-profile: burfinal:faith_uncommon

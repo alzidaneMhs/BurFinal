@@ -1,0 +1,12 @@
+id: burfinal:emerald_sinkhole_fields
+name: "Emerald Sinkhole Fields"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Overgrown sinkholes with ponds and cave mouths at the bottom."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:mossbound_shrine, burfinal:hanging_garden_sanctuary, burfinal:overgrown_palace]

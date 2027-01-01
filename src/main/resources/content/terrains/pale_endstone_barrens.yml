@@ -1,0 +1,12 @@
+id: burfinal:pale_endstone_barrens
+name: "Pale Endstone Barrens"
+dimension: END
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Eroded pale plateaus cut by ravines."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:endwatch_spire, burfinal:voidwalker_shrine, burfinal:shattered_end_cathedral, burfinal:endstone_colosseum, burfinal:fallen_endship, burfinal:dragonbone_graveyard, burfinal:voidfall_monastery, burfinal:pale_endstone_temple, burfinal:forgotten_portal_chamber, burfinal:nullstone_vault, burfinal:broken_moon_shrine, burfinal:echoing_labyrinth_gate, burfinal:the_last_pilgrim_camp]

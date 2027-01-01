@@ -1,0 +1,53 @@
+# Rotmire Abomination, what the Pilgrims Became
+id: burfinal:rotmire_abomination
+name: Rotmire Abomination
+display-name: "<#A05BD6><bold>Rotmire Abomination"
+title: What the Pilgrims Became
+category: DUNGEON_BOSS
+entity:
+  type: ZOMBIE
+  scale: 2.6
+  width: 1.6
+  height: 5.1
+  equipment: {head: "leather_helmet#4B5A2A", chest: "leather_chestplate#4B5A2A", legs: "leather_leggings#4B5A2A", feet: "leather_boots#4B5A2A"}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {FIRE: -0.3, MAGIC: 0.3}
+  factors: {burenchant:lifesteal: 0.8, burpath:nether: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:rotmire_abomination_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills:
+  - rotmire_abomination/heavy_hands
+  - rotmire_abomination/rotmire
+  - rotmire_abomination/bile
+  - rotmire_abomination/pilgrims
+  - rotmire_abomination/join_us
+  - rotmire_abomination/burst_boils
+phases:
+  - id: procession
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [rotmire_abomination/heavy_hands, rotmire_abomination/rotmire, rotmire_abomination/bile, rotmire_abomination/pilgrims]
+  - id: collapse
+    trigger: {type: HEALTH_PERCENT, value: 45}
+    transition: 2s
+    skills:
+      - rotmire_abomination/heavy_hands
+      - rotmire_abomination/rotmire
+      - rotmire_abomination/bile
+      - rotmire_abomination/pilgrims
+      - rotmire_abomination/join_us
+      - rotmire_abomination/burst_boils
+    modifiers: {damage-taken-multiplier: 1.2, cooldown-multiplier: 0.65}
+    actions:
+      - {type: MESSAGE, text: "<#7A8B3B><i>We walked so far. Walk with us."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PINK, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:rotmire_abomination}
+limit: 5
+messages:
+  appears: "<gray>The pilgrims in the streets turn toward the altar. Then they become one."
+  defeated: "<gray>Dozens of voices say thank you, all at once."

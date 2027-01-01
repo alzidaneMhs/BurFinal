@@ -1,0 +1,14 @@
+id: burfinal:overgrown_palace
+name: "Overgrown Palace"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:thornveil_jungle, burfinal:emerald_sinkhole_fields, burfinal:hanging_garden_isles, burfinal:verdant_giant_steps]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The vines hold it up now."
+loot-profile: burfinal:treasure_epic

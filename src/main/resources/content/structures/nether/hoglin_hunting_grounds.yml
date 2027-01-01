@@ -1,0 +1,14 @@
+id: burfinal:hoglin_hunting_grounds
+name: "Hoglin Hunting Grounds"
+dimension: NETHER
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:crimson_spirelands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The tracks go in. Only the wide ones come out."
+loot-profile: burfinal:camp_common

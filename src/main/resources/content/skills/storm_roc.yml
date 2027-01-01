@@ -1,0 +1,116 @@
+# What Storm Roc can do.
+skills:
+  storm_roc/thunder_feathers:
+    name: Thunder Feathers
+    description: Lightning all over the arena. It never sets anything on fire.
+    avoid: Leave the circles. Lightning comes one second after they appear.
+    cooldown: 15s
+    cast: 24t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 13}
+    distance: "0-23"
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 8t
+        particle: ELECTRIC_SPARK
+        color: "#F2E94E"
+        at: RANDOM
+        times: 5
+        actions:
+          - {type: DAMAGE, amount: 15, kind: [LIGHTNING]}
+          - {type: LIGHTNING, at: CENTER}
+  storm_roc/dive:
+    name: Dive
+    description: Jumps at its target and lands hard.
+    avoid: Leave the circle while it is in the air.
+    cooldown: 10s
+    cast: 16t
+    recover: 20t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 5}
+    distance: "5-22"
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.75, speed: 1.7}
+      - {type: DAMAGE, amount: 15, kind: [LIGHTNING], delay: 18t}
+      - {type: KNOCKBACK, strength: 0.9, lift: 0.45, delay: 18t}
+      - {type: PARTICLE, particle: ELECTRIC_SPARK, at: AREA, count: 2, spread: 0.3, delay: 18t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.lightning_bolt.impact, volume: 1.4, delay: 18t}
+  storm_roc/static:
+    name: Static
+    description: Shoots at its target.
+    avoid: Strafe or hide behind something solid.
+    cooldown: 5s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 3
+        spread: 30
+        speed: 0.9
+        homing: 0
+        range: 36
+        particle: ELECTRIC_SPARK
+        color: "#F2E94E"
+        on-hit:
+          - {type: DAMAGE, amount: 10, kind: [LIGHTNING]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.lightning_bolt.impact, volume: 1.4}
+  storm_roc/wingbeat:
+    name: Wingbeat
+    description: Shots into all directions.
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 12
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 1
+        every: 14t
+        particle: ELECTRIC_SPARK
+        color: "#F2E94E"
+        on-hit:
+          - {type: DAMAGE, amount: 9, kind: [LIGHTNING]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.lightning_bolt.impact, volume: 1.4, times: 1, every: 14t}
+  storm_roc/eye_of_the_storm:
+    name: Eye of the Storm
+    description: Draws everybody close and strikes right afterwards.
+    avoid: Run away from the middle as soon as you have been pulled. There is a second to do it.
+    cooldown: 18s
+    cast: 24t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 14}
+    distance: "0-14"
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge}
+    actions:
+      - {type: KNOCKBACK, pull: true, strength: 2.2, lift: 0.35}
+      - {type: PARTICLE, particle: ELECTRIC_SPARK, at: AREA, count: 1, spread: 0.3}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 4
+        arm: 24t
+        duration: 4t
+        every: 20t
+        particle: ELECTRIC_SPARK
+        color: "#F2E94E"
+        at: BOSS
+        actions:
+          - {type: DAMAGE, amount: 17, kind: [LIGHTNING]}
+          - {type: KNOCKBACK, strength: 1.2, lift: 0.5}
+      - {type: PLAY_SOUND, sound: minecraft:entity.lightning_bolt.impact, volume: 1.4, delay: 24t}

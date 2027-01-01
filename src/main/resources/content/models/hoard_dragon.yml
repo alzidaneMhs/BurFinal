@@ -1,0 +1,311 @@
+# Vharos, a dragon made from nether bricks and gold.
+id: burfinal:hoard_dragon
+parts:
+  - {id: body, item: minecraft:red_nether_bricks, position: [0, 2.3, 0], scale: [1.7, 1.6, 3.2]}
+  - {id: chest, parent: body, item: minecraft:gold_block, position: [0, -0.6, 0.2], rotation: [-3, 0, 0], scale: [1.3, 0.7, 2.9]}
+  - id: neck
+    parent: body
+    item: minecraft:red_nether_bricks
+    position: [0, 0.75, 1.9]
+    rotation: [-38, 0, 0]
+    scale: [0.95, 0.95, 1.7]
+    pivot: [0, -0.2, -0.75]
+  - {id: throat, parent: neck, item: minecraft:gold_block, position: [0, -0.35, 0.05], scale: [0.7, 0.4, 1.6]}
+  - id: head
+    parent: neck
+    item: minecraft:red_nether_bricks
+    position: [0, 0.2, 1.25]
+    rotation: [42, 0, 0]
+    scale: [1.05, 0.7, 1.3]
+    pivot: [0, 0, -0.5]
+  - {id: snout, parent: head, item: minecraft:red_nether_bricks, position: [0, -0.08, 0.95], scale: [0.75, 0.42, 0.8]}
+  - id: jaw
+    parent: head
+    item: minecraft:polished_blackstone
+    position: [0, -0.42, 0.55]
+    rotation: [6, 0, 0]
+    scale: [0.65, 0.2, 1.4]
+    pivot: [0, 0, -0.6]
+  - {id: eye_left, parent: head, item: minecraft:shroomlight, position: [0.5, 0.12, 0.3], scale: [0.1, 0.16, 0.26], light: 15}
+  - {id: eye_right, parent: head, item: minecraft:shroomlight, position: [-0.5, 0.12, 0.3], scale: [0.1, 0.16, 0.26], light: 15}
+  - {id: horn_left, parent: head, item: minecraft:polished_blackstone, position: [0.38, 0.5, -0.65], rotation: [28, 12, 0], scale: [0.2, 0.2, 1.1]}
+  - {id: horn_right, parent: head, item: minecraft:polished_blackstone, position: [-0.38, 0.5, -0.65], rotation: [28, -12, 0], scale: [0.2, 0.2, 1.1]}
+  - {id: spine_1, parent: body, item: minecraft:polished_blackstone, position: [0, 0.98, 1.1], rotation: [-24, 0, 0], scale: [0.16, 0.6, 0.45]}
+  - {id: spine_2, parent: body, item: minecraft:polished_blackstone, position: [0, 0.98, 0.35], rotation: [-24, 0, 0], scale: [0.16, 0.6, 0.45]}
+  - {id: spine_3, parent: body, item: minecraft:polished_blackstone, position: [0, 0.98, -0.4], rotation: [-24, 0, 0], scale: [0.16, 0.6, 0.45]}
+  - {id: spine_4, parent: body, item: minecraft:polished_blackstone, position: [0, 0.98, -1.15], rotation: [-24, 0, 0], scale: [0.16, 0.6, 0.45]}
+  - id: tail_1
+    parent: body
+    item: minecraft:red_nether_bricks
+    position: [0, 0.1, -2.2]
+    rotation: [-8, 0, 0]
+    scale: [1.05, 0.892, 1.3]
+    pivot: [0, 0, 0.6]
+  - id: tail_2
+    parent: tail_1
+    item: minecraft:red_nether_bricks
+    position: [0, -0.02, -1.15]
+    rotation: [5, 0, 0]
+    scale: [0.819, 0.696, 1.3]
+    pivot: [0, 0, 0.6]
+  - id: tail_3
+    parent: tail_2
+    item: minecraft:red_nether_bricks
+    position: [0, -0.02, -1.15]
+    rotation: [5, 0, 0]
+    scale: [0.639, 0.543, 1.3]
+    pivot: [0, 0, 0.6]
+  - id: tail_4
+    parent: tail_3
+    item: minecraft:red_nether_bricks
+    position: [0, -0.02, -1.15]
+    rotation: [5, 0, 0]
+    scale: [0.498, 0.424, 1.3]
+    pivot: [0, 0, 0.6]
+  - id: tail_5
+    parent: tail_4
+    item: minecraft:red_nether_bricks
+    position: [0, -0.02, -1.15]
+    rotation: [5, 0, 0]
+    scale: [0.389, 0.33, 1.3]
+    pivot: [0, 0, 0.6]
+  - {id: tail_tip, parent: tail_5, item: minecraft:polished_blackstone, position: [0, 0, -0.95], rotation: [0, 45, 0], scale: [0.7, 0.14, 0.7]}
+  - {id: front_leg_left, parent: body, item: minecraft:red_nether_bricks, position: [0.85, -1.05, 1.05], scale: [0.6, 1.5, 0.75], pivot: [0, 0.65, 0]}
+  - id: front_leg_right
+    parent: body
+    item: minecraft:red_nether_bricks
+    position: [-0.85, -1.05, 1.05]
+    scale: [0.6, 1.5, 0.75]
+    pivot: [0, 0.65, 0]
+  - {id: front_claw_left, parent: front_leg_left, item: minecraft:polished_blackstone, position: [0, -0.75, 0.3], scale: [0.7, 0.25, 0.9]}
+  - {id: front_claw_right, parent: front_leg_right, item: minecraft:polished_blackstone, position: [0, -0.75, 0.3], scale: [0.7, 0.25, 0.9]}
+  - {id: back_leg_left, parent: body, item: minecraft:red_nether_bricks, position: [0.85, -1.05, -1.05], scale: [0.6, 1.5, 0.75], pivot: [0, 0.65, 0]}
+  - id: back_leg_right
+    parent: body
+    item: minecraft:red_nether_bricks
+    position: [-0.85, -1.05, -1.05]
+    scale: [0.6, 1.5, 0.75]
+    pivot: [0, 0.65, 0]
+  - {id: back_claw_left, parent: back_leg_left, item: minecraft:polished_blackstone, position: [0, -0.75, 0.3], scale: [0.7, 0.25, 0.9]}
+  - {id: back_claw_right, parent: back_leg_right, item: minecraft:polished_blackstone, position: [0, -0.75, 0.3], scale: [0.7, 0.25, 0.9]}
+  - id: wing_left
+    parent: body
+    item: minecraft:polished_blackstone
+    position: [1.75, 0.95, 0.75]
+    rotation: [0, 12, 26]
+    scale: [2.4, 0.2, 0.28]
+    pivot: [-1.15, 0, 0]
+  - id: wing_right
+    parent: body
+    item: minecraft:polished_blackstone
+    position: [-1.75, 0.95, 0.75]
+    rotation: [0, -12, -26]
+    scale: [2.4, 0.2, 0.28]
+    pivot: [1.15, 0, 0]
+  - id: tip_left
+    parent: wing_left
+    item: minecraft:polished_blackstone
+    position: [2.25, 0, -0.1]
+    rotation: [0, 26, -20]
+    scale: [2.3, 0.15, 0.22]
+    pivot: [-1.1, 0, 0]
+  - id: tip_right
+    parent: wing_right
+    item: minecraft:polished_blackstone
+    position: [-2.25, 0, -0.1]
+    rotation: [0, -26, 20]
+    scale: [2.3, 0.15, 0.22]
+    pivot: [1.1, 0, 0]
+  - {id: sail_left, parent: wing_left, item: minecraft:red_wool, position: [0.05, -0.05, -0.95], scale: [2.3, 0.05, 1.8]}
+  - {id: sail_right, parent: wing_right, item: minecraft:red_wool, position: [-0.05, -0.05, -0.95], scale: [2.3, 0.05, 1.8]}
+  - {id: sail_tip_left, parent: tip_left, item: minecraft:red_wool, position: [-0.1, -0.05, -0.75], scale: [2.1, 0.05, 1.4]}
+  - {id: sail_tip_right, parent: tip_right, item: minecraft:red_wool, position: [0.1, -0.05, -0.75], scale: [2.1, 0.05, 1.4]}
+  - {id: extra_1, parent: body, item: minecraft:gold_block, position: [0.5, 0.85, 0.7], rotation: [0, 30, 10], scale: [0.3, 0.1, 0.3]}
+  - {id: extra_2, parent: body, item: minecraft:gold_block, position: [-0.4, 0.85, -0.7], rotation: [0, 60, 10], scale: [0.3, 0.1, 0.3]}
+animations:
+  idle:
+    length: 80t
+    loop: true
+    tracks:
+      tail_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 7, 0]}
+        - {at: 60t, rotation: [0, -7, 0]}
+        - {at: 80t, rotation: [0, 0, 0]}
+      tail_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 7, 0]}
+        - {at: 60t, rotation: [0, -7, 0]}
+        - {at: 80t, rotation: [0, 0, 0]}
+      tail_3:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 7, 0]}
+        - {at: 60t, rotation: [0, -7, 0]}
+        - {at: 80t, rotation: [0, 0, 0]}
+      tail_4:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 7, 0]}
+        - {at: 60t, rotation: [0, -7, 0]}
+        - {at: 80t, rotation: [0, 0, 0]}
+      tail_5:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 7, 0]}
+        - {at: 60t, rotation: [0, -7, 0]}
+        - {at: 80t, rotation: [0, 0, 0]}
+      neck:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 40t, rotation: [4, 0, 0]}
+        - {at: 80t, rotation: [0, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 40t, rotation: [0, 0, 8]}
+        - {at: 80t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 40t, rotation: [0, 0, -8]}
+        - {at: 80t, rotation: [0, 0, 0]}
+  walk:
+    length: 32t
+    loop: true
+    tracks:
+      front_leg_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [26, 0, 0]}
+        - {at: 16t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [-26, 0, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+      front_leg_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [-26, 0, 0]}
+        - {at: 16t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [26, 0, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+      back_leg_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [-26, 0, 0]}
+        - {at: 16t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [26, 0, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+      back_leg_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [26, 0, 0]}
+        - {at: 16t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [-26, 0, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+      tail_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 8, 0]}
+        - {at: 24t, rotation: [0, -8, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+      tail_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 8, 0]}
+        - {at: 24t, rotation: [0, -8, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+      tail_3:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 8, 0]}
+        - {at: 24t, rotation: [0, -8, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+      tail_4:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 8, 0]}
+        - {at: 24t, rotation: [0, -8, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+      tail_5:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 8, 0]}
+        - {at: 24t, rotation: [0, -8, 0]}
+        - {at: 32t, rotation: [0, 0, 0]}
+  cast:
+    length: 28t
+    loop: false
+    tracks:
+      neck:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 22t, rotation: [-28, 0, 0]}
+        - {at: 28t, rotation: [-28, 0, 0]}
+      jaw:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 22t, rotation: [26, 0, 0]}
+        - {at: 28t, rotation: [26, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 45]}
+        - {at: 28t, rotation: [0, 0, 45]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 0, -45]}
+        - {at: 28t, rotation: [0, 0, -45]}
+  attack:
+    length: 20t
+    loop: false
+    tracks:
+      neck:
+        - {at: 0t, rotation: [-28, 0, 0]}
+        - {at: 5t, rotation: [34, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      jaw:
+        - {at: 0t, rotation: [26, 0, 0]}
+        - {at: 8t, rotation: [34, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 45]}
+        - {at: 5t, rotation: [0, 0, -20]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, -45]}
+        - {at: 5t, rotation: [0, 0, 20]}
+        - {at: 20t, rotation: [0, 0, 0]}
+  hurt:
+    length: 8t
+    loop: false
+    tracks:
+      neck:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [0, 14, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+  phase-transition:
+    length: 40t
+    loop: false
+    tracks:
+      neck:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [-40, 0, 0]}
+        - {at: 32t, rotation: [-40, 0, 0]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      jaw:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [34, 0, 0]}
+        - {at: 32t, rotation: [34, 0, 0]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 50]}
+        - {at: 32t, rotation: [0, 0, 50]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -50]}
+        - {at: 32t, rotation: [0, 0, -50]}
+        - {at: 40t, rotation: [0, 0, 0]}
+  death:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 24t, position: [0, -1.3, 0], rotation: [0, 0, 12]}
+        - {at: 40t, position: [0, -1.4, 0], rotation: [0, 0, 14]}
+      neck:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [62, 10, 0]}
+        - {at: 40t, rotation: [64, 10, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [0, 0, -40]}
+        - {at: 40t, rotation: [0, 0, -42]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [0, 0, 40]}
+        - {at: 40t, rotation: [0, 0, 42]}

@@ -1,0 +1,14 @@
+id: burfinal:fallen_endship
+name: "Fallen Endship"
+dimension: END
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:silent_expanse, burfinal:pale_endstone_barrens, burfinal:obsidian_starfall_craters, burfinal:astral_shard_archipelago, burfinal:gravity_broken_islands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The head on the bow is still turning."
+loot-profile: burfinal:treasure_uncommon

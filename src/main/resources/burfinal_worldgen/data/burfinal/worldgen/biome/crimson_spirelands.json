@@ -1,0 +1,105 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.7,
+ "downfall": 0.5,
+ "attributes": {
+  "minecraft:visual/sky_color": "#330303",
+  "minecraft:visual/fog_color": "#4f0a0a",
+  "minecraft:visual/water_fog_color": "#3a0808",
+  "minecraft:audio/background_music": {
+   "default": {
+    "sound": "minecraft:music.nether.crimson_forest",
+    "min_delay": 12000,
+    "max_delay": 24000
+   }
+  },
+  "minecraft:audio/ambient_sounds": {
+   "mood": {
+    "sound": "minecraft:ambient.cave",
+    "tick_delay": 6000,
+    "block_search_extent": 8,
+    "offset": 2.0
+   }
+  },
+  "minecraft:visual/ambient_particles": [
+   {
+    "particle": {
+     "type": "minecraft:crimson_spore"
+    },
+    "probability": 0.025
+   }
+  ]
+ },
+ "effects": {
+  "water_color": "#8a1c1c",
+  "grass_color": "#8a2f2f",
+  "foliage_color": "#7c2727",
+  "dry_foliage_color": "#7c2727"
+ },
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:zombified_piglin",
+    "weight": 1,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:hoglin",
+    "weight": 9,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:piglin",
+    "weight": 5,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ],
+  "creature": [
+   {
+    "type": "minecraft:strider",
+    "weight": 60,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": []
+ },
+ "spawn_costs": {},
+ "carvers": [],
+ "features": [
+  [],
+  [],
+  [
+   "burfinal:crimson_spire"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "minecraft:spring_open",
+   "minecraft:ore_magma",
+   "minecraft:spring_closed",
+   "minecraft:ore_gravel_nether",
+   "minecraft:ore_blackstone",
+   "minecraft:ore_gold_nether",
+   "minecraft:ore_quartz_nether",
+   "minecraft:ore_ancient_debris_large",
+   "minecraft:ore_debris_small"
+  ],
+  [],
+  [
+   "burfinal:nether_growth_red",
+   "burfinal:crimson_forest"
+  ],
+  []
+ ]
+}

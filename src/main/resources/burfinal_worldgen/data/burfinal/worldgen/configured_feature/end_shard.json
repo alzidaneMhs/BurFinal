@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:fossil",
+ "config": {
+  "fossil_structures": [
+   "burfinal:landmark/end_shard_1",
+   "burfinal:landmark/end_shard_2",
+   "burfinal:landmark/end_shard_3",
+   "burfinal:landmark/end_shard_4"
+  ],
+  "overlay_structures": [
+   "burfinal:landmark/end_shard_1_veins",
+   "burfinal:landmark/end_shard_2_veins",
+   "burfinal:landmark/end_shard_3_veins",
+   "burfinal:landmark/end_shard_4_veins"
+  ],
+  "fossil_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building"
+    }
+   ]
+  },
+  "overlay_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:block_rot",
+     "integrity": 0.55
+    },
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building_only"
+    }
+   ]
+  },
+  "max_empty_corners_allowed": 5
+ }
+}

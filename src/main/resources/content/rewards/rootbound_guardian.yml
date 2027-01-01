@@ -1,0 +1,11 @@
+# What everybody gets who has helped to defeat Rootbound Guardian.
+id: burfinal:rootbound_guardian
+guaranteed:
+  - {experience: "120-200"}
+  - {item: minecraft:diamond, amount: "1-2"}
+  - {item: minecraft:golden_carrot, amount: "8-16"}
+  - {item: burfinal:bloom_spore}
+bonus-rolls: "1-2"
+bonus:
+  - {item: minecraft:golden_apple, weight: 10}
+  - {item: minecraft:book, enchant-level: 22, weight: 8}

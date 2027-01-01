@@ -1,0 +1,116 @@
+# Two rings of fire around the small sun.
+id: burfinal:dying_sun
+parts:
+  - {id: inner, item: minecraft:stone, position: [0, 2.6, 0], rotation: [0, 0, 22], scale: [0, 0, 0]}
+  - {id: inner_1, parent: inner, item: minecraft:shroomlight, position: [0, 0, 2.4], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: inner_2, parent: inner, item: minecraft:magma_block, position: [1.697, 0, 1.697], rotation: [0, 45, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: inner_3, parent: inner, item: minecraft:shroomlight, position: [2.4, 0, 0], rotation: [0, 90, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: inner_4, parent: inner, item: minecraft:magma_block, position: [1.697, 0, -1.697], rotation: [0, 135, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: inner_5, parent: inner, item: minecraft:shroomlight, position: [0, 0, -2.4], rotation: [0, 180, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: inner_6, parent: inner, item: minecraft:magma_block, position: [-1.697, 0, -1.697], rotation: [0, 225, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: inner_7, parent: inner, item: minecraft:shroomlight, position: [-2.4, 0, 0], rotation: [0, 270, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: inner_8, parent: inner, item: minecraft:magma_block, position: [-1.697, 0, 1.697], rotation: [0, 315, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: outer, item: minecraft:stone, position: [0, 2.6, 0], rotation: [0, 0, -28], scale: [0, 0, 0]}
+  - {id: outer_1, parent: outer, item: minecraft:magma_block, position: [0, 0, 3.6], scale: [1.1, 0.25, 0.35], light: 15}
+  - {id: outer_2, parent: outer, item: minecraft:magma_block, position: [2.116, 0, 2.912], rotation: [0, 36, 0], scale: [1.1, 0.25, 0.35], light: 15}
+  - {id: outer_3, parent: outer, item: minecraft:magma_block, position: [3.424, 0, 1.112], rotation: [0, 72, 0], scale: [1.1, 0.25, 0.35], light: 15}
+  - id: outer_4
+    parent: outer
+    item: minecraft:magma_block
+    position: [3.424, 0, -1.112]
+    rotation: [0, 108, 0]
+    scale: [1.1, 0.25, 0.35]
+    light: 15
+  - id: outer_5
+    parent: outer
+    item: minecraft:magma_block
+    position: [2.116, 0, -2.912]
+    rotation: [0, 144, 0]
+    scale: [1.1, 0.25, 0.35]
+    light: 15
+  - {id: outer_6, parent: outer, item: minecraft:magma_block, position: [0, 0, -3.6], rotation: [0, 180, 0], scale: [1.1, 0.25, 0.35], light: 15}
+  - id: outer_7
+    parent: outer
+    item: minecraft:magma_block
+    position: [-2.116, 0, -2.912]
+    rotation: [0, 216, 0]
+    scale: [1.1, 0.25, 0.35]
+    light: 15
+  - id: outer_8
+    parent: outer
+    item: minecraft:magma_block
+    position: [-3.424, 0, -1.112]
+    rotation: [0, 252, 0]
+    scale: [1.1, 0.25, 0.35]
+    light: 15
+  - id: outer_9
+    parent: outer
+    item: minecraft:magma_block
+    position: [-3.424, 0, 1.112]
+    rotation: [0, 288, 0]
+    scale: [1.1, 0.25, 0.35]
+    light: 15
+  - id: outer_10
+    parent: outer
+    item: minecraft:magma_block
+    position: [-2.116, 0, 2.912]
+    rotation: [0, 324, 0]
+    scale: [1.1, 0.25, 0.35]
+    light: 15
+  - {id: flares, item: minecraft:stone, position: [0, 2.6, 0], rotation: [70, 0, 0], scale: [0, 0, 0]}
+  - {id: flares_1, parent: flares, item: minecraft:shroomlight, position: [0, 0, 4.6], scale: [0.4, 1.3, 0.4], light: 15, states: [dusk]}
+  - id: flares_2
+    parent: flares
+    item: minecraft:shroomlight
+    position: [4.375, 0, 1.421]
+    rotation: [0, 72, 0]
+    scale: [0.4, 1.3, 0.4]
+    light: 15
+    states: [dusk]
+  - id: flares_3
+    parent: flares
+    item: minecraft:shroomlight
+    position: [2.704, 0, -3.721]
+    rotation: [0, 144, 0]
+    scale: [0.4, 1.3, 0.4]
+    light: 15
+    states: [dusk]
+  - id: flares_4
+    parent: flares
+    item: minecraft:shroomlight
+    position: [-2.704, 0, -3.721]
+    rotation: [0, 216, 0]
+    scale: [0.4, 1.3, 0.4]
+    light: 15
+    states: [dusk]
+  - id: flares_5
+    parent: flares
+    item: minecraft:shroomlight
+    position: [-4.375, 0, 1.421]
+    rotation: [0, 288, 0]
+    scale: [0.4, 1.3, 0.4]
+    light: 15
+    states: [dusk]
+animations:
+  idle:
+    length: 200t
+    loop: true
+    linear: true
+    tracks:
+      inner:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 200t, rotation: [0, 360, 0]}
+      outer:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 200t, rotation: [0, -360, 0]}
+      flares:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 200t, rotation: [0, 360, 0]}
+  cast:
+    length: 20t
+    loop: false
+    tracks:
+      outer:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [0, 120, 0], position: [0, 0.5, 0]}
+        - {at: 20t, rotation: [0, 360, 0]}

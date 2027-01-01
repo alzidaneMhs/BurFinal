@@ -1,0 +1,12 @@
+id: burfinal:magma_ocean_shelves
+name: "Magma Ocean Shelves"
+dimension: NETHER
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Layered cliffs above a sea of lava."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:infernal_warcamp, burfinal:piglin_emperors_court, burfinal:ancient_blaze_foundry, burfinal:magma_kings_forge, burfinal:lavafall_citadel, burfinal:nether_rail_terminus, burfinal:lost_expedition_station, burfinal:cinder_crypt, burfinal:ember_vault, burfinal:magma_reservoir, burfinal:furnace_cathedral, burfinal:broken_portal_nexus, burfinal:nether_prison_pits]

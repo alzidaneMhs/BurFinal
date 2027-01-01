@@ -1,0 +1,14 @@
+id: burfinal:voidglass_citadel
+name: "Voidglass Citadel"
+dimension: END
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:voidfall_cliffs, burfinal:gravity_broken_islands, burfinal:obsidian_starfall_craters]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "You can see through every wall. That is the trap."
+loot-profile: burfinal:war_legendary

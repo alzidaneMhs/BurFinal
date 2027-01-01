@@ -1,0 +1,13 @@
+# The better part of the loot of epic structures.
+id: burfinal:tier_epic
+entries:
+  - {item: minecraft:diamond, weight: 8, amount: 1-4}
+  - {item: minecraft:golden_apple, weight: 7, amount: 1-2}
+  - {item: minecraft:book, weight: 8, enchant-level: 28}
+  - {item: minecraft:diamond_sword, weight: 3, enchant-level: 22}
+  - {item: minecraft:diamond_pickaxe, weight: 3, enchant-level: 22}
+  - {item: minecraft:diamond_helmet, weight: 3, enchant-level: 22}
+  - {item: minecraft:diamond_leggings, weight: 3, enchant-level: 22}
+  - {item: minecraft:netherite_scrap, weight: 2}
+  - {item: minecraft:emerald, weight: 7, amount: 3-8}
+  - {item: minecraft:experience_bottle, weight: 7, amount: 3-7}

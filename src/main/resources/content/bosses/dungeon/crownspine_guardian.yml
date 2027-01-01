@@ -1,0 +1,62 @@
+# Crownspine Guardian, the Mountain's Oath
+id: burfinal:crownspine_guardian
+name: Crownspine Guardian
+display-name: "<#C9B48A><bold>Crownspine Guardian"
+title: "The Mountain's Oath"
+category: DUNGEON_BOSS
+entity: {type: IRON_GOLEM, scale: 2.1, width: 2.9, height: 5.7}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {PROJECTILE: 0.4, EXPLOSION: -0.3}
+  factors: {burpath:wild: 1.15}
+visual: {mode: HYBRID, model: burfinal:crownspine_guardian, fallback: VANILLA, with-pack: burfinal:crownspine_guardian_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills:
+  - crownspine_guardian/landslide
+  - crownspine_guardian/rockfall
+  - crownspine_guardian/falling_stones
+  - crownspine_guardian/raise_the_ramparts
+  - crownspine_guardian/fault_lines
+  - crownspine_guardian/mountains_wrath
+phases:
+  - id: first_seal
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [crownspine_guardian/landslide, crownspine_guardian/rockfall, crownspine_guardian/falling_stones, crownspine_guardian/raise_the_ramparts]
+  - id: second_seal
+    trigger: {type: HEALTH_PERCENT, value: 66}
+    transition: 2s
+    skills:
+      - crownspine_guardian/landslide
+      - crownspine_guardian/rockfall
+      - crownspine_guardian/falling_stones
+      - crownspine_guardian/raise_the_ramparts
+      - crownspine_guardian/fault_lines
+    modifiers: {cooldown-multiplier: 0.85}
+    actions:
+      - {type: MESSAGE, text: "<#C9B48A>The peak trembles. Snow slides from the towers."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: third_seal
+    trigger: {type: HEALTH_PERCENT, value: 33}
+    transition: 2s
+    skills:
+      - crownspine_guardian/landslide
+      - crownspine_guardian/rockfall
+      - crownspine_guardian/falling_stones
+      - crownspine_guardian/raise_the_ramparts
+      - crownspine_guardian/fault_lines
+      - crownspine_guardian/mountains_wrath
+    modifiers: {damage-multiplier: 1.2, damage-taken-multiplier: 1.15, cooldown-multiplier: 0.7}
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<#C9B48A>The crown of the citadel breaks. So does his patience."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: WHITE, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:crownspine_guardian}
+limit: 5
+messages:
+  appears: "<gray>Three seals, three horns. The mountain stands up."
+  defeated: "<gray>The Guardian becomes part of the mountain again, a little lower than before."

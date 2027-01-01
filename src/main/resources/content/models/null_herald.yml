@@ -1,0 +1,25 @@
+# Splinters of the obelisk that circle around the Herald.
+id: burfinal:null_herald
+parts:
+  - {id: shards, item: minecraft:stone, position: [0, 2.2, 0], scale: [0, 0, 0]}
+  - {id: shards_1, parent: shards, item: minecraft:crying_obsidian, position: [0, 0, 1.5], rotation: [12, 0, 8], scale: [0.28, 0.9, 0.28]}
+  - {id: shards_2, parent: shards, item: minecraft:obsidian, position: [1.5, 0, 0], rotation: [12, 90, 8], scale: [0.28, 0.9, 0.28]}
+  - {id: shards_3, parent: shards, item: minecraft:crying_obsidian, position: [0, 0, -1.5], rotation: [12, 180, 8], scale: [0.28, 0.9, 0.28]}
+  - {id: shards_4, parent: shards, item: minecraft:obsidian, position: [-1.5, 0, 0], rotation: [12, 270, 8], scale: [0.28, 0.9, 0.28]}
+animations:
+  idle:
+    length: 160t
+    loop: true
+    linear: true
+    tracks:
+      shards:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 160t, rotation: [0, 360, 0]}
+  cast:
+    length: 20t
+    loop: false
+    tracks:
+      shards:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [0, 120, 0], position: [0, 0.5, 0]}
+        - {at: 20t, rotation: [0, 360, 0]}

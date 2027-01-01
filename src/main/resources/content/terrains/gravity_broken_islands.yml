@@ -1,0 +1,12 @@
+id: burfinal:gravity_broken_islands
+name: "Gravity-Broken Islands"
+dimension: END
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Land that broke apart and never fell."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:endwatch_spire, burfinal:voidwalker_shrine, burfinal:voidglass_citadel, burfinal:fallen_endship, burfinal:astral_dockyard, burfinal:voidfall_monastery, burfinal:gravity_anomaly_station, burfinal:floating_end_bastion, burfinal:shardkeeper_tower, burfinal:celestial_prison, burfinal:broken_moon_shrine, burfinal:void_observatory, burfinal:shattered_crown_palace, burfinal:the_last_pilgrim_camp, burfinal:heart_of_the_end_sanctum]

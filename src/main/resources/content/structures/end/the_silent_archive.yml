@@ -1,0 +1,14 @@
+id: burfinal:the_silent_archive
+name: "The Silent Archive"
+dimension: END
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:silent_expanse]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Please do not speak. Please do not breathe."
+loot-profile: burfinal:lore_epic

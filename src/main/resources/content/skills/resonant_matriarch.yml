@@ -1,0 +1,132 @@
+# What The Resonant Matriarch can do.
+skills:
+  resonant_matriarch/shriek:
+    name: Shriek
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 22, width: 3}
+    distance: "3-22"
+    telegraph: {color: "#1FB5C4", sound: minecraft:block.sculk_shrieker.shriek, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 21, kind: [SOUND]}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: SCULK_SOUL, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.warden.sonic_boom, volume: 1.4}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:darkness, duration: 3s, level: 1}
+  resonant_matriarch/resonance:
+    name: Resonance
+    description: Everything burns except for the ground right next to it.
+    avoid: "Go close to the boss, into the middle of the ring."
+    cooldown: 13s
+    cast: 36t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 14, inner-radius: 5}
+    distance: "0-14"
+    telegraph: {color: "#1FB5C4", sound: minecraft:block.sculk_shrieker.shriek, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 23, kind: [SOUND]}
+      - {type: PARTICLE, particle: SCULK_SOUL, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.warden.sonic_boom, volume: 1.4}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:darkness, duration: 4s, level: 1}
+  resonant_matriarch/undertow_of_sound:
+    name: Undertow of Sound
+    description: Draws everybody close and strikes right afterwards.
+    avoid: Run away from the middle as soon as you have been pulled. There is a second to do it.
+    cooldown: 18s
+    cast: 24t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 13}
+    distance: "0-13"
+    telegraph: {color: "#1FB5C4", sound: minecraft:block.sculk_shrieker.shriek}
+    actions:
+      - {type: KNOCKBACK, pull: true, strength: 2.2, lift: 0.35}
+      - {type: PARTICLE, particle: SCULK_SOUL, at: AREA, count: 1, spread: 0.3}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 5
+        arm: 24t
+        duration: 4t
+        every: 20t
+        particle: SCULK_SOUL
+        color: "#1FB5C4"
+        at: BOSS
+        actions:
+          - {type: DAMAGE, amount: 22, kind: [SOUND]}
+          - {type: KNOCKBACK, strength: 1.2, lift: 0.5}
+      - {type: PLAY_SOUND, sound: minecraft:entity.warden.sonic_boom, volume: 1.4, delay: 24t}
+  resonant_matriarch/deafen:
+    name: Deafen
+    description: Weakens somebody who thinks they are far enough away.
+    avoid: "Stay in the middle of the group, or drink milk."
+    cooldown: 16s
+    cast: 14t
+    recover: 6t
+    target: FARTHEST_PLAYER
+    distance: "0-40"
+    telegraph: {color: "#1FB5C4", sound: minecraft:block.sculk_shrieker.shriek, outline: false}
+    actions:
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:darkness, duration: 5s, level: 1}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 5s, level: 1}
+      - {type: PARTICLE, particle: SCULK_SOUL, at: TARGETS, count: 20, spread: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:block.sculk_shrieker.shriek, volume: 1.4, pitch: 1.4}
+  resonant_matriarch/every_heartbeat:
+    name: Every Heartbeat
+    description: Marks the place of every fighter at once.
+    avoid: "Spread out before it comes, then leave your circle."
+    cooldown: 16s
+    cast: 20t
+    recover: 14t
+    target: ENCOUNTER_PARTICIPANTS
+    distance: "0-48"
+    telegraph: {color: "#1FB5C4", sound: minecraft:block.sculk_shrieker.shriek, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 26t
+        duration: 4t
+        every: 20t
+        particle: SCULK_SOUL
+        color: "#1FB5C4"
+        at: TARGETS
+        count: 16
+        actions:
+          - {type: DAMAGE, amount: 20.5, kind: [SOUND]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.7}
+      - {type: PLAY_SOUND, sound: minecraft:entity.warden.sonic_boom, volume: 1.4, delay: 26t}
+  resonant_matriarch/nestlings:
+    name: Nestlings
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 7}
+    telegraph: {color: "#1FB5C4", sound: minecraft:block.sculk_shrieker.shriek, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: SILVERFISH, count: "3-5", radius: 6, health: 10, damage: 3.5, most-alive: 8, lifetime: 90s}
+      - {type: PLAY_SOUND, sound: minecraft:entity.warden.sonic_boom, volume: 0.8}
+  resonant_matriarch/the_fifth_bell:
+    name: The Fifth Bell
+    description: Gathers all of its power for one enormous strike.
+    avoid: "Go to the boss: right next to it is the only safe place."
+    cooldown: 50s
+    cast: 70t
+    recover: 60t
+    weight: 14
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 22, inner-radius: 5}
+    distance: "0-32"
+    telegraph: {color: "#1FB5C4", sound: minecraft:block.sculk_shrieker.shriek, fill: true, title: "<#1FB5C4>..."}
+    actions:
+      - {type: DAMAGE, amount: 30.5, kind: [SOUND], at-edge: 0.5}
+      - {type: KNOCKBACK, strength: 1.6, lift: 0.7}
+      - {type: PARTICLE, particle: SCULK_SOUL, at: AREA, count: 4, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.warden.sonic_boom, volume: 1.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4, pitch: 0.6}

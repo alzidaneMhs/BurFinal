@@ -1,0 +1,12 @@
+id: burfinal:rootbound_depths
+name: "Rootbound Depths"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Caves pierced by the roots of the forest above."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_mine_complex, burfinal:cathedral_of_roots]

@@ -1,0 +1,14 @@
+id: burfinal:colossal_skeleton_site
+name: "Colossal Skeleton Site"
+dimension: OVERWORLD
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:petrified_colossus_fields, burfinal:redstone_badlands, burfinal:ancient_impact_basin, burfinal:golden_prairie_waves, burfinal:glacierfall_basin]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Scholars dug it out. Then they covered half of it again."
+loot-profile: burfinal:lore_uncommon

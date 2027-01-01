@@ -1,0 +1,9 @@
+id: burfinal:magma_kings_forge
+structure: burfinal:magma_kings_forge
+boss: burfinal:magma_king
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>The great forge is ready. The switch is at the altar."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#C9B48A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

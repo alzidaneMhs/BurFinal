@@ -1,0 +1,21 @@
+# Shoulders of stone, with the three seals of the mountain.
+id: burfinal:crownspine_guardian
+parts:
+  - {id: shoulder_left, item: minecraft:stone_bricks, position: [2, 4.9, 0], rotation: [0, 0, -12], scale: [1.3, 0.9, 1.4]}
+  - {id: shoulder_right, item: minecraft:stone_bricks, position: [-2, 4.9, 0], rotation: [0, 0, 12], scale: [1.3, 0.9, 1.4]}
+  - {id: tower_left, item: minecraft:chiseled_stone_bricks, position: [2.1, 5.8, 0], rotation: [0, 0, -12], scale: [0.7, 1, 0.7]}
+  - {id: tower_right, item: minecraft:chiseled_stone_bricks, position: [-2.1, 5.8, 0], rotation: [0, 0, 12], scale: [0.7, 1, 0.7]}
+  - {id: seal_1, item: minecraft:gold_block, position: [-0.8, 4.2, 1.25], rotation: [0, 0, 45], scale: [0.5, 0.5, 0.15], states: [first_seal]}
+  - id: seal_2
+    item: minecraft:gold_block
+    position: [0, 4.2, 1.25]
+    rotation: [0, 0, 45]
+    scale: [0.5, 0.5, 0.15]
+    states: [first_seal, second_seal]
+  - id: seal_3
+    item: minecraft:gold_block
+    position: [0.8, 4.2, 1.25]
+    rotation: [0, 0, 45]
+    scale: [0.5, 0.5, 0.15]
+    states: [first_seal, second_seal, third_seal]
+animations: {}

@@ -1,0 +1,97 @@
+# What Starforged Sentinel can do.
+skills:
+  starforged_sentinel/meteor_lance:
+    name: Meteor Lance
+    description: Lowers its head and runs through everything in its way.
+    avoid: Step off the line. It cannot turn while it runs.
+    cooldown: 11s
+    cast: 24t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 18, width: 3}
+    distance: "4-18"
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.2, speed: 2.4}
+      - {type: DAMAGE, amount: 22, kind: [MAGIC], delay: 4t}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.4, delay: 4t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4}
+  starforged_sentinel/starline:
+    name: Starline
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 24, width: 3}
+    distance: "3-24"
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 21, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: END_ROD, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4}
+  starforged_sentinel/sweep:
+    name: Sweep
+    description: A wide blow to the front.
+    avoid: Get behind it. The direction no longer changes once the cone is drawn.
+    cooldown: 6s
+    cast: 20t
+    recover: 14t
+    target: AREA_AROUND_BOSS
+    area: {shape: CONE, radius: 7, angle: 130}
+    distance: "0-7"
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient}
+    actions:
+      - {type: DAMAGE, amount: 17, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.4, lift: 0.25}
+      - {type: PARTICLE, particle: END_ROD, at: AREA, count: 1, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4}
+  starforged_sentinel/constellation:
+    name: Constellation
+    description: A shield that holds back damage worth 8 percent of its health.
+    avoid: "Hit it with everything you have. When the shield breaks, it can hardly move."
+    cooldown: 40s
+    cast: 20t
+    recover: 4t
+    target: SELF
+    distance: "0-48"
+    tags: [defense]
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, outline: false}
+    actions:
+      - type: SHIELD
+        percent: 8
+        duration: 12s
+        on-break:
+          - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: -0.9, duration: 4s}
+          - {type: PLAY_SOUND, sound: minecraft:item.shield.break, volume: 1.4}
+          - {type: PARTICLE, particle: END_ROD, at: BOSS, count: 20, spread: 0.3}
+          - {type: ACTION_BAR, text: "<aqua>The stars on his shield go out!"}
+      - {type: PARTICLE, particle: END_ROD, at: BOSS, count: 20, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.activate, volume: 1.4}
+  starforged_sentinel/shooting_stars:
+    name: Shooting Stars
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-20"
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: END_ROD
+        color: "#7FA8FF"
+        at: RANDOM
+        times: 9
+        actions:
+          - {type: DAMAGE, amount: 18.5, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4, times: 3, every: 18t}

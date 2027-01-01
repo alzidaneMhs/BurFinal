@@ -1,0 +1,14 @@
+id: burfinal:skybreaker_monastery
+name: "Skybreaker Monastery"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:tempest_crown]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Between two thunderclaps there is exactly enough time for one prayer."
+loot-profile: burfinal:storm_rare

@@ -1,0 +1,73 @@
+# What Rootbound Guardian can do.
+skills:
+  rootbound_guardian/roots:
+    name: Roots
+    description: The ground breaks open below its target.
+    avoid: Keep moving. The circle stays where you were.
+    cooldown: 8s
+    cast: 24t
+    recover: 10t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 3}
+    distance: "0-28"
+    telegraph: {color: "#6BBF3B", sound: minecraft:block.big_dripleaf.tilt_down, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 11.5, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.3, lift: 0.8}
+      - {type: PARTICLE, particle: HAPPY_VILLAGER, at: AREA, count: 3, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.roots.break, volume: 1.4}
+  rootbound_guardian/stamp:
+    name: Stamp
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 5}
+    distance: "0-6"
+    telegraph: {color: "#6BBF3B", sound: minecraft:block.big_dripleaf.tilt_down, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 11, kind: [MAGIC], at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1, lift: 0.45}
+      - {type: PARTICLE, particle: HAPPY_VILLAGER, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.roots.break, volume: 1.4}
+  rootbound_guardian/bramble_ring:
+    name: Bramble Ring
+    description: Locks its target in for a moment.
+    avoid: Break through or jump over it with help. It falls down by itself after a few seconds.
+    cooldown: 24s
+    cast: 22t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 5}
+    distance: "3-26"
+    telegraph: {color: "#6BBF3B", sound: minecraft:block.big_dripleaf.tilt_down}
+    actions:
+      - {type: SET_BLOCK_WITH_REVERT, block: minecraft:mangrove_roots, at: OUTLINE, height: 2, duration: 6s, most: 40}
+      - {type: PLAY_SOUND, sound: minecraft:block.roots.break, volume: 1.4}
+  rootbound_guardian/thorns:
+    name: Thorns
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#6BBF3B", sound: minecraft:block.big_dripleaf.tilt_down, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3
+        arm: 24t
+        duration: 200t
+        every: 20t
+        particle: HAPPY_VILLAGER
+        color: "#6BBF3B"
+        at: RANDOM
+        count: 2
+        actions:
+          - {type: DAMAGE, amount: 3, kind: [MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:poison, duration: 2s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:block.roots.break, volume: 1.4}

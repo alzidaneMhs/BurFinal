@@ -1,0 +1,14 @@
+id: burfinal:fungus_kings_court
+name: "Fungus King's Court"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:mycelial_abyss]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "All rise. No, that is the floor."
+loot-profile: burfinal:spore_epic

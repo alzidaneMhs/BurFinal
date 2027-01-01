@@ -1,0 +1,12 @@
+id: burfinal:caldera_sanctum
+structure: burfinal:caldera_sanctum
+boss: burfinal:magma_tyrant
+trigger: DUNGEON_ENTRY
+entry: {marker: altar, radius: 10}
+delay: 4s
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages:
+  warning: "<red>The lava in the sanctum begins to rise."
+  won: "<#FF8C1A>The place is quiet. It will stay like this for a while."
+  lost: "<gray>The place falls asleep again. It will remember you."

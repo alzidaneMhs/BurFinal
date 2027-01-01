@@ -1,0 +1,14 @@
+id: burfinal:shattered_crown_palace
+name: "Shattered Crown Palace"
+dimension: END
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:obsidian_starfall_craters, burfinal:chorus_cathedral_groves, burfinal:gravity_broken_islands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Whoever wore it broke it first."
+loot-profile: burfinal:treasure_epic

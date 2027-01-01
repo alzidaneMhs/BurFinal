@@ -1,0 +1,8 @@
+# Dungeons with many rooms. Players can go out and come back.
+id: burfinal:deep_dungeon
+margin: 8
+above: 12
+below: 10
+edge: LEAVE
+edge-after: 20s
+building: false

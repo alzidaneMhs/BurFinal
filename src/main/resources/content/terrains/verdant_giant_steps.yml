@@ -1,0 +1,12 @@
+id: burfinal:verdant_giant_steps
+name: "Verdant Giant Steps"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Green terraces with a waterfall on every step."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:rangers_outpost, burfinal:mossbound_shrine, burfinal:skybridge_bastion, burfinal:hanging_garden_sanctuary, burfinal:giants_stair_hall, burfinal:overgrown_palace, burfinal:royal_ruins]

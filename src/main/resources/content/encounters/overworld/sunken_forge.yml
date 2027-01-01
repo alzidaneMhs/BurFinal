@@ -1,0 +1,9 @@
+id: burfinal:sunken_forge
+structure: burfinal:sunken_forge
+boss: burfinal:solforged_colossus
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>The forge is cold. Strike the altar to light it."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#FF8C1A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

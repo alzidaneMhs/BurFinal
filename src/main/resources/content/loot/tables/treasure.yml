@@ -1,0 +1,16 @@
+# What fits to structures with the theme 'treasure'.
+id: burfinal:treasure
+entries:
+  - {item: minecraft:gold_ingot, weight: 10, amount: 2-8}
+  - {item: minecraft:iron_ingot, weight: 8, amount: 3-9}
+  - {item: minecraft:emerald, weight: 7, amount: 1-5}
+  - {item: minecraft:diamond, weight: 4, amount: 1-2}
+  - {item: minecraft:golden_carrot, weight: 6, amount: 2-5}
+  - {item: minecraft:golden_apple, weight: 5, amount: 1-2}
+  - {item: minecraft:lapis_lazuli, weight: 6, amount: 3-9}
+  - {item: minecraft:gold_block, weight: 2}
+  - {item: minecraft:diamond_horse_armor, weight: 2}
+  - {item: minecraft:golden_horse_armor, weight: 3}
+  - {item: minecraft:music_disc_13, weight: 1}
+  - {item: minecraft:music_disc_cat, weight: 1}
+  - {item: minecraft:saddle, weight: 3}

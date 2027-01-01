@@ -1,0 +1,14 @@
+id: burfinal:broken_tide_citadel
+name: "Broken Tide Citadel"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:scarlet_tide]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The sea needed three hundred years to open the gate."
+loot-profile: burfinal:sea_epic

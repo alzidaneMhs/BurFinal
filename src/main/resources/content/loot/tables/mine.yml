@@ -1,0 +1,16 @@
+# What fits to structures with the theme 'mine'.
+id: burfinal:mine
+entries:
+  - {item: minecraft:iron_pickaxe, weight: 6, enchant-level: 16}
+  - {item: minecraft:rail, weight: 8, amount: 4-14}
+  - {item: minecraft:powered_rail, weight: 5, amount: 2-6}
+  - {item: minecraft:tnt, weight: 5, amount: 1-4}
+  - {item: minecraft:coal, weight: 10, amount: 4-14}
+  - {item: minecraft:raw_iron, weight: 9, amount: 3-10}
+  - {item: minecraft:raw_gold, weight: 6, amount: 2-6}
+  - {item: minecraft:redstone, weight: 8, amount: 4-12}
+  - {item: minecraft:minecart, weight: 3}
+  - {item: minecraft:torch, weight: 8, amount: 6-16}
+  - {item: minecraft:diamond, weight: 3, amount: 1-2}
+  - {item: minecraft:iron_shovel, weight: 3, enchant-level: 12}
+  - {item: minecraft:lapis_lazuli, weight: 5, amount: 2-8}

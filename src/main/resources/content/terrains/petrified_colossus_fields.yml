@@ -1,0 +1,12 @@
+id: burfinal:petrified_colossus_fields
+name: "Petrified Colossus Fields"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A forest of stone trees, silent and without shade."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ruined_caravan_camp, burfinal:broken_airship_wreck, burfinal:titan_burial_ground, burfinal:colossal_skeleton_site, burfinal:ancient_battlefield, burfinal:buried_sandstone_city]

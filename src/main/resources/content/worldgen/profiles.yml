@@ -1,0 +1,18 @@
+# How extreme the terrain of BurFinal is. Read when the server starts, for chunks that do not exist yet.
+# config.yml says which profile is used. You can change these or add your own.
+#
+# relief:  how high mountains and how deep valleys are, from 0.3 to 1.2
+# islands: how many floating islands there are, from 0 (none) to 1.2
+profiles:
+  DEFAULT:
+    description: "Large mountains and a few floating islands. Easy to travel and to build in."
+    relief: 0.65
+    islands: 0.6
+  DRAMATIC:
+    description: "Steep, but there is a way around everything."
+    relief: 0.8
+    islands: 0.8
+  EXTREME:
+    description: "As it was designed: cliffs, deep canyons and islands above them."
+    relief: 1
+    islands: 1

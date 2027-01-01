@@ -1,0 +1,34 @@
+# Null Herald, voice of the Obelisk
+id: burfinal:null_herald
+name: Null Herald
+display-name: "<#8A2BE2><bold>Null Herald"
+title: Voice of the Obelisk
+category: MINI_BOSS
+entity: {type: ENDERMAN, scale: 1.25, width: 0.8, height: 3.6}
+attributes: {max-health: 500, attack-damage: 8, armor: 4, knockback-resistance: 0.6, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 75, max-per-second: 188}
+  resistances: {VOID: 0.5, MAGIC: 0.2}
+  factors: {burpath:sun: 1.15}
+visual: {mode: HYBRID, model: burfinal:null_herald, fallback: VANILLA, with-pack: burfinal:null_herald_pack}
+ai: {profile: SKIRMISHER}
+skills: [null_herald/null_ray, null_herald/folded_step, null_herald/pools_of_nothing, null_herald/shards_of_silence]
+phases:
+  - {id: calling, trigger: {type: HEALTH_PERCENT, value: 100}, skills: [null_herald/null_ray, null_herald/folded_step]}
+  - id: unbound
+    trigger: {type: HEALTH_PERCENT, value: 45}
+    transition: 2s
+    skills: [null_herald/null_ray, null_herald/folded_step, null_herald/pools_of_nothing, null_herald/shards_of_silence]
+    modifiers: {speed-multiplier: 1.1, cooldown-multiplier: 0.75}
+    actions:
+      - {type: MESSAGE, text: "<#8A2BE2>The obelisk hums. The Herald no longer needs a mouth to speak."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PURPLE, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:null_herald}
+limit: 5
+messages:
+  appears: "<gray>The runes on the obelisk go out, one after another. Something steps out of the dark between them."
+  defeated: "<gray>The Herald folds into itself until nothing is left."

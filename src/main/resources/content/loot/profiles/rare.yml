@@ -1,0 +1,107 @@
+# The chests of rare structures. One profile per theme.
+# mode: PER_PLAYER (everybody finds their own loot), PER_PARTY or SHARED (first come, first served).
+# reset.mode: INSTANCE (every structure has its own time), GLOBAL_PROFILE (all structures of a profile together) or DAILY_WINDOW (daily at 'time').
+# enchantment-books: which chance of loot.enchantment-books in config.yml counts for a book of BurEnchant. Leave it out for none.
+profiles:
+  burfinal:ruin_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:ruin, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:war_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:war, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:camp_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:camp, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:faith_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:faith, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:lore_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:lore, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:treasure_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:treasure, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:mine_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:mine, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:nature_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:nature, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:sea_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:sea, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:void_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:void, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:fire_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:fire, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:echo_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:echo, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:frost_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:frost, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:storm_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:storm, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:spore_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:spore, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:crystal_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:crystal, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}
+  burfinal:astral_rare:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:astral, rolls: 3-6}, {table: burfinal:tier_rare, rolls: 2-3}]
+    enchantment-books: RARE
+    experience: 12-24
+    reset: {enabled: true, mode: INSTANCE, interval: 12h}

@@ -1,0 +1,14 @@
+id: burfinal:ancient_battlefield
+name: "Ancient Battlefield"
+dimension: OVERWORLD
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:golden_prairie_waves, burfinal:sunken_highlands, burfinal:petrified_colossus_fields, burfinal:celestial_monolith_fields, burfinal:ancient_impact_basin, burfinal:glacierfall_basin]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Both sides are still here."
+loot-profile: burfinal:war_common

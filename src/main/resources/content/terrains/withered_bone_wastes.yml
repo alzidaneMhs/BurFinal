@@ -1,0 +1,12 @@
+id: burfinal:withered_bone_wastes
+name: "Withered Bone Wastes"
+dimension: NETHER
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The remains of creatures larger than ships."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ashen_watchfort, burfinal:infernal_warcamp, burfinal:bonefire_colosseum, burfinal:wither_reliquary, burfinal:infernal_observatory, burfinal:nether_rail_terminus, burfinal:lost_expedition_station, burfinal:ghast_nest_complex, burfinal:basalt_titan_grave, burfinal:fossilized_dragon_shrine, burfinal:cinder_crypt, burfinal:ashen_library, burfinal:broken_portal_nexus, burfinal:nether_prison_pits]

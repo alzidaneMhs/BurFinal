@@ -1,0 +1,65 @@
+# Crown of the Tempest, the Storm Itself
+id: burfinal:crown_of_the_tempest
+name: Crown of the Tempest
+display-name: "<#F2E94E><bold>Crown of the Tempest"
+title: The Storm Itself
+category: RAID_BOSS
+entity: {type: BREEZE, scale: 2.4, width: 1.4, height: 4.3}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {LIGHTNING: 1}
+  factors: {burpath:stone: 1.15}
+visual: {mode: HYBRID, model: burfinal:crown_of_the_tempest, fallback: VANILLA, with-pack: burfinal:crown_of_the_tempest_pack}
+ai: {profile: FLYER, hover-height: 5}
+skills:
+  - crown_of_the_tempest/judgement
+  - crown_of_the_tempest/gale
+  - crown_of_the_tempest/arc
+  - crown_of_the_tempest/low_pressure
+  - crown_of_the_tempest/conductors
+  - crown_of_the_tempest/gusts
+  - crown_of_the_tempest/the_sky_falls
+phases:
+  - id: breeze
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [crown_of_the_tempest/judgement, crown_of_the_tempest/gale, crown_of_the_tempest/arc]
+  - id: gale
+    trigger: {type: HEALTH_PERCENT, value: 66}
+    transition: 2s
+    skills:
+      - crown_of_the_tempest/judgement
+      - crown_of_the_tempest/gale
+      - crown_of_the_tempest/arc
+      - crown_of_the_tempest/low_pressure
+      - crown_of_the_tempest/conductors
+      - crown_of_the_tempest/gusts
+    modifiers: {cooldown-multiplier: 0.85}
+    actions:
+      - {type: MESSAGE, text: "<#F2E94E>The spire sings in the wind."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: hurricane
+    trigger: {type: HEALTH_PERCENT, value: 30}
+    transition: 2s
+    skills:
+      - crown_of_the_tempest/judgement
+      - crown_of_the_tempest/gale
+      - crown_of_the_tempest/arc
+      - crown_of_the_tempest/low_pressure
+      - crown_of_the_tempest/conductors
+      - crown_of_the_tempest/the_sky_falls
+    modifiers: {damage-multiplier: 1.2, cooldown-multiplier: 0.6}
+    ai: {profile: FLYER, speed: 1.5, hover-height: 3}
+    bar-color: WHITE
+    actions:
+      - {type: MESSAGE, text: "<#F2E94E>The storm has found its center. It is you."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: YELLOW, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:crown_of_the_tempest}
+limit: 2
+messages:
+  appears: "<gray>The glass of the spire begins to glow. All hair stands on end."
+  defeated: "<gray>The clouds open. From up here you can see everything."

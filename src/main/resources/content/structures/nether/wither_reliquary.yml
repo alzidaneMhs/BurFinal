@@ -1,0 +1,14 @@
+id: burfinal:wither_reliquary
+name: "Wither Reliquary"
+dimension: NETHER
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:soulfire_chasm, burfinal:withered_bone_wastes, burfinal:blackglass_inferno_peaks]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Three skulls. One is missing."
+loot-profile: burfinal:treasure_epic

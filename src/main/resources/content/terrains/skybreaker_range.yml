@@ -1,0 +1,12 @@
+id: burfinal:skybreaker_range
+name: "Skybreaker Range"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The highest alpine peaks of the world."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ancient_observatory, burfinal:mountain_monastery, burfinal:crownspine_citadel, burfinal:dragons_rest, burfinal:wyvern_roost, burfinal:frozen_expedition_camp]

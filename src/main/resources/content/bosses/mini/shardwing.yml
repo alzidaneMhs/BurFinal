@@ -1,0 +1,33 @@
+# Shardwing, glint in the Distance
+id: burfinal:shardwing
+name: Shardwing
+display-name: "<#E79BFF><bold>Shardwing"
+title: Glint in the Distance
+category: MINI_BOSS
+entity: {type: PHANTOM, scale: 1, width: 2.1, height: 1.2, size: 9}
+attributes: {max-health: 710, attack-damage: 10.5, armor: 4, knockback-resistance: 0.6}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 106, max-per-second: 266}
+  resistances: {MAGIC: 0.4, SOUND: -0.3, PROJECTILE: 0.2}
+  factors: {burpath:echo: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:shardwing_pack}
+ai: {profile: FLYER, speed: 1.4, hover-height: 5}
+skills: [shardwing/splinter, shardwing/swoop, shardwing/refraction, shardwing/flash]
+phases:
+  - {id: shimmer, trigger: {type: HEALTH_PERCENT, value: 100}, skills: [shardwing/splinter, shardwing/swoop]}
+  - id: glare
+    trigger: {type: HEALTH_PERCENT, value: 40}
+    transition: 2s
+    skills: [shardwing/splinter, shardwing/swoop, shardwing/refraction, shardwing/flash]
+    modifiers: {cooldown-multiplier: 0.7}
+    actions:
+      - {type: MESSAGE, text: "<#E79BFF>It splits the light. You see it everywhere."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PINK, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+arena: burfinal:wilds
+rewards: {table: burfinal:shardwing}
+limit: 5
+messages: {appears: "<gray>One of the crystals on the ridge spreads its wings.", defeated: "<gray>It bursts into a rain of small lights."}

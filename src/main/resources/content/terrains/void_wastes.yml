@@ -1,0 +1,34 @@
+id: burfinal:void_wastes
+name: "The Void Wastes"
+dimension: OVERWORLD
+signature: true
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Broken plateaus and floating shards with little safe ground."
+  sound: minecraft:ui.toast.challenge_complete
+# Given once, for the first visit.
+first-visit-experience: 120
+# Dangers of this place. Every one of them warns first and can be avoided.
+hazards:
+    - id: void_whispers
+      # Light keeps the void away.
+      when: {light-below: 5, time: NIGHT}
+      grace: 25s
+      every: 12s
+      warning: "<dark_purple>Something looks at you from the dark.</dark_purple> <gray>Stay close to light."
+      effects: [{effect: minecraft:darkness, level: 1, duration: 6s}]
+      protection: {effects: [minecraft:night_vision], held: [TORCH, SOUL_TORCH, LANTERN, SOUL_LANTERN]}
+      particle: minecraft:reverse_portal
+# Bosses that live here. A try only happens while somebody explores this biome, never when they cross its border.
+roaming-bosses:
+  - boss: burfinal:void_stalker
+    chance: 0.25
+    every: 6m
+    after-entering: 90s
+    cooldown: 90m
+    distance: 28-44
+    limit: 1
+    when: {time: NIGHT}
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:rift_obelisk, burfinal:null_temple, burfinal:shattered_watchers_tower, burfinal:void_gate_ruins]

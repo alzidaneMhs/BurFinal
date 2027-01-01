@@ -1,0 +1,76 @@
+# The Hollow Sovereign, who Ruled Before the Light
+id: burfinal:hollow_sovereign
+name: The Hollow Sovereign
+display-name: "<#8A2BE2><bold>The Hollow Sovereign"
+title: Who Ruled Before the Light
+category: RAID_BOSS
+entity:
+  type: WITHER_SKELETON
+  scale: 2.2
+  width: 1.5
+  height: 5.3
+  equipment:
+    head: "netherite_helmet*"
+    chest: "netherite_chestplate*"
+    legs: "netherite_leggings*"
+    feet: "netherite_boots*"
+    main-hand: "netherite_sword*"
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {VOID: 0.5, MAGIC: 0.2}
+  factors: {akashic:void_reaver: 0.8, burpath:sun: 1.15}
+visual: {mode: HYBRID, model: burfinal:hollow_sovereign, fallback: VANILLA, with-pack: burfinal:hollow_sovereign_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills:
+  - hollow_sovereign/crownless_cut
+  - hollow_sovereign/decree_of_absence
+  - hollow_sovereign/throne_of_gravity
+  - hollow_sovereign/call_the_court
+  - hollow_sovereign/eclipse
+  - hollow_sovereign/step_out_of_the_world
+  - hollow_sovereign/the_last_audience
+phases:
+  - id: audience
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [hollow_sovereign/crownless_cut, hollow_sovereign/decree_of_absence, hollow_sovereign/call_the_court]
+  - id: judgement
+    trigger: {type: HEALTH_PERCENT, value: 66}
+    transition: 2s
+    skills:
+      - hollow_sovereign/crownless_cut
+      - hollow_sovereign/decree_of_absence
+      - hollow_sovereign/throne_of_gravity
+      - hollow_sovereign/call_the_court
+      - hollow_sovereign/eclipse
+    modifiers: {cooldown-multiplier: 0.9}
+    bar-color: BLUE
+    actions:
+      - {type: MESSAGE, text: "<#8A2BE2><i>You have been heard. You have been found empty."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: hollow
+    trigger: {type: HEALTH_PERCENT, value: 30}
+    transition: 2s
+    skills:
+      - hollow_sovereign/crownless_cut
+      - hollow_sovereign/decree_of_absence
+      - hollow_sovereign/throne_of_gravity
+      - hollow_sovereign/eclipse
+      - hollow_sovereign/step_out_of_the_world
+      - hollow_sovereign/the_last_audience
+    reset-cooldowns: true
+    modifiers: {damage-multiplier: 1.2, speed-multiplier: 1.2, cooldown-multiplier: 0.7}
+    ai: {profile: BERSERKER, skill-interval: 2s}
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<#8A2BE2><i>His armor stands on its own. There was never anybody inside."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PURPLE, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:hollow_sovereign}
+limit: 2
+messages:
+  appears: "<gray>An empty crown rises from the altar, and a body assembles below it."
+  defeated: "<gray>The crown falls to the floor. It does not make a sound."

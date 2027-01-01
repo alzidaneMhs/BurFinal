@@ -1,0 +1,15 @@
+# What fits to structures with the theme 'lore'.
+id: burfinal:lore
+entries:
+  - {item: minecraft:book, weight: 9, amount: 1-4}
+  - {item: minecraft:paper, weight: 9, amount: 3-9}
+  - {item: minecraft:book, weight: 7, enchant-level: 22}
+  - {item: minecraft:experience_bottle, weight: 7, amount: 2-5}
+  - {item: minecraft:lapis_lazuli, weight: 8, amount: 3-10}
+  - {item: minecraft:ink_sac, weight: 6, amount: 1-4}
+  - {item: minecraft:spyglass, weight: 3}
+  - {item: minecraft:clock, weight: 3}
+  - {item: minecraft:map, weight: 4}
+  - {item: minecraft:writable_book, weight: 4}
+  - {item: minecraft:ender_pearl, weight: 4, amount: 1-2}
+  - {item: minecraft:glowstone_dust, weight: 5, amount: 2-6}

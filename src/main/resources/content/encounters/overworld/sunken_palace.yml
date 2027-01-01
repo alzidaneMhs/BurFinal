@@ -1,0 +1,9 @@
+id: burfinal:sunken_palace
+structure: burfinal:sunken_palace
+boss: burfinal:coral_abomination
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>The altar is overgrown by a reef that seems to breathe."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#2F9FD6>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

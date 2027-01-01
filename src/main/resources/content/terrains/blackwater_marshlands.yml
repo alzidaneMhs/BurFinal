@@ -1,0 +1,12 @@
+id: burfinal:blackwater_marshlands
+name: "Blackwater Marshlands"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Dark water and drowned trees, slow to cross and easy to be ambushed in."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:bandit_hideout, burfinal:mossbound_shrine, burfinal:forgotten_chapel, burfinal:sunken_chapel, burfinal:mycelium_research_lab, burfinal:coastal_smuggler_den]

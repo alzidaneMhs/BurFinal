@@ -1,0 +1,12 @@
+id: burfinal:thornveil_jungle
+name: "Thornveil Jungle"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A dense jungle with walls of thorns around its clearings."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:bandit_hideout, burfinal:mossbound_shrine, burfinal:worldtree_hollow, burfinal:overgrown_palace, burfinal:thornveil_labyrinth]

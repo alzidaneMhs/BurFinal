@@ -1,0 +1,14 @@
+id: burfinal:thunder_bastion
+name: "Thunder Bastion"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:tempest_crown]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The knight at the gate has not lowered the sword since the first storm."
+loot-profile: burfinal:storm_epic

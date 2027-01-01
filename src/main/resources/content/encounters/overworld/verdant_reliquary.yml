@@ -1,0 +1,12 @@
+id: burfinal:verdant_reliquary
+structure: burfinal:verdant_reliquary
+boss: burfinal:first_bloom
+trigger: BOSS_SUMMON
+stages:
+  - type: TOUCH
+    marker: altar
+    text: "<gray>The soil on the altar is fertile, but empty. Plant a bloom spore."
+    item: {id: bloom_spore, amount: 1, consumed: true}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#6BBF3B>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

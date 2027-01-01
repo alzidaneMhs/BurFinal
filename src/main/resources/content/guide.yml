@@ -1,0 +1,125 @@
+# The book that explains BurFinal to players: /burfinal guide, or a right-click with the Wanderer's Guide.
+# The lists of bosses, dungeons and what they need are not in here. The plugin writes them itself, so they always fit to the other files.
+# Each text is a paragraph, in the format of MiniMessage. It has to fit on one page of a book, which is about 230 letters. Pages are bright, so use dark colors.
+# Everything around it, such as the names of the chapters, is in messages.yml under "guide".
+
+title: "<dark_purple><bold>Wanderer's Guide"
+
+first-steps:
+  - "<dark_purple><bold>First steps"
+  - "Look for buildings. There are more than a hundred kinds: on the ground, below it and in the sky."
+  - "Everybody finds their own loot in the chests, and it comes back after some hours. Nobody can take your share."
+  - "Many buildings have a boss. When you come in, the chat tells you who it is and how to wake it."
+  - "A floating sign marks the altar. You can see it through walls. Right-click the stone below it."
+  - "Some altars want an item. A smaller boss somewhere else drops it. The chapter about bosses says who."
+  - "Hold such an item and right-click into the air. An arrow shows you the way to where it belongs."
+  - "Before a strong attack, the boss marks the ground. Get out of there, then hit back."
+  - "Everybody who has helped gets a reward, not only the one with the last hit."
+  - "Some lands are dangerous by themselves. A message tells you what helps: light, shade, a roof."
+  - "In buildings without a boss, look for old stones with inscriptions. What you have read is kept in this book."
+
+tale:
+  - "<dark_purple><bold>What happened here"
+  - "Before there was light, there was the Outer Dark. It was not evil. It was simply everything."
+  - "Then the First Flame burned, deep below, for a reason that nobody remembers. The Dark drew back, and there was room for a world."
+  - "Ten rulers divided the light among themselves. One took the sun, one the winter, one the sea, one the storm, until every land had its part."
+  - "But the Hollow Sovereign had ruled when there was nothing to rule. He went from court to court and asked everywhere the same question."
+  - "<italic>What would you give so that it never ends?"
+  - "All ten gave something. The sun was poured a second time. The winter was told to stay. The sea was fed."
+  - "Since then nothing here has ended, and nothing has healed either."
+  - "There was an eleventh ruler, who said no. You will not find the name. It was scratched out everywhere."
+  - "The others are still on their thrones. Whoever brings the right thing to their altars can wake them, and end it."
+  - "And when the last one has fallen, somebody should go to the citadel at the edge of the End, and see whether the Dark is still waiting."
+
+# The key is the biome that a player has to find before the story opens.
+stories:
+  void_wastes:
+    - "This was the old kingdom, the one before the light. When the Hollow Sovereign left his throne to visit the ten courts, the land behind him came apart."
+    - "His herald still stands at the obelisks and announces a king whom nobody can see."
+    - "Its voice breaks into shards. Two of them on the altar of his temple, and he will think that he was announced properly."
+  sunscar_caldera:
+    - "The people of the caldera loved their sun so much that they were afraid of every evening. So they built a crucible, to cast another one."
+    - "It worked for one afternoon. The second sun is still in there. It knows that it is dying, and it blames everybody."
+    - "The embers that the masters of the mountain carry are pieces of it. It wants them back."
+  frostfang_expanse:
+    - "The Winter Sovereign lost his daughter in spring. So he forbade the spring."
+    - "The cold obeyed. It kept his guards at their posts, his choir in the middle of a note, and him on his throne."
+    - "Two seals close his altar. He had them carried far away, by a huntress who never sleeps and a glacier that never stops."
+  echoing_deep:
+    - "A sound was buried here. Nobody wrote down which one, because the scratching of the pens woke it."
+    - "The monks above it took a vow of silence. The city next to it did not."
+    - "The Matriarch listens at the four stones. She has a chime that makes no sound at all. There is an archive in the End that would like to have it."
+  scarlet_tide:
+    - "The sea was blue until somebody wounded the Leviathan. The wound has not closed, because nothing here ends."
+    - "Eleven ships went out to finish it. Their admiral is still at his post."
+    - "The Dominion locked it behind a gate with three keys. Then the Dominion drowned as well."
+  elderwild_reach:
+    - "The first flower opened here. The trees bent over it, so that nobody would pick it, and they never stood up straight again."
+    - "It has bloomed ever since, without one seed. It is very tired, and very angry about it."
+    - "Plant a spore in its reliquary, and it will believe that the next spring has come at last."
+  tempest_crown:
+    - "The lords of these peaks wanted a crown that nobody could steal. So they gave it to a storm."
+    - "The storm has worn it for so long that it believes it is the king. Nobody up here has told it otherwise twice."
+    - "Its knights and its birds carry some of its thunder with them. Put two cores into the spire, and it comes down to collect them."
+  mycelial_abyss:
+    - "Pilgrims came here to be healed. The spores closed every wound, and then they went on closing."
+    - "In the cathedral they still sing. By now it is one voice with many mouths, and it would like to have yours."
+    - "Two living spores in the censer are enough. It will come out to greet you."
+  crystal_reverie:
+    - "The Architect had perfect hearing, and he could not bear that songs stop."
+    - "So he grew a valley of crystals that keep every note. That song has been getting louder for nine hundred years."
+    - "Repeat the melody in his observatory and give the light a lens. He will want to see who got it right."
+  astral_skyreach:
+    - "When the lands below fell apart, the Regents moved their court into the sky and pulled up the stairs."
+    - "They buried their dead among the stars. Later they took the stars down, to have a closer look at them."
+    - "The last Regent is awake. Four seals and two pieces of a star are all that is left between you and the throne."
+
+# How much experience reading an inscription for the first time gives.
+inscription-experience: 40
+
+# On the stones in buildings without a boss. The key is the structure.
+inscriptions:
+  # The Overworld
+  mossbound_shrine: "We put down a stone for every spring. Then came the one that did not end, and we stopped counting."
+  sunken_chapel: "The water rose slowly enough that we could finish the service. So we began another one."
+  sky_temple: "Ten courts sent envoys up these steps to ask the sky for help. The sky said that it had already signed."
+  windcaller_altar: "Call a name, and the wind carries it to whoever it belongs to. Do not call the name of a king."
+  giants_stair_hall: "The giants carried the light up these steps, a lamp in each hand. That is why there is no railing."
+  titan_burial_ground: "They held up the sky until somebody offered to do it for less. Then they lay down here. Nobody thanked them."
+  worldtree_hollow: "Every land has a root of this tree. On the day of the bargain it dropped all its leaves, in the middle of summer."
+  fungal_cathedral: "Brother Anselm coughed during the sermon. By the end of it, the sermon was coughing."
+  thornveil_labyrinth: "The gardener planted the hedge to keep the Sovereign out. He had been sitting in the middle of it for an hour."
+  fallen_hero_memorial: "Here lies the one who said no. The ten agreed to scratch out the name. We agreed to bring flowers."
+  tidebound_temple: "We swore that the sea would never touch this floor. The sea swore that it had time."
+  buried_sandstone_city: "When they poured the second sun, it was noon for nine days. On the tenth we began to dig."
+  canyon_colossus_gate: "Two brothers guarded this gate. One of them let a stranger pass who had no shadow. They have not looked at each other since."
+  void_gate_ruins: "We closed the gate as soon as he was through. Only then did somebody ask in which direction he had gone."
+  ember_crown_fortress: "The crown of the caldera is cool for one hour a day. In that hour they decide who has to wear it."
+  echo_monastery: "In eleven years we have allowed ourselves only this one sentence: it is learning."
+  sculkbound_city: "We sang at the harvest, as always. In the second verse, something below us joined in."
+  buried_echo_vault: "Do not open. If you have opened it, do not speak. If you have spoken, it has your voice now. Leave it ours."
+  broken_tide_citadel: "The Dominion ordered a gate, and we built it. We never asked whether it was meant to keep something out or in."
+  overgrown_royal_court: "The queen wished for a crown that never withers. The forest came to deliver it in person."
+  skybreaker_monastery: "Count the seconds between lightning and thunder. That is how long the storm wonders whether it was right."
+  shardheart_vault: "The Architect kept a silence in here, the only one he ever made. He could not stand listening to it."
+  crystal_choir_temple: "Ten pillars, ten voices. The eleventh was taken away, because it would not sing the same song."
+  # The Nether
+  crimson_bastion: "Day 412. The wall has grown another tower. We did not build it, but we have moved in."
+  warped_grove_sanctuary: "The tall ones come here to be left alone. Keep your eyes on the path, and they will do the same."
+  obsidian_chain_fortress: "Forty chains hold this fortress down. Three have broken. Whoever reads this, please count them again."
+  lavafall_citadel: "The curtains of fire never open. They say the Magma King hung them up himself, so that nobody sees what he is forging."
+  fossilized_dragon_shrine: "She was the last who remembered the time before the light. We asked her what it was like. Quiet, she said."
+  bloodroot_temple: "Far above us a sea is bleeding. The roots found it first. Since then they do not want water any more."
+  broken_portal_nexus: "First door: ash. Second door: ash. Third door: somebody who looked like me. The others are closed by order."
+  # The End
+  voidwalker_shrine: "We followed the footprints over the edge. The one who made them came back and asked us what took so long."
+  shattered_end_cathedral: "The other half fell during the evening prayer. Sometimes we still hear them, a little further down."
+  chorus_palace: "You cannot cut a room into chorus. You have to ask it for one, every morning, for a hundred years."
+  voidfall_monastery: "First we let go of our names. Then of the railing."
+  floating_end_bastion: "This fortress stood in the Nether until the ground let go of it. We closed the gates and are waiting for orders."
+  pale_endstone_temple: "Sweep from the walls to the middle. Never toward the door. Something could take it as an invitation."
+  nullstone_vault: "We keep the place here where the Sovereign stood when he asked his question. Even dust avoids it."
+  broken_moon_shrine: "There were two moons when I was young. The Regents took one down to study it. They promised to put it back."
+  echoing_labyrinth_gate: "If you hear your own steps behind you, go on. If they stop before you do, run."
+  shattered_crown_palace: "All of us were offered this crown. Each of us broke off a piece and gave it back. He thanked us and wore it anyway."
+  astral_archive: "Every star that ever died has a drawer here. The last one is empty. It has the name of our own sun on it."

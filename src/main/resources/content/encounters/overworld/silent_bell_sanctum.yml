@@ -1,0 +1,13 @@
+id: burfinal:silent_bell_sanctum
+structure: burfinal:silent_bell_sanctum
+boss: burfinal:resonant_matriarch
+trigger: STRUCTURE_INTERACTION
+stages:
+  - type: SEQUENCE
+    marker: bell
+    text: "<gray>Four stones sing, one after another. Touch them in the same order."
+    done: "<#1FB5C4>Something below repeats the melody."
+  - {type: TOUCH, marker: altar, text: "<gray>The altar waits for the last tone."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#1FB5C4>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

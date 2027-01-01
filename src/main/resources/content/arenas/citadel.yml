@@ -1,0 +1,8 @@
+# Large places with towers and halls.
+id: burfinal:citadel
+margin: 12
+above: 30
+below: 14
+edge: PUSH
+edge-after: 8s
+building: false

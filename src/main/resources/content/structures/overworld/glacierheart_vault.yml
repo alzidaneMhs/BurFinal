@@ -1,0 +1,14 @@
+id: burfinal:glacierheart_vault
+name: "Glacierheart Vault"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:glacierfall_basin, burfinal:glassfrost_summit]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "What is kept cold does not age."
+loot-profile: burfinal:treasure_epic

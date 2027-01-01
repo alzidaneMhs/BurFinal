@@ -1,0 +1,14 @@
+id: burfinal:ember_vault
+name: "Ember Vault"
+dimension: NETHER
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:infernal_crown_caldera, burfinal:magma_ocean_shelves, burfinal:blackglass_inferno_peaks]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Hot metal, cold patience."
+loot-profile: burfinal:treasure_epic

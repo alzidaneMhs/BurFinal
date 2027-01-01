@@ -1,0 +1,12 @@
+id: burfinal:ancient_worldtree_roots
+name: "Ancient Worldtree Roots"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The roots of a tree older than the world, with ruins between them."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:cathedral_of_roots]

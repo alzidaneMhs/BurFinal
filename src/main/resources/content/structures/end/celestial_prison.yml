@@ -1,0 +1,14 @@
+id: burfinal:celestial_prison
+name: "Celestial Prison"
+dimension: END
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:astral_shard_archipelago, burfinal:gravity_broken_islands, burfinal:voidfall_cliffs]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "What do you lock up in a place without a floor?"
+loot-profile: burfinal:war_epic

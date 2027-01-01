@@ -1,0 +1,910 @@
+{
+ "type": "minecraft:flat_cache",
+ "argument": {
+  "type": "minecraft:cache_2d",
+  "argument": {
+   "type": "minecraft:add",
+   "argument1": "burfinal:overworld/height",
+   "argument2": {
+    "type": "minecraft:mul",
+    "argument1": -1.0,
+    "argument2": {
+     "type": "minecraft:spline",
+     "spline": {
+      "coordinate": "burfinal:overworld/region_t",
+      "points": [
+       {
+        "location": -0.5671,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.4963,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.2898,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1644,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0341,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0954,
+           "value": 23.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1859,
+           "value": 23.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.288,
+           "value": 26.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.4945,
+           "value": 26.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": -0.3606,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.4963,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.2898,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1644,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0341,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0954,
+           "value": 23.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1859,
+           "value": 23.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.288,
+           "value": 26.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.4945,
+           "value": 26.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": -0.2714,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.6012,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.3947,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.3056,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.2373,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1661,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.113,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0532,
+           "value": 33.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0043,
+           "value": 33.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0541,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1047,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1912,
+           "value": 29.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2879,
+           "value": 29.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.3937,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.6002,
+           "value": 21.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": -0.203,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.6012,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.3947,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.3056,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.2373,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1661,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.113,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0532,
+           "value": 33.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0043,
+           "value": 33.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0541,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1047,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1912,
+           "value": 29.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2879,
+           "value": 29.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.3937,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.6002,
+           "value": 21.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": -0.1195,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.4734,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.2669,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1931,
+           "value": 30.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1507,
+           "value": 30.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1012,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0593,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0104,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.031,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0782,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1173,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1663,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2107,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2788,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.3505,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.4416,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.6481,
+           "value": 16.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": -0.0456,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.4734,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.2669,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1931,
+           "value": 30.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1507,
+           "value": 30.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1012,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0593,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0104,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.031,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0782,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1173,
+           "value": 14.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1663,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2107,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2788,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.3505,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.4416,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.6481,
+           "value": 16.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": 0.0398,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.647,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.4405,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.344,
+           "value": 23.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.263,
+           "value": 23.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1812,
+           "value": 22.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1229,
+           "value": 22.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0575,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0045,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0589,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1141,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.173,
+           "value": 22.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2184,
+           "value": 22.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2799,
+           "value": 15.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.3395,
+           "value": 15.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.4234,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.6299,
+           "value": 17.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": 0.1114,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.647,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.4405,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.344,
+           "value": 23.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.263,
+           "value": 23.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1812,
+           "value": 22.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1229,
+           "value": 22.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0575,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0045,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0589,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1141,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.173,
+           "value": 22.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2184,
+           "value": 22.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2799,
+           "value": 15.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.3395,
+           "value": 15.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.4234,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.6299,
+           "value": 17.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": 0.1933,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.5643,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.3578,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.2683,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1993,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.126,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0701,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0114,
+           "value": 20.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0943,
+           "value": 20.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1824,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2497,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.3381,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.5446,
+           "value": 17.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": 0.2611,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.5643,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.3578,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.2683,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1993,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.126,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0701,
+           "value": 18.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0114,
+           "value": 20.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0943,
+           "value": 20.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1824,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2497,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.3381,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.5446,
+           "value": 17.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": 0.3499,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.5524,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.3459,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.2583,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1926,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1191,
+           "value": 15.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0598,
+           "value": 15.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0062,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.059,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1247,
+           "value": 24.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1835,
+           "value": 24.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2671,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.4736,
+           "value": 21.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       },
+       {
+        "location": 0.5564,
+        "value": {
+         "coordinate": "burfinal:overworld/region_c",
+         "points": [
+          {
+           "location": -0.5524,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.3459,
+           "value": 17.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.2583,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1926,
+           "value": 16.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.1191,
+           "value": 15.0,
+           "derivative": 0.0
+          },
+          {
+           "location": -0.0598,
+           "value": 15.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.0062,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.059,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1247,
+           "value": 24.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.1835,
+           "value": 24.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.2671,
+           "value": 21.0,
+           "derivative": 0.0
+          },
+          {
+           "location": 0.4736,
+           "value": 21.0,
+           "derivative": 0.0
+          }
+         ]
+        },
+        "derivative": 0.0
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

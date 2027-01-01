@@ -1,0 +1,53 @@
+# Astral Smith, he Forges Constellations
+id: burfinal:astral_smith
+name: Astral Smith
+display-name: "<#7FA8FF><bold>Astral Smith"
+title: He Forges Constellations
+category: DUNGEON_BOSS
+entity:
+  type: PIGLIN_BRUTE
+  scale: 1.8
+  width: 1.1
+  height: 3.5
+  equipment: {head: smithing_table, chest: "netherite_chestplate*", main-hand: "mace*"}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: VANILLA_ENHANCED
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {MAGIC: 0.3, VOID: -0.2}
+  factors: {burpath:void: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:astral_smith_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills:
+  - astral_smith/starhammer
+  - astral_smith/hot_stars
+  - astral_smith/meteor_strike
+  - astral_smith/unfinished_stars
+  - astral_smith/star_metal
+  - astral_smith/sparks_of_the_anvil
+phases:
+  - id: at_work
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [astral_smith/starhammer, astral_smith/hot_stars, astral_smith/meteor_strike, astral_smith/unfinished_stars]
+  - id: disturbed
+    trigger: {type: HEALTH_PERCENT, value: 50}
+    transition: 2s
+    skills:
+      - astral_smith/starhammer
+      - astral_smith/hot_stars
+      - astral_smith/meteor_strike
+      - astral_smith/unfinished_stars
+      - astral_smith/star_metal
+      - astral_smith/sparks_of_the_anvil
+    modifiers: {damage-multiplier: 1.15, cooldown-multiplier: 0.7}
+    actions:
+      - {type: MESSAGE, text: "<#7FA8FF><i>That star was almost finished!"}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: BLUE, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:astral_smith}
+limit: 5
+messages:
+  appears: "<gray>Each blow of the hammer makes a new star. Then the hammering stops."
+  defeated: "<gray>His last star hangs above the forge. It is a little crooked."

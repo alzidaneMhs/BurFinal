@@ -1,0 +1,29 @@
+id: burfinal:echoing_deep
+name: "The Echoing Deep"
+dimension: OVERWORLD
+signature: true
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Silent valleys where sound wakes a Warden."
+  sound: minecraft:ui.toast.challenge_complete
+# Given once, for the first visit.
+first-visit-experience: 120
+# Dangers of this place. Every one of them warns first and can be avoided.
+hazards:
+    - id: silence
+      # Only noise is dangerous. Sneaking is always safe.
+      when: {sprinting: true}
+      grace: 12s
+      every: 10s
+      warning: "<dark_aqua>The ground listens.</dark_aqua> <gray>Sneak."
+      effects: [{effect: minecraft:darkness, level: 1, duration: 8s}]
+      protection: {sneaking: true}
+      particle: minecraft:sculk_soul
+# Wardens spawn here by themselves, through the biome. This keeps their number small.
+warden:
+  limit-per-world: 3
+  distance: 96
+  cooldown: 10m
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:echo_monastery, burfinal:sculkbound_city, burfinal:silent_bell_sanctum, burfinal:buried_echo_vault]

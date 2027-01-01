@@ -1,0 +1,17 @@
+id: burfinal:floating_keep
+structure: burfinal:floating_keep
+boss: burfinal:aerial_sentinel
+trigger: ROOM_CLEAR
+entry: {marker: seal, radius: 14}
+stages:
+  - type: WAVES
+    marker: seal
+    text: "<gray>Sentries defend the anchors of the bridges."
+    waves:
+      - creatures:
+          - {entity: VEX, count: "2-3", health: 14, damage: 5, name: "<white>Sentry", equipment: {main-hand: iron_sword}}
+  - {type: TOUCH, marker: seal, text: "<gray>Release both anchors."}
+  - {type: TOUCH, marker: altar, text: "<gray>The throne is free. Touch the altar in front of it."}
+arena: burfinal:islands
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#D85A4A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

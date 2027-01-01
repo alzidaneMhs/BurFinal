@@ -3,4 +3,32 @@ version: '${version}'
 main: io.github.azenenen.burfinal.BurFinalPlugin
 bootstrapper: io.github.azenenen.burfinal.bootstrap.BurFinalBootstrap
 api-version: '1.21.11'
-description: Boss encounters and world generation. This version only contains the proof of concept for world generation.
+description: Bosses, dungeons, structures and world generation.
+authors: [azenenen]
+# All of them are optional. Their classes are only used while they are installed.
+dependencies:
+  server:
+    BurCore:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    BurPath:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    BurEnchant:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    Akashic:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    WorldGuard:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true

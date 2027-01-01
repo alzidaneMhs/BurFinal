@@ -1,0 +1,13 @@
+# An example for an area: whoever stays around the middle of the world for a minute is found. Turned off.
+id: burfinal:watcher_of_the_center
+name: Watcher of the Center
+enabled: false
+encounter: burfinal:void_stalker
+trigger: WORLD_REGION
+every: 3h
+place:
+  world: burfinal:overworld
+  from: [-150, -60, -150]
+  to: [150, 320, 150]
+  presence: 1m
+  distance-to-player: "16-28"

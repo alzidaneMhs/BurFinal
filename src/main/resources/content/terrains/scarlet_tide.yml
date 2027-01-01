@@ -1,0 +1,13 @@
+id: burfinal:scarlet_tide
+name: "The Scarlet Tide"
+dimension: OVERWORLD
+signature: true
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A red sea with small islands, for diving, sailing and island hopping."
+  sound: minecraft:ui.toast.challenge_complete
+# Given once, for the first visit.
+first-visit-experience: 120
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:sunken_chapel, burfinal:sunken_city, burfinal:drowned_archive, burfinal:leviathan_lighthouse, burfinal:coastal_smuggler_den, burfinal:tidebound_temple, burfinal:drowned_armada, burfinal:scarlet_observatory, burfinal:sunken_palace, burfinal:broken_tide_citadel, burfinal:redwater_catacombs, burfinal:the_drowned_dominion]

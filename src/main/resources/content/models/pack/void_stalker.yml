@@ -1,0 +1,491 @@
+# A hunter with eight legs. Between its plates one can see the stars of the void.
+# For players with the resource pack. Everybody else sees the item of each part. Made by tools/burgen/looks_*.py.
+id: burfinal:void_stalker_pack
+resource-pack: {pack-id: burfinal:visuals, least-version: 2}
+parts:
+  - id: body
+    item-model: burfinal:void_stalker/body
+    position: [0, 0.75, 0]
+    scale: [1, 1, 1]
+    item: minecraft:obsidian
+    without-pack:
+      position: [0, 0.031, 0.062]
+      scale: [0.85, 0.562, 0.875]
+  - id: head
+    parent: body
+    item-model: burfinal:void_stalker/head
+    position: [0, 0.125, 0.375]
+    scale: [1, 1, 1]
+    item: minecraft:crying_obsidian
+    without-pack:
+      position: [0, 0.113, 0.394]
+      scale: [1.075, 1.025, 0.988]
+    looks: true
+  - {id: fang_left, parent: head, item-model: burfinal:void_stalker/fang_left, position: [0.225, -0.312, 0.787], scale: [1, 1, 1]}
+  - {id: fang_right, parent: head, item-model: burfinal:void_stalker/fang_right, position: [-0.225, -0.312, 0.787], scale: [1, 1, 1]}
+  - id: back
+    parent: body
+    item-model: burfinal:void_stalker/back
+    position: [0, 0.062, -0.312]
+    rotation: [-8, 0, 0]
+    scale: [1.21, 1.21, 1.21]
+    item: minecraft:obsidian
+    without-pack:
+      position: [0, -0.031, -0.75]
+      scale: [1.125, 0.938, 1.625]
+  - id: leg_1_left
+    parent: body
+    item-model: burfinal:void_stalker/leg_1_left
+    position: [0.338, -0.062, 0.338]
+    rotation: [0, -50, 30]
+    scale: [1.2, 1.2, 1.2]
+    item: minecraft:obsidian
+    without-pack:
+      position: [0.506, 0.006, 0]
+      scale: [1.062, 0.163, 0.163]
+  - id: foot_1_left
+    parent: leg_1_left
+    item-model: burfinal:void_stalker/foot_1_left
+    position: [1.012, 0, 0]
+    rotation: [0, 0, -96]
+    scale: [1.2, 1.2, 1.2]
+    item: minecraft:obsidian
+    without-pack:
+      position: [0.544, 0, 0]
+      scale: [1.163, 0.125, 0.125]
+  - id: leg_1_right
+    parent: body
+    item-model: burfinal:void_stalker/leg_1_right
+    position: [-0.338, -0.062, 0.338]
+    rotation: [0, 50, -30]
+    scale: [1.2, 1.2, 1.2]
+    item: minecraft:obsidian
+    without-pack:
+      position: [-0.506, 0.006, 0]
+      scale: [1.062, 0.163, 0.163]
+  - id: foot_1_right
+    parent: leg_1_right
+    item-model: burfinal:void_stalker/foot_1_right
+    position: [-1.012, 0, 0]
+    rotation: [0, 0, 96]
+    scale: [1.2, 1.2, 1.2]
+    item: minecraft:obsidian
+    without-pack:
+      position: [-0.544, 0, 0]
+      scale: [1.163, 0.125, 0.125]
+  - id: leg_2_left
+    parent: body
+    item-model: burfinal:void_stalker/leg_2_left
+    position: [0.338, -0.062, 0.113]
+    rotation: [0, -16, 30]
+    scale: [1.2, 1.2, 1.2]
+  - id: foot_2_left
+    parent: leg_2_left
+    item-model: burfinal:void_stalker/foot_2_left
+    position: [1.012, 0, 0]
+    rotation: [0, 0, -96]
+    scale: [1.2, 1.2, 1.2]
+  - id: leg_2_right
+    parent: body
+    item-model: burfinal:void_stalker/leg_2_right
+    position: [-0.338, -0.062, 0.113]
+    rotation: [0, 16, -30]
+    scale: [1.2, 1.2, 1.2]
+  - id: foot_2_right
+    parent: leg_2_right
+    item-model: burfinal:void_stalker/foot_2_right
+    position: [-1.012, 0, 0]
+    rotation: [0, 0, 96]
+    scale: [1.2, 1.2, 1.2]
+  - id: leg_3_left
+    parent: body
+    item-model: burfinal:void_stalker/leg_3_left
+    position: [0.338, -0.062, -0.113]
+    rotation: [0, 18, 30]
+    scale: [1.2, 1.2, 1.2]
+  - id: foot_3_left
+    parent: leg_3_left
+    item-model: burfinal:void_stalker/foot_3_left
+    position: [1.012, 0, 0]
+    rotation: [0, 0, -96]
+    scale: [1.2, 1.2, 1.2]
+  - id: leg_3_right
+    parent: body
+    item-model: burfinal:void_stalker/leg_3_right
+    position: [-0.338, -0.062, -0.113]
+    rotation: [0, -18, -30]
+    scale: [1.2, 1.2, 1.2]
+  - id: foot_3_right
+    parent: leg_3_right
+    item-model: burfinal:void_stalker/foot_3_right
+    position: [-1.012, 0, 0]
+    rotation: [0, 0, 96]
+    scale: [1.2, 1.2, 1.2]
+  - id: leg_4_left
+    parent: body
+    item-model: burfinal:void_stalker/leg_4_left
+    position: [0.338, -0.062, -0.338]
+    rotation: [0, 52, 30]
+    scale: [1.2, 1.2, 1.2]
+    item: minecraft:obsidian
+    without-pack:
+      position: [0.506, 0.006, 0]
+      scale: [1.062, 0.163, 0.163]
+  - id: foot_4_left
+    parent: leg_4_left
+    item-model: burfinal:void_stalker/foot_4_left
+    position: [1.012, 0, 0]
+    rotation: [0, 0, -96]
+    scale: [1.2, 1.2, 1.2]
+    item: minecraft:obsidian
+    without-pack:
+      position: [0.544, 0, 0]
+      scale: [1.163, 0.125, 0.125]
+  - id: leg_4_right
+    parent: body
+    item-model: burfinal:void_stalker/leg_4_right
+    position: [-0.338, -0.062, -0.338]
+    rotation: [0, -52, -30]
+    scale: [1.2, 1.2, 1.2]
+    item: minecraft:obsidian
+    without-pack:
+      position: [-0.506, 0.006, 0]
+      scale: [1.062, 0.163, 0.163]
+  - id: foot_4_right
+    parent: leg_4_right
+    item-model: burfinal:void_stalker/foot_4_right
+    position: [-1.012, 0, 0]
+    rotation: [0, 0, 96]
+    scale: [1.2, 1.2, 1.2]
+    item: minecraft:obsidian
+    without-pack:
+      position: [-0.544, 0, 0]
+      scale: [1.163, 0.125, 0.125]
+  - id: rift
+    parent: body
+    item-model: burfinal:void_stalker/rift
+    position: [0, 0, -0.25]
+    rotation: [6, 0, 0]
+    scale: [1.3, 1.3, 1.3]
+    states: [cornered]
+    light: 15
+animations:
+  idle:
+    length: 60t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 30t, position: [0, -0.05, 0]}
+        - {at: 60t, position: [0, 0, 0]}
+      back:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [4, 0, 0]}
+        - {at: 60t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 15t, rotation: [2, 5, 0]}
+        - {at: 30t, rotation: [0, 0, 0]}
+        - {at: 45t, rotation: [2, -5, 0]}
+        - {at: 60t, rotation: [0, 0, 0]}
+      fang_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [-12, 0, 0]}
+        - {at: 60t, rotation: [0, 0, 0]}
+      fang_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 30t, rotation: [-12, 0, 0]}
+        - {at: 60t, rotation: [0, 0, 0]}
+      rift:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 15t, rotation: [0, 30, 0]}
+        - {at: 30t, rotation: [0, 60, 0]}
+        - {at: 45t, rotation: [0, 90, 0]}
+        - {at: 60t, rotation: [0, 120, 0]}
+  walk:
+    length: 14t
+    loop: true
+    smooth: true
+    tracks:
+      back:
+        - {at: 0t, rotation: [0, 3, 0]}
+        - {at: 7t, rotation: [0, -3, 0]}
+        - {at: 14t, rotation: [0, 3, 0]}
+      leg_1_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, -16, 0]}
+        - {at: 7t, rotation: [0, 0, 20]}
+        - {at: 10t, rotation: [0, 16, 0]}
+        - {at: 14t, rotation: [0, 0, 0]}
+      leg_1_right:
+        - {at: 0t, rotation: [0, -16, 0]}
+        - {at: 4t, rotation: [0, 0, -20]}
+        - {at: 7t, rotation: [0, 16, 0]}
+        - {at: 10t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [0, -16, 0]}
+      leg_2_left:
+        - {at: 0t, rotation: [0, 16, 0]}
+        - {at: 4t, rotation: [0, 0, 20]}
+        - {at: 7t, rotation: [0, -16, 0]}
+        - {at: 10t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [0, 16, 0]}
+      leg_2_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, 16, 0]}
+        - {at: 7t, rotation: [0, 0, -20]}
+        - {at: 10t, rotation: [0, -16, 0]}
+        - {at: 14t, rotation: [0, 0, 0]}
+      leg_3_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, -16, 0]}
+        - {at: 7t, rotation: [0, 0, 20]}
+        - {at: 10t, rotation: [0, 16, 0]}
+        - {at: 14t, rotation: [0, 0, 0]}
+      leg_3_right:
+        - {at: 0t, rotation: [0, -16, 0]}
+        - {at: 4t, rotation: [0, 0, -20]}
+        - {at: 7t, rotation: [0, 16, 0]}
+        - {at: 10t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [0, -16, 0]}
+      leg_4_left:
+        - {at: 0t, rotation: [0, 16, 0]}
+        - {at: 4t, rotation: [0, 0, 20]}
+        - {at: 7t, rotation: [0, -16, 0]}
+        - {at: 10t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [0, 16, 0]}
+      leg_4_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, 16, 0]}
+        - {at: 7t, rotation: [0, 0, -20]}
+        - {at: 10t, rotation: [0, -16, 0]}
+        - {at: 14t, rotation: [0, 0, 0]}
+      fang_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 7t, rotation: [-14, 0, 0]}
+        - {at: 14t, rotation: [0, 0, 0]}
+      fang_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 7t, rotation: [-14, 0, 0]}
+        - {at: 14t, rotation: [0, 0, 0]}
+      rift:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, 10, 0]}
+        - {at: 7t, rotation: [0, 20, 0]}
+        - {at: 10t, rotation: [0, 30, 0]}
+        - {at: 14t, rotation: [0, 40, 0]}
+  attack:
+    length: 16t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [-22, 0, 0], position: [0, 0.25, -0.25]}
+        - {at: 4t, rotation: [12, 0, 0], position: [0, -0.062, 0.5]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [-16, 0, 0]}
+        - {at: 4t, rotation: [10, 0, 0]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      fang_left:
+        - {at: 0t, rotation: [-46, 0, 0]}
+        - {at: 4t, rotation: [14, 0, 0]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      fang_right:
+        - {at: 0t, rotation: [-46, 0, 0]}
+        - {at: 4t, rotation: [14, 0, 0]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      leg_1_left:
+        - {at: 0t, rotation: [0, -20, 40]}
+        - {at: 4t, rotation: [0, -10, -14]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      leg_1_right:
+        - {at: 0t, rotation: [0, 20, -40]}
+        - {at: 4t, rotation: [0, 10, 14]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      leg_2_left:
+        - {at: 0t, rotation: [0, -20, 40]}
+        - {at: 4t, rotation: [0, -10, -14]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      leg_2_right:
+        - {at: 0t, rotation: [0, 20, -40]}
+        - {at: 4t, rotation: [0, 10, 14]}
+        - {at: 16t, rotation: [0, 0, 0]}
+  cast:
+    length: 24t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [-26, 0, 0], position: [0, 0.312, -0.188]}
+        - {at: 24t, rotation: [-28, 0, 0], position: [0, 0.312, -0.188]}
+      back:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [18, 0, 0]}
+        - {at: 24t, rotation: [20, 0, 0]}
+      leg_1_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, -26, 48]}
+        - {at: 24t, rotation: [0, -28, 52]}
+      leg_1_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 26, -48]}
+        - {at: 24t, rotation: [0, 28, -52]}
+      leg_2_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, -26, 48]}
+        - {at: 24t, rotation: [0, -28, 52]}
+      leg_2_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 26, -48]}
+        - {at: 24t, rotation: [0, 28, -52]}
+      fang_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [-40, 0, 0]}
+        - {at: 24t, rotation: [-44, 0, 0]}
+      fang_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [-40, 0, 0]}
+        - {at: 24t, rotation: [-44, 0, 0]}
+  hurt:
+    length: 8t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [-6, 8, 0], position: [0, -0.1, -0.062]}
+        - {at: 8t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [-10, 0, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+  phase-transition:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, position: [0, -0.375, 0]}
+        - {at: 26t, position: [0, -0.375, 0]}
+        - {at: 32t, rotation: [-14, 0, 0], position: [0, 0.312, 0]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      leg_1_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 26]}
+        - {at: 26t, rotation: [0, 0, 26]}
+        - {at: 32t, rotation: [0, 0, -10]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      leg_1_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -26]}
+        - {at: 26t, rotation: [0, 0, -26]}
+        - {at: 32t, rotation: [0, 0, 10]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      leg_2_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 26]}
+        - {at: 26t, rotation: [0, 0, 26]}
+        - {at: 32t, rotation: [0, 0, -10]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      leg_2_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -26]}
+        - {at: 26t, rotation: [0, 0, -26]}
+        - {at: 32t, rotation: [0, 0, 10]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      leg_3_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 26]}
+        - {at: 26t, rotation: [0, 0, 26]}
+        - {at: 32t, rotation: [0, 0, -10]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      leg_3_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -26]}
+        - {at: 26t, rotation: [0, 0, -26]}
+        - {at: 32t, rotation: [0, 0, 10]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      leg_4_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 26]}
+        - {at: 26t, rotation: [0, 0, 26]}
+        - {at: 32t, rotation: [0, 0, -10]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      leg_4_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -26]}
+        - {at: 26t, rotation: [0, 0, -26]}
+        - {at: 32t, rotation: [0, 0, 10]}
+        - {at: 40t, rotation: [0, 0, 0]}
+  death:
+    length: 36t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [0, 0, 60], position: [0, 0.375, 0]}
+        - {at: 24t, rotation: [0, 0, 176], position: [0, -0.125, 0]}
+        - {at: 36t, rotation: [0, 0, 180], position: [0, -0.188, 0]}
+      leg_1_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, 50]}
+        - {at: 36t, rotation: [0, 0, 62]}
+      leg_1_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, -50]}
+        - {at: 36t, rotation: [0, 0, -62]}
+      leg_2_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, 50]}
+        - {at: 36t, rotation: [0, 0, 62]}
+      leg_2_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, -50]}
+        - {at: 36t, rotation: [0, 0, -62]}
+      leg_3_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, 50]}
+        - {at: 36t, rotation: [0, 0, 62]}
+      leg_3_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, -50]}
+        - {at: 36t, rotation: [0, 0, -62]}
+      leg_4_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, 50]}
+        - {at: 36t, rotation: [0, 0, 62]}
+      leg_4_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, -50]}
+        - {at: 36t, rotation: [0, 0, -62]}
+      foot_1_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, -20]}
+        - {at: 36t, rotation: [0, 0, -46]}
+      foot_1_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, 20]}
+        - {at: 36t, rotation: [0, 0, 46]}
+      foot_2_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, -20]}
+        - {at: 36t, rotation: [0, 0, -46]}
+      foot_2_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, 20]}
+        - {at: 36t, rotation: [0, 0, 46]}
+      foot_3_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, -20]}
+        - {at: 36t, rotation: [0, 0, -46]}
+      foot_3_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, 20]}
+        - {at: 36t, rotation: [0, 0, 46]}
+      foot_4_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, -20]}
+        - {at: 36t, rotation: [0, 0, -46]}
+      foot_4_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 0, 20]}
+        - {at: 36t, rotation: [0, 0, 46]}

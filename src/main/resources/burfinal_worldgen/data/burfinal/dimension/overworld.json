@@ -1,0 +1,1482 @@
+{
+ "type": "minecraft:overworld",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "burfinal:overworld",
+  "biome_source": {
+   "type": "minecraft:multi_noise",
+   "biomes": [
+    {
+     "biome": "burfinal:glacierfall_basin",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.3116
+      ],
+      "humidity": [
+       -2.0,
+       -0.2408
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:frostfang_expanse",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.3116
+      ],
+      "humidity": [
+       -0.2408,
+       0.0423
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:glassfrost_summit",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.3116
+      ],
+      "humidity": [
+       0.0423,
+       0.239
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:skybreaker_range",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.3116
+      ],
+      "humidity": [
+       0.239,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:blackwater_marshlands",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.3116,
+       -0.1628
+      ],
+      "humidity": [
+       -2.0,
+       -0.3457
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:mistfall_valley",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.3116,
+       -0.1628
+      ],
+      "humidity": [
+       -0.3457,
+       -0.1972
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:sunken_highlands",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.3116,
+       -0.1628
+      ],
+      "humidity": [
+       -0.1972,
+       -0.0819
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:moonlit_chalk_cliffs",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.3116,
+       -0.1628
+      ],
+      "humidity": [
+       -0.0819,
+       0.0244
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:thunderhead_highlands",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.3116,
+       -0.1628
+      ],
+      "humidity": [
+       0.0244,
+       0.1344
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:tempest_crown",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.3116,
+       -0.1628
+      ],
+      "humidity": [
+       0.1344,
+       0.3447
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:crownspine_peaks",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.3116,
+       -0.1628
+      ],
+      "humidity": [
+       0.3447,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:scarlet_tide",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.1628,
+       -0.0023
+      ],
+      "humidity": [
+       -2.0,
+       -0.2179
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:leviathan_coast",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.1628,
+       -0.0023
+      ],
+      "humidity": [
+       -0.2179,
+       -0.1259
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:golden_prairie_waves",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.1628,
+       -0.0023
+      ],
+      "humidity": [
+       -0.1259,
+       -0.0346
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:elderwood_expanse",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.1628,
+       -0.0023
+      ],
+      "humidity": [
+       -0.0346,
+       0.0552
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:titans_staircase",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.1628,
+       -0.0023
+      ],
+      "humidity": [
+       0.0552,
+       0.1403
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:windcarved_needles",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.1628,
+       -0.0023
+      ],
+      "humidity": [
+       0.1403,
+       0.2367
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:floating_crown_isles",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.1628,
+       -0.0023
+      ],
+      "humidity": [
+       0.2367,
+       0.3926
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:cloudsea_plateaus",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.1628,
+       -0.0023
+      ],
+      "humidity": [
+       0.3926,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:luminous_mycelium_wilds",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       0.1535
+      ],
+      "humidity": [
+       -2.0,
+       -0.3915
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:mycelial_abyss",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       0.1535
+      ],
+      "humidity": [
+       -0.3915,
+       -0.2155
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:echoing_deep",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       0.1535
+      ],
+      "humidity": [
+       -0.2155,
+       -0.0886
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:void_wastes",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       0.1535
+      ],
+      "humidity": [
+       -0.0886,
+       0.0266
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:crystal_reverie",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       0.1535
+      ],
+      "humidity": [
+       0.0266,
+       0.1464
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:crystalback_range",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       0.1535
+      ],
+      "humidity": [
+       0.1464,
+       0.245
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:celestial_monolith_fields",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       0.1535
+      ],
+      "humidity": [
+       0.245,
+       0.3744
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:shattered_sky_archipelago",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       0.1535
+      ],
+      "humidity": [
+       0.3744,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:shattered_coral_shelf",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.1535,
+       0.3009
+      ],
+      "humidity": [
+       -2.0,
+       -0.3088
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:emerald_sinkhole_fields",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.1535,
+       0.3009
+      ],
+      "humidity": [
+       -0.3088,
+       -0.1588
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:thornveil_jungle",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.1535,
+       0.3009
+      ],
+      "humidity": [
+       -0.1588,
+       -0.0373
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:elderwild_reach",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.1535,
+       0.3009
+      ],
+      "humidity": [
+       -0.0373,
+       0.143
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:verdant_giant_steps",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.1535,
+       0.3009
+      ],
+      "humidity": [
+       0.143,
+       0.2891
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:hanging_garden_isles",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.1535,
+       0.3009
+      ],
+      "humidity": [
+       0.2891,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:ancient_impact_basin",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.3009,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       -0.2969
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:petrified_colossus_fields",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.3009,
+       2.0
+      ],
+      "humidity": [
+       -0.2969,
+       -0.154
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:redstone_badlands",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.3009,
+       2.0
+      ],
+      "humidity": [
+       -0.154,
+       -0.0249
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:obsidian_divide",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.3009,
+       2.0
+      ],
+      "humidity": [
+       -0.0249,
+       0.0901
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:embercrag_mountains",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.3009,
+       2.0
+      ],
+      "humidity": [
+       0.0901,
+       0.2181
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:sunscar_caldera",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       0.3009,
+       2.0
+      ],
+      "humidity": [
+       0.2181,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       0.22
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:abyssal_cavern_network",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       -0.2517
+      ],
+      "weirdness": [
+       -2.0,
+       -0.0007
+      ],
+      "depth": [
+       0.22,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:cathedral_caverns",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -0.2517,
+       -0.0765
+      ],
+      "weirdness": [
+       -2.0,
+       -0.0007
+      ],
+      "depth": [
+       0.22,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:underground_sea",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -0.0765,
+       0.0753
+      ],
+      "weirdness": [
+       -2.0,
+       -0.0007
+      ],
+      "depth": [
+       0.22,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:crystalheart_geodes",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       0.0753,
+       0.2516
+      ],
+      "weirdness": [
+       -2.0,
+       -0.0007
+      ],
+      "depth": [
+       0.22,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:rootbound_depths",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       0.2516,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       -0.0007
+      ],
+      "depth": [
+       0.22,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:magmafall_chasms",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       -0.2517
+      ],
+      "weirdness": [
+       -0.0007,
+       2.0
+      ],
+      "depth": [
+       0.22,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:fossil_graveyard",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -0.2517,
+       -0.0765
+      ],
+      "weirdness": [
+       -0.0007,
+       2.0
+      ],
+      "depth": [
+       0.22,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:echoing_labyrinth",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -0.0765,
+       0.0753
+      ],
+      "weirdness": [
+       -0.0007,
+       2.0
+      ],
+      "depth": [
+       0.22,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:blindstone_hollows",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       0.0753,
+       0.2516
+      ],
+      "weirdness": [
+       -0.0007,
+       2.0
+      ],
+      "depth": [
+       0.22,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:ancient_worldtree_roots",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       0.2516,
+       2.0
+      ],
+      "weirdness": [
+       -0.0007,
+       2.0
+      ],
+      "depth": [
+       0.22,
+       2.0
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

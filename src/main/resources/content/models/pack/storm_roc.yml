@@ -1,0 +1,317 @@
+# A bird as large as a house, with lightning between its feathers.
+# For players with the resource pack. Everybody else sees the item of each part. Made by tools/burgen/looks_*.py.
+id: burfinal:storm_roc_pack
+resource-pack: {pack-id: burfinal:visuals, least-version: 2}
+tilts: true
+parts:
+  - id: body
+    item-model: burfinal:storm_roc/body
+    position: [0, 0.7, 0]
+    scale: [1.12, 1.12, 1.12]
+    item: minecraft:light_gray_wool
+    without-pack:
+      position: [0, 0.032, 0]
+      scale: [0.924, 0.833, 1.82]
+  - id: head
+    parent: body
+    item-model: burfinal:storm_roc/head
+    position: [0, 0, 0.77]
+    scale: [1.12, 1.12, 1.12]
+    item: minecraft:light_gray_wool
+    without-pack:
+      position: [0.002, -0.119, 0.002]
+      scale: [1.446, 0.966, 1.264]
+  - id: wing_left
+    parent: body
+    item-model: burfinal:storm_roc/wing_left
+    position: [0.35, 0.07, 0]
+    rotation: [0, 0, 8]
+    scale: [1.344, 1.344, 1.344]
+    item: minecraft:blue_wool
+    without-pack:
+      position: [0.805, 0.007, 0.14]
+      scale: [1.61, 0.21, 0.84]
+  - id: tip_left
+    parent: wing_left
+    item-model: burfinal:storm_roc/tip_left
+    position: [1.61, 0, 0]
+    rotation: [0, 0, -14]
+    scale: [1.344, 1.344, 1.344]
+    item: minecraft:blue_wool
+    without-pack:
+      position: [0.525, 0.007, 0.301]
+      scale: [1.05, 0.182, 0.322]
+  - id: wing_right
+    parent: body
+    item-model: burfinal:storm_roc/wing_right
+    position: [-0.35, 0.07, 0]
+    rotation: [0, 0, -8]
+    scale: [1.344, 1.344, 1.344]
+    item: minecraft:blue_wool
+    without-pack:
+      position: [-0.805, 0.007, 0.14]
+      scale: [1.61, 0.21, 0.84]
+  - id: tip_right
+    parent: wing_right
+    item-model: burfinal:storm_roc/tip_right
+    position: [-1.61, 0, 0]
+    rotation: [0, 0, 14]
+    scale: [1.344, 1.344, 1.344]
+    item: minecraft:blue_wool
+    without-pack:
+      position: [-0.525, 0.007, 0.301]
+      scale: [1.05, 0.182, 0.322]
+  - id: tail_1
+    parent: body
+    item-model: burfinal:storm_roc/tail_1
+    position: [0, 0, -0.91]
+    scale: [1.12, 1.12, 1.12]
+    item: minecraft:light_gray_wool
+    without-pack:
+      position: [0, 0, -0.665]
+      scale: [0.28, 0.084, 1.47]
+  - id: claw_left
+    parent: body
+    item-model: burfinal:storm_roc/claw_left
+    position: [0.238, -0.28, -0.35]
+    rotation: [28, 0, 0]
+    scale: [1.12, 1.12, 1.12]
+  - id: claw_right
+    parent: body
+    item-model: burfinal:storm_roc/claw_right
+    position: [-0.238, -0.28, -0.35]
+    rotation: [28, 0, 0]
+    scale: [1.12, 1.12, 1.12]
+  - {id: storm, parent: body, item-model: burfinal:storm_roc/storm, position: [0, 0, 0], scale: [1.568, 1.568, 1.568], states: [storming], light: 15}
+animations:
+  idle:
+    length: 28t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, position: [0, -0.14, 0]}
+        - {at: 7t, position: [0, 0, 0]}
+        - {at: 14t, position: [0, 0.14, 0]}
+        - {at: 21t, position: [0, 0, 0]}
+        - {at: 28t, position: [0, -0.14, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 7t, rotation: [0, 0, 30]}
+        - {at: 14t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [0, 0, -21]}
+        - {at: 28t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 7t, rotation: [0, 0, -30]}
+        - {at: 14t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [0, 0, 21]}
+        - {at: 28t, rotation: [0, 0, 0]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, -15]}
+        - {at: 7t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [0, 0, 18]}
+        - {at: 21t, rotation: [0, 0, 0]}
+        - {at: 28t, rotation: [0, 0, -15]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, 15]}
+        - {at: 7t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [0, 0, -18]}
+        - {at: 21t, rotation: [0, 0, 0]}
+        - {at: 28t, rotation: [0, 0, 15]}
+      tail_1:
+        - {at: 0t, rotation: [4, 0, 0]}
+        - {at: 14t, rotation: [-4, 0, 0]}
+        - {at: 28t, rotation: [4, 0, 0]}
+      claw_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [8, 0, 0]}
+        - {at: 28t, rotation: [0, 0, 0]}
+      claw_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [8, 0, 0]}
+        - {at: 28t, rotation: [0, 0, 0]}
+      storm:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 7t, rotation: [0, 22.5, 0]}
+        - {at: 14t, rotation: [0, 45, 0]}
+        - {at: 21t, rotation: [0, 67.5, 0]}
+        - {at: 28t, rotation: [0, 90, 0]}
+  walk:
+    length: 16t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, rotation: [12, 0, 0], position: [0, -0.14, 0]}
+        - {at: 4t, rotation: [12, 0, 0]}
+        - {at: 8t, rotation: [12, 0, 0], position: [0, 0.14, 0]}
+        - {at: 12t, rotation: [12, 0, 0]}
+        - {at: 16t, rotation: [12, 0, 0], position: [0, -0.14, 0]}
+      head:
+        - {at: 0t, rotation: [-10, 0, 0]}
+        - {at: 8t, rotation: [-8, 0, 0]}
+        - {at: 16t, rotation: [-10, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, 0, 30]}
+        - {at: 8t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -30]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, 0, -30]}
+        - {at: 8t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 30]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, -15]}
+        - {at: 4t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 0, 18]}
+        - {at: 12t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [0, 0, -15]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, 15]}
+        - {at: 4t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 0, -18]}
+        - {at: 12t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [0, 0, 15]}
+      tail_1:
+        - {at: 0t, rotation: [8, 0, 0]}
+        - {at: 8t, rotation: [-2, 0, 0]}
+        - {at: 16t, rotation: [8, 0, 0]}
+      storm:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, 22.5, 0]}
+        - {at: 8t, rotation: [0, 45, 0]}
+        - {at: 12t, rotation: [0, 67.5, 0]}
+        - {at: 16t, rotation: [0, 90, 0]}
+  cast:
+    length: 24t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [-28, 0, 0], position: [0, 0.21, -0.14]}
+        - {at: 24t, rotation: [-30, 0, 0], position: [0, 0.21, -0.14]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [18, 0, 0]}
+        - {at: 24t, rotation: [18, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 45]}
+        - {at: 24t, rotation: [0, 0, 48]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 0, -45]}
+        - {at: 24t, rotation: [0, 0, -48]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 12]}
+        - {at: 24t, rotation: [0, 0, 12]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 0, -12]}
+        - {at: 24t, rotation: [0, 0, -12]}
+  attack:
+    length: 18t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [-28, 0, 0]}
+        - {at: 5t, rotation: [34, 0, 0], position: [0, -0.21, 0.28]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [16, 0, 0]}
+        - {at: 5t, rotation: [-20, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 45]}
+        - {at: 5t, rotation: [0, 0, -33]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, -45]}
+        - {at: 5t, rotation: [0, 0, 33]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, 12]}
+        - {at: 5t, rotation: [0, 0, -15]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, -12]}
+        - {at: 5t, rotation: [0, 0, 15]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      claw_left:
+        - {at: 0t, rotation: [-30, 0, 0]}
+        - {at: 5t, rotation: [-74, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      claw_right:
+        - {at: 0t, rotation: [-30, 0, 0]}
+        - {at: 5t, rotation: [-74, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 0]}
+  hurt:
+    length: 8t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [-10, 0, 12]}
+        - {at: 8t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [-14, 0, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+  phase-transition:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [20, 0, 0], position: [0, -0.28, 0]}
+        - {at: 24t, rotation: [-24, 0, 0], position: [0, 0.35, 0]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -42]}
+        - {at: 24t, rotation: [0, 0, 51]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 42]}
+        - {at: 24t, rotation: [0, 0, -51]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -24]}
+        - {at: 24t, rotation: [0, 0, 15]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 24]}
+        - {at: 24t, rotation: [0, 0, -15]}
+        - {at: 40t, rotation: [0, 0, 0]}
+  death:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [40, 60, 30], position: [0, -0.35, 0]}
+        - {at: 40t, rotation: [70, 140, 40], position: [0, -0.84, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 48]}
+        - {at: 40t, rotation: [0, 0, 57]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 0, -48]}
+        - {at: 40t, rotation: [0, 0, -57]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 30]}
+        - {at: 40t, rotation: [0, 0, 36]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 0, -30]}
+        - {at: 40t, rotation: [0, 0, -36]}

@@ -1,0 +1,9 @@
+id: burfinal:soulfire_cathedral
+structure: burfinal:soulfire_cathedral
+boss: burfinal:soulflame_hierophant
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>One flame on the altar burns in the wrong color. Put it out."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#FFD24A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

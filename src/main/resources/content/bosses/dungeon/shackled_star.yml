@@ -1,0 +1,37 @@
+# The Shackled Star, prisoner of the Sky
+id: burfinal:shackled_star
+name: The Shackled Star
+display-name: "<#7FA8FF><bold>The Shackled Star"
+title: Prisoner of the Sky
+category: DUNGEON_BOSS
+entity: {type: VEX, scale: 3, width: 1.2, height: 2.4, glowing: true}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {MAGIC: 0.3, VOID: -0.2}
+  factors: {burpath:void: 1.15}
+visual: {mode: RESOURCE_PACK_MODEL, model: burfinal:shackled_star, fallback: VANILLA}
+ai: {profile: SENTINEL, skill-interval: 30t}
+skills: [shackled_star/flare, shackled_star/ray, shackled_star/chains, shackled_star/falling_light, shackled_star/gravity, shackled_star/stardust]
+phases:
+  - id: shackled
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [shackled_star/flare, shackled_star/ray, shackled_star/chains, shackled_star/falling_light]
+  - id: free
+    trigger: {type: HEALTH_PERCENT, value: 50}
+    transition: 2s
+    skills: [shackled_star/flare, shackled_star/ray, shackled_star/chains, shackled_star/falling_light, shackled_star/gravity, shackled_star/stardust]
+    modifiers: {damage-multiplier: 1.1, cooldown-multiplier: 0.7}
+    ai: {profile: FLYER, hover-height: 4, skill-interval: 35t}
+    actions:
+      - {type: MESSAGE, text: "<#7FA8FF>The chains fall. It could leave now. It stays."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: BLUE, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:shackled_star}
+limit: 5
+messages:
+  appears: "<gray>The cell is bright. Whoever built this prison was afraid of light."
+  defeated: "<gray>The Star rises through the roof. It does not look back."

@@ -1,0 +1,7 @@
+# Most structures: their box and a little more. Whoever leaves it is warned and is no longer a target.
+id: burfinal:ruins
+margin: 10
+above: 16
+below: 6
+edge: WARN
+edge-after: 5s

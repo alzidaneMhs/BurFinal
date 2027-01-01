@@ -1,0 +1,14 @@
+id: burfinal:cathedral_of_roots
+name: "Cathedral of Roots"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:rootbound_depths, burfinal:ancient_worldtree_roots]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Nobody planted these pillars."
+loot-profile: burfinal:nature_epic

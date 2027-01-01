@@ -1,0 +1,12 @@
+id: burfinal:the_silent_archive
+structure: burfinal:the_silent_archive
+boss: burfinal:silent_archivist
+trigger: BOSS_SUMMON
+stages:
+  - type: TOUCH
+    marker: altar
+    text: "<gray>The altar wants something that makes no sound. A silent chime, perhaps."
+    item: {id: silent_chime, amount: 1, consumed: true}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#B8C4FF>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

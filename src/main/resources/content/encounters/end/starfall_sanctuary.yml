@@ -1,0 +1,9 @@
+id: burfinal:starfall_sanctuary
+structure: burfinal:starfall_sanctuary
+boss: burfinal:astral_warden
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>A list of names lies on the altar. The last line is still empty."}
+arena: burfinal:ruins
+rules: {on-empty: RESET, empty-after: 20s, pause-limit: 5m, time-limit: 15m, cooldown: 2h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#7FA8FF>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

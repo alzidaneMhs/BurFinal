@@ -1,0 +1,79 @@
+# Aerial Sentinel, wings of the Floating Keep
+id: burfinal:aerial_sentinel
+name: Aerial Sentinel
+display-name: "<#E0E4EC><bold>Aerial Sentinel"
+title: Wings of the Floating Keep
+category: RAID_BOSS
+entity:
+  type: VEX
+  scale: 3.2
+  width: 1.3
+  height: 2.6
+  equipment: {main-hand: "diamond_sword*"}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {MELEE: 0.15}
+  factors: {}
+visual: {mode: VANILLA, with-pack: burfinal:aerial_sentinel_pack}
+ai: {profile: FLYER, hover-height: 3, preferred-range: "4-10"}
+skills:
+  - aerial_sentinel/stoop
+  - aerial_sentinel/feather_blades
+  - aerial_sentinel/sun_lance
+  - aerial_sentinel/whirl_of_steel
+  - aerial_sentinel/sentries
+  - aerial_sentinel/downdraft
+  - aerial_sentinel/folded_wings
+  - aerial_sentinel/skyfall
+phases:
+  - id: patrol
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [aerial_sentinel/stoop, aerial_sentinel/feather_blades, aerial_sentinel/sun_lance, aerial_sentinel/sentries]
+  - id: pursuit
+    trigger: {type: HEALTH_PERCENT, value: 66}
+    transition: 2s
+    skills:
+      - aerial_sentinel/stoop
+      - aerial_sentinel/feather_blades
+      - aerial_sentinel/sun_lance
+      - aerial_sentinel/whirl_of_steel
+      - aerial_sentinel/sentries
+      - aerial_sentinel/downdraft
+      - aerial_sentinel/folded_wings
+    modifiers: {cooldown-multiplier: 0.8}
+    ai: {profile: FLYER, speed: 1.4, hover-height: 3}
+    actions:
+      - {type: MESSAGE, text: "<white>It has locked on to you."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: broken_wing
+    trigger: {type: HEALTH_PERCENT, value: 30}
+    transition: 2s
+    skills:
+      - aerial_sentinel/stoop
+      - aerial_sentinel/feather_blades
+      - aerial_sentinel/sun_lance
+      - aerial_sentinel/whirl_of_steel
+      - aerial_sentinel/sentries
+      - aerial_sentinel/downdraft
+      - aerial_sentinel/skyfall
+    modifiers: {damage-multiplier: 1.25, cooldown-multiplier: 0.7}
+    ai:
+      profile: FLYER
+      hover-height: 0
+      preferred-range: "1-4"
+      speed: 1.2
+      order: [SKILL, MELEE, CHASE]
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<white>It can no longer stay up. It does not need to."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: WHITE, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:aerial_sentinel}
+limit: 2
+messages:
+  appears: "<gray>Both bridge anchors are free. Above the throne, something unfolds its wings."
+  defeated: "<gray>The Sentinel falls, for a very long time."

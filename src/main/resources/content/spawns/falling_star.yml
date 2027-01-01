@@ -1,0 +1,13 @@
+# A star falls on Saturday evening. Its keeper comes to get it back.
+id: burfinal:falling_star
+name: Falling Star
+enabled: true
+encounter: burfinal:astral_warden
+trigger: WORLD_EVENT
+times: ["20:00"]
+days: [saturday]
+least-players-online: 2
+warn-minutes-before: [10, 1]
+retries: 5
+retry-after: 2m
+place: {world: burfinal:end, distance-to-player: "24-40"}

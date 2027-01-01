@@ -1,0 +1,76 @@
+# A star, held by chains until half of its power is gone.
+id: burfinal:shackled_star
+parts:
+  - {id: heart, item: minecraft:sea_lantern, position: [0, 1.2, 0], rotation: [45, 0, 35], scale: [1.3, 1.3, 1.3], light: 15}
+  - {id: facet_1, item: minecraft:pearlescent_froglight, position: [0, 1.2, 0], rotation: [0, 45, 0], scale: [1.3, 1.3, 1.3], light: 15}
+  - {id: facet_2, item: minecraft:white_stained_glass, position: [0, 1.2, 0], rotation: [30, 15, 45], scale: [1.6, 1.6, 1.6], light: 15}
+  - {id: shards, item: minecraft:stone, position: [0, 1.2, 0], scale: [0, 0, 0]}
+  - {id: shards_1, parent: shards, item: minecraft:end_rod, position: [0, 0, 1.6], rotation: [90, 0, 0], scale: [1.4, 1.3, 1.4], light: 15}
+  - {id: shards_2, parent: shards, item: minecraft:end_rod, position: [1.131, 0, 1.131], rotation: [90, 45, 0], scale: [1.4, 1.3, 1.4], light: 15}
+  - {id: shards_3, parent: shards, item: minecraft:end_rod, position: [1.6, 0, 0], rotation: [90, 90, 0], scale: [1.4, 1.3, 1.4], light: 15}
+  - {id: shards_4, parent: shards, item: minecraft:end_rod, position: [1.131, 0, -1.131], rotation: [90, 135, 0], scale: [1.4, 1.3, 1.4], light: 15}
+  - {id: shards_5, parent: shards, item: minecraft:end_rod, position: [0, 0, -1.6], rotation: [90, 180, 0], scale: [1.4, 1.3, 1.4], light: 15}
+  - {id: shards_6, parent: shards, item: minecraft:end_rod, position: [-1.131, 0, -1.131], rotation: [90, 225, 0], scale: [1.4, 1.3, 1.4], light: 15}
+  - {id: shards_7, parent: shards, item: minecraft:end_rod, position: [-1.6, 0, 0], rotation: [90, 270, 0], scale: [1.4, 1.3, 1.4], light: 15}
+  - {id: shards_8, parent: shards, item: minecraft:end_rod, position: [-1.131, 0, 1.131], rotation: [90, 315, 0], scale: [1.4, 1.3, 1.4], light: 15}
+  - {id: chain_1, item: minecraft:netherite_block, position: [1.34, -0.3, 1.34], rotation: [40, 45, 0], scale: [0.14, 3, 0.14], states: [shackled]}
+  - {id: chain_2, item: minecraft:netherite_block, position: [1.34, -0.3, -1.34], rotation: [40, 135, 0], scale: [0.14, 3, 0.14], states: [shackled]}
+  - {id: chain_3, item: minecraft:netherite_block, position: [-1.34, -0.3, -1.34], rotation: [40, 225, 0], scale: [0.14, 3, 0.14], states: [shackled]}
+  - {id: chain_4, item: minecraft:netherite_block, position: [-1.34, -0.3, 1.34], rotation: [40, 315, 0], scale: [0.14, 3, 0.14], states: [shackled]}
+animations:
+  idle:
+    length: 40t
+    loop: true
+    tracks:
+      heart:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 6t, scale: [1.1, 1.1, 1.1]}
+        - {at: 12t, scale: [1, 1, 1]}
+        - {at: 18t, scale: [1.06, 1.06, 1.06]}
+        - {at: 26t, scale: [1, 1, 1]}
+        - {at: 40t, scale: [1, 1, 1]}
+      facet_1:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 7t, scale: [1.1, 1.1, 1.1]}
+        - {at: 14t, scale: [1, 1, 1]}
+        - {at: 40t, scale: [1, 1, 1]}
+      facet_2:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 8t, scale: [1.1, 1.1, 1.1]}
+        - {at: 16t, scale: [1, 1, 1]}
+        - {at: 40t, scale: [1, 1, 1]}
+  hurt:
+    length: 8t
+    loop: false
+    tracks:
+      heart:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 3t, scale: [0.85, 0.85, 0.85]}
+        - {at: 8t, scale: [1, 1, 1]}
+  cast:
+    length: 24t
+    loop: false
+    tracks:
+      heart:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 18t, scale: [0.75, 0.75, 0.75]}
+        - {at: 24t, scale: [1.25, 1.25, 1.25]}
+      shards:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 180, 0]}
+  death:
+    length: 40t
+    loop: false
+    tracks:
+      heart:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 12t, scale: [1.4, 1.4, 1.4]}
+        - {at: 40t, scale: [0, 0, 0]}
+      facet_1:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 12t, scale: [1.4, 1.4, 1.4]}
+        - {at: 40t, scale: [0, 0, 0]}
+      facet_2:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 12t, scale: [1.4, 1.4, 1.4]}
+        - {at: 40t, scale: [0, 0, 0]}

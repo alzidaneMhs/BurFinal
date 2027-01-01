@@ -1,0 +1,12 @@
+id: burfinal:chorus_cathedral_groves
+name: "Chorus Cathedral Groves"
+dimension: END
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Chorus plants as high as cathedrals."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:endwatch_spire, burfinal:voidwalker_shrine, burfinal:shattered_end_cathedral, burfinal:chorus_palace, burfinal:ender_dragon_reliquary, burfinal:forgotten_portal_chamber, burfinal:enderman_sovereign_court, burfinal:shattered_crown_palace, burfinal:the_last_pilgrim_camp]

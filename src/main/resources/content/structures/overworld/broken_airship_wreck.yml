@@ -1,0 +1,14 @@
+id: burfinal:broken_airship_wreck
+name: "Broken Airship Wreck"
+dimension: OVERWORLD
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:golden_prairie_waves, burfinal:redstone_badlands, burfinal:windcarved_needles, burfinal:glacierfall_basin, burfinal:petrified_colossus_fields, burfinal:shattered_sky_archipelago]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It flew. Once."
+loot-profile: burfinal:camp_uncommon

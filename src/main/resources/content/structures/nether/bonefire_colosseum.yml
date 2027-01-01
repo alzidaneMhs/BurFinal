@@ -1,0 +1,14 @@
+id: burfinal:bonefire_colosseum
+name: "Bonefire Colosseum"
+dimension: NETHER
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:withered_bone_wastes, burfinal:soulfire_chasm]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The last champion is still in the ring."
+loot-profile: burfinal:war_epic

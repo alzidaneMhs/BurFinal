@@ -1,0 +1,12 @@
+id: burfinal:magmafall_chasms
+name: "Magmafall Chasms"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Deep ravines with lava lakes and basalt shelves."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:deep_delver_station, burfinal:underground_dwarven_hall]

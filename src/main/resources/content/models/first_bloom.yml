@@ -1,0 +1,279 @@
+# A bud, a flower, and what is left of it.
+id: burfinal:first_bloom
+parts:
+  - {id: bud, item: minecraft:stone, position: [0, 1.5, 0], scale: [0, 0, 0]}
+  - {id: bud_1, parent: bud, item: minecraft:pink_wool, position: [0, 0, 0.95], rotation: [-72, 0, 0], scale: [0.8, 0.08, 1.9], states: [bud]}
+  - {id: bud_2, parent: bud, item: minecraft:pink_wool, position: [0.672, 0, 0.672], rotation: [-72, 45, 0], scale: [0.8, 0.08, 1.9], states: [bud]}
+  - {id: bud_3, parent: bud, item: minecraft:pink_wool, position: [0.95, 0, 0], rotation: [-72, 90, 0], scale: [0.8, 0.08, 1.9], states: [bud]}
+  - {id: bud_4, parent: bud, item: minecraft:pink_wool, position: [0.672, 0, -0.672], rotation: [-72, 135, 0], scale: [0.8, 0.08, 1.9], states: [bud]}
+  - {id: bud_5, parent: bud, item: minecraft:pink_wool, position: [0, 0, -0.95], rotation: [-72, 180, 0], scale: [0.8, 0.08, 1.9], states: [bud]}
+  - id: bud_6
+    parent: bud
+    item: minecraft:pink_wool
+    position: [-0.672, 0, -0.672]
+    rotation: [-72, 225, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [bud]
+  - {id: bud_7, parent: bud, item: minecraft:pink_wool, position: [-0.95, 0, 0], rotation: [-72, 270, 0], scale: [0.8, 0.08, 1.9], states: [bud]}
+  - {id: bud_8, parent: bud, item: minecraft:pink_wool, position: [-0.672, 0, 0.672], rotation: [-72, 315, 0], scale: [0.8, 0.08, 1.9], states: [bud]}
+  - {id: bud_inner, item: minecraft:stone, position: [0, 1.2, 0], scale: [0, 0, 0]}
+  - id: bud_inner_1
+    parent: bud_inner
+    item: minecraft:moss_block
+    position: [0, 0, 0.7]
+    rotation: [-90, 30, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [bud]
+  - id: bud_inner_2
+    parent: bud_inner
+    item: minecraft:moss_block
+    position: [0.606, 0, 0.35]
+    rotation: [-90, 90, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [bud]
+  - id: bud_inner_3
+    parent: bud_inner
+    item: minecraft:moss_block
+    position: [0.606, 0, -0.35]
+    rotation: [-90, 150, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [bud]
+  - id: bud_inner_4
+    parent: bud_inner
+    item: minecraft:moss_block
+    position: [0, 0, -0.7]
+    rotation: [-90, 210, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [bud]
+  - id: bud_inner_5
+    parent: bud_inner
+    item: minecraft:moss_block
+    position: [-0.606, 0, -0.35]
+    rotation: [-90, 270, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [bud]
+  - id: bud_inner_6
+    parent: bud_inner
+    item: minecraft:moss_block
+    position: [-0.606, 0, 0.35]
+    rotation: [-90, 330, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [bud]
+  - {id: blossom, item: minecraft:stone, position: [0, 0.8, 0], scale: [0, 0, 0]}
+  - id: blossom_1
+    parent: blossom
+    item: minecraft:pink_wool
+    position: [0, 0, 1.7]
+    rotation: [-22, 0, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [blossom]
+  - id: blossom_2
+    parent: blossom
+    item: minecraft:pink_wool
+    position: [1.202, 0, 1.202]
+    rotation: [-22, 45, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [blossom]
+  - id: blossom_3
+    parent: blossom
+    item: minecraft:pink_wool
+    position: [1.7, 0, 0]
+    rotation: [-22, 90, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [blossom]
+  - id: blossom_4
+    parent: blossom
+    item: minecraft:pink_wool
+    position: [1.202, 0, -1.202]
+    rotation: [-22, 135, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [blossom]
+  - id: blossom_5
+    parent: blossom
+    item: minecraft:pink_wool
+    position: [0, 0, -1.7]
+    rotation: [-22, 180, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [blossom]
+  - id: blossom_6
+    parent: blossom
+    item: minecraft:pink_wool
+    position: [-1.202, 0, -1.202]
+    rotation: [-22, 225, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [blossom]
+  - id: blossom_7
+    parent: blossom
+    item: minecraft:pink_wool
+    position: [-1.7, 0, 0]
+    rotation: [-22, 270, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [blossom]
+  - id: blossom_8
+    parent: blossom
+    item: minecraft:pink_wool
+    position: [-1.202, 0, 1.202]
+    rotation: [-22, 315, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [blossom]
+  - {id: blossom_inner, item: minecraft:stone, position: [0, 1.2, 0], scale: [0, 0, 0]}
+  - id: blossom_inner_1
+    parent: blossom_inner
+    item: minecraft:white_wool
+    position: [0, 0, 1]
+    rotation: [-40, 30, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [blossom]
+  - id: blossom_inner_2
+    parent: blossom_inner
+    item: minecraft:white_wool
+    position: [0.866, 0, 0.5]
+    rotation: [-40, 90, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [blossom]
+  - id: blossom_inner_3
+    parent: blossom_inner
+    item: minecraft:white_wool
+    position: [0.866, 0, -0.5]
+    rotation: [-40, 150, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [blossom]
+  - id: blossom_inner_4
+    parent: blossom_inner
+    item: minecraft:white_wool
+    position: [0, 0, -1]
+    rotation: [-40, 210, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [blossom]
+  - id: blossom_inner_5
+    parent: blossom_inner
+    item: minecraft:white_wool
+    position: [-0.866, 0, -0.5]
+    rotation: [-40, 270, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [blossom]
+  - id: blossom_inner_6
+    parent: blossom_inner
+    item: minecraft:white_wool
+    position: [-0.866, 0, 0.5]
+    rotation: [-40, 330, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [blossom]
+  - {id: wither, item: minecraft:stone, position: [0, 0.8, 0], scale: [0, 0, 0]}
+  - {id: wither_1, parent: wither, item: minecraft:brown_wool, position: [0, 0, 1.7], rotation: [24, 0, 0], scale: [0.8, 0.08, 1.9], states: [wither]}
+  - id: wither_2
+    parent: wither
+    item: minecraft:brown_wool
+    position: [1.202, 0, 1.202]
+    rotation: [24, 45, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [wither]
+  - id: wither_3
+    parent: wither
+    item: minecraft:brown_wool
+    position: [1.7, 0, 0]
+    rotation: [24, 90, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [wither]
+  - id: wither_4
+    parent: wither
+    item: minecraft:brown_wool
+    position: [1.202, 0, -1.202]
+    rotation: [24, 135, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [wither]
+  - id: wither_5
+    parent: wither
+    item: minecraft:brown_wool
+    position: [0, 0, -1.7]
+    rotation: [24, 180, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [wither]
+  - id: wither_6
+    parent: wither
+    item: minecraft:brown_wool
+    position: [-1.202, 0, -1.202]
+    rotation: [24, 225, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [wither]
+  - id: wither_7
+    parent: wither
+    item: minecraft:brown_wool
+    position: [-1.7, 0, 0]
+    rotation: [24, 270, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [wither]
+  - id: wither_8
+    parent: wither
+    item: minecraft:brown_wool
+    position: [-1.202, 0, 1.202]
+    rotation: [24, 315, 0]
+    scale: [0.8, 0.08, 1.9]
+    states: [wither]
+  - {id: wither_inner, item: minecraft:stone, position: [0, 1.2, 0], scale: [0, 0, 0]}
+  - id: wither_inner_1
+    parent: wither_inner
+    item: minecraft:coarse_dirt
+    position: [0, 0, 1]
+    rotation: [6, 30, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [wither]
+  - id: wither_inner_2
+    parent: wither_inner
+    item: minecraft:coarse_dirt
+    position: [0.866, 0, 0.5]
+    rotation: [6, 90, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [wither]
+  - id: wither_inner_3
+    parent: wither_inner
+    item: minecraft:coarse_dirt
+    position: [0.866, 0, -0.5]
+    rotation: [6, 150, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [wither]
+  - id: wither_inner_4
+    parent: wither_inner
+    item: minecraft:coarse_dirt
+    position: [0, 0, -1]
+    rotation: [6, 210, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [wither]
+  - id: wither_inner_5
+    parent: wither_inner
+    item: minecraft:coarse_dirt
+    position: [-0.866, 0, -0.5]
+    rotation: [6, 270, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [wither]
+  - id: wither_inner_6
+    parent: wither_inner
+    item: minecraft:coarse_dirt
+    position: [-0.866, 0, 0.5]
+    rotation: [6, 330, 0]
+    scale: [0.5, 0.08, 1.1]
+    states: [wither]
+animations:
+  idle:
+    length: 800t
+    loop: true
+    linear: true
+    tracks:
+      bud:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 800t, rotation: [0, 360, 0]}
+      blossom:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 800t, rotation: [0, -360, 0]}
+      wither:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 800t, rotation: [0, 360, 0]}
+      bud_inner:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 800t, rotation: [0, -360, 0]}
+      blossom_inner:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 800t, rotation: [0, 360, 0]}
+      wither_inner:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 800t, rotation: [0, -360, 0]}

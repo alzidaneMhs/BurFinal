@@ -1,0 +1,12 @@
+id: burfinal:solar_crucible
+structure: burfinal:solar_crucible
+boss: burfinal:dying_sun
+trigger: BOSS_SUMMON
+stages:
+  - type: TOUCH
+    marker: altar
+    text: "<gray>The crucible is empty. Two solar embers would be enough to light it."
+    item: {id: solar_ember, amount: 2, consumed: true}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#FF8C1A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

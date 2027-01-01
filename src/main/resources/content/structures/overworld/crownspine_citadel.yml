@@ -1,0 +1,14 @@
+id: burfinal:crownspine_citadel
+name: "Crownspine Citadel"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:crownspine_peaks, burfinal:skybreaker_range]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Three seals keep the mountain asleep."
+loot-profile: burfinal:war_epic

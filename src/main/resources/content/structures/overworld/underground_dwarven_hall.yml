@@ -1,0 +1,14 @@
+id: burfinal:underground_dwarven_hall
+name: "Underground Dwarven Hall"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:abyssal_cavern_network, burfinal:cathedral_caverns, burfinal:magmafall_chasms, burfinal:crystalheart_geodes]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Carved by hands that never saw the sun."
+loot-profile: burfinal:mine_epic

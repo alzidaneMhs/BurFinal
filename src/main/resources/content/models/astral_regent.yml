@@ -1,0 +1,103 @@
+# A halo of stars behind the head, and small moons.
+id: burfinal:astral_regent
+parts:
+  - {id: halo, item: minecraft:stone, position: [0, 5.2, -0.7], rotation: [90, 0, 0], scale: [0, 0, 0]}
+  - {id: ray_1, parent: halo, item: minecraft:end_rod, position: [0, 0, 1.7], rotation: [90, 0, 0], scale: [1.2, 1.4, 1.2], light: 15}
+  - {id: ray_2, parent: halo, item: minecraft:end_rod, position: [0.75, 0, 1.299], rotation: [90, 30, 0], scale: [1.2, 0.8, 1.2], light: 15}
+  - {id: ray_3, parent: halo, item: minecraft:end_rod, position: [1.299, 0, 0.75], rotation: [90, 60, 0], scale: [1.2, 0.8, 1.2], light: 15}
+  - {id: ray_4, parent: halo, item: minecraft:end_rod, position: [1.7, 0, 0], rotation: [90, 90, 0], scale: [1.2, 1.4, 1.2], light: 15}
+  - {id: ray_5, parent: halo, item: minecraft:end_rod, position: [1.299, 0, -0.75], rotation: [90, 120, 0], scale: [1.2, 0.8, 1.2], light: 15}
+  - {id: ray_6, parent: halo, item: minecraft:end_rod, position: [0.75, 0, -1.299], rotation: [90, 150, 0], scale: [1.2, 0.8, 1.2], light: 15}
+  - {id: ray_7, parent: halo, item: minecraft:end_rod, position: [0, 0, -1.7], rotation: [90, 180, 0], scale: [1.2, 1.4, 1.2], light: 15}
+  - {id: ray_8, parent: halo, item: minecraft:end_rod, position: [-0.75, 0, -1.299], rotation: [90, 210, 0], scale: [1.2, 0.8, 1.2], light: 15}
+  - {id: ray_9, parent: halo, item: minecraft:end_rod, position: [-1.299, 0, -0.75], rotation: [90, 240, 0], scale: [1.2, 0.8, 1.2], light: 15}
+  - {id: ray_10, parent: halo, item: minecraft:end_rod, position: [-1.7, 0, 0], rotation: [90, 270, 0], scale: [1.2, 1.4, 1.2], light: 15}
+  - {id: ray_11, parent: halo, item: minecraft:end_rod, position: [-1.299, 0, 0.75], rotation: [90, 300, 0], scale: [1.2, 0.8, 1.2], light: 15}
+  - {id: ray_12, parent: halo, item: minecraft:end_rod, position: [-0.75, 0, 1.299], rotation: [90, 330, 0], scale: [1.2, 0.8, 1.2], light: 15}
+  - {id: moons, item: minecraft:stone, position: [0, 3, 0], rotation: [14, 0, 0], scale: [0, 0, 0]}
+  - {id: moons_1, parent: moons, item: minecraft:sea_lantern, position: [0, 0, 3.4], scale: [0.5, 0.5, 0.5], light: 12}
+  - {id: moons_2, parent: moons, item: minecraft:end_stone, position: [2.944, 0, 1.7], rotation: [0, 60, 0], scale: [0.5, 0.5, 0.5], light: 12}
+  - {id: moons_3, parent: moons, item: minecraft:purpur_block, position: [2.944, 0, -1.7], rotation: [0, 120, 0], scale: [0.5, 0.5, 0.5], light: 12}
+  - {id: moons_4, parent: moons, item: minecraft:sea_lantern, position: [0, 0, -3.4], rotation: [0, 180, 0], scale: [0.5, 0.5, 0.5], light: 12}
+  - {id: moons_5, parent: moons, item: minecraft:calcite, position: [-2.944, 0, -1.7], rotation: [0, 240, 0], scale: [0.5, 0.5, 0.5], light: 12}
+  - {id: moons_6, parent: moons, item: minecraft:obsidian, position: [-2.944, 0, 1.7], rotation: [0, 300, 0], scale: [0.5, 0.5, 0.5], light: 12}
+  - {id: eclipse, item: minecraft:stone, position: [0, 2.2, 0], scale: [0, 0, 0]}
+  - id: eclipse_1
+    parent: eclipse
+    item: minecraft:black_concrete
+    position: [0, 0, 4.2]
+    rotation: [0, 0, 20]
+    scale: [0.35, 1.2, 0.35]
+    states: [eclipse, starless]
+  - id: eclipse_2
+    parent: eclipse
+    item: minecraft:black_concrete
+    position: [2.97, 0, 2.97]
+    rotation: [0, 45, 20]
+    scale: [0.35, 1.2, 0.35]
+    states: [eclipse, starless]
+  - id: eclipse_3
+    parent: eclipse
+    item: minecraft:black_concrete
+    position: [4.2, 0, 0]
+    rotation: [0, 90, 20]
+    scale: [0.35, 1.2, 0.35]
+    states: [eclipse, starless]
+  - id: eclipse_4
+    parent: eclipse
+    item: minecraft:black_concrete
+    position: [2.97, 0, -2.97]
+    rotation: [0, 135, 20]
+    scale: [0.35, 1.2, 0.35]
+    states: [eclipse, starless]
+  - id: eclipse_5
+    parent: eclipse
+    item: minecraft:black_concrete
+    position: [0, 0, -4.2]
+    rotation: [0, 180, 20]
+    scale: [0.35, 1.2, 0.35]
+    states: [eclipse, starless]
+  - id: eclipse_6
+    parent: eclipse
+    item: minecraft:black_concrete
+    position: [-2.97, 0, -2.97]
+    rotation: [0, 225, 20]
+    scale: [0.35, 1.2, 0.35]
+    states: [eclipse, starless]
+  - id: eclipse_7
+    parent: eclipse
+    item: minecraft:black_concrete
+    position: [-4.2, 0, 0]
+    rotation: [0, 270, 20]
+    scale: [0.35, 1.2, 0.35]
+    states: [eclipse, starless]
+  - id: eclipse_8
+    parent: eclipse
+    item: minecraft:black_concrete
+    position: [-2.97, 0, 2.97]
+    rotation: [0, 315, 20]
+    scale: [0.35, 1.2, 0.35]
+    states: [eclipse, starless]
+animations:
+  idle:
+    length: 360t
+    loop: true
+    linear: true
+    tracks:
+      halo:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 360t, rotation: [0, 360, 0]}
+      moons:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 360t, rotation: [0, -360, 0]}
+      eclipse:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 360t, rotation: [0, 360, 0]}
+  cast:
+    length: 20t
+    loop: false
+    tracks:
+      moons:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [0, 120, 0], position: [0, 0.5, 0]}
+        - {at: 20t, rotation: [0, 360, 0]}

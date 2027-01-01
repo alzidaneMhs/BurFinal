@@ -1,0 +1,12 @@
+id: burfinal:abyssal_cavern_network
+name: "Abyssal Cavern Network"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Chambers on several levels with drops between them."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_mine_complex, burfinal:deep_delver_station, burfinal:underground_dwarven_hall]

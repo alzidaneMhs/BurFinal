@@ -1,0 +1,14 @@
+id: burfinal:astral_archive
+name: "Astral Archive"
+dimension: END
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:astral_skyreach]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Every star that ever died has a drawer here."
+loot-profile: burfinal:astral_epic

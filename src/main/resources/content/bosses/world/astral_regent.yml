@@ -1,0 +1,94 @@
+# The Astral Regent, last Ruler of the Skyreach
+id: burfinal:astral_regent
+name: The Astral Regent
+display-name: "<#7FA8FF><bold>The Astral Regent"
+title: Last Ruler of the Skyreach
+category: WORLD_BOSS
+entity:
+  type: WITHER_SKELETON
+  scale: 2.4
+  width: 1.7
+  height: 5.8
+  equipment: {head: "diamond_helmet*", chest: "diamond_chestplate*", legs: "diamond_leggings*", feet: "diamond_boots*", main-hand: "netherite_sword*"}
+attributes: {max-health: 8000, attack-damage: 21, armor: 12, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 320, max-per-second: 800}
+  resistances: {MAGIC: 0.3, VOID: -0.2}
+  factors: {akashic:astral_devourer: 1.25, akashic:seraphim: 1.15, burpath:void: 1.15}
+visual: {mode: HYBRID, model: burfinal:astral_regent, fallback: VANILLA, with-pack: burfinal:astral_regent_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN, skill-interval: 50t}
+skills:
+  - astral_regent/edge_of_night
+  - astral_regent/meridian
+  - astral_regent/constellations
+  - astral_regent/meteor_shower
+  - astral_regent/event_horizon
+  - astral_regent/court_of_stars
+  - astral_regent/firmament
+  - astral_regent/parallax
+  - astral_regent/named_stars
+  - astral_regent/collapse_of_the_sky
+phases:
+  - id: regent
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [astral_regent/edge_of_night, astral_regent/meridian, astral_regent/constellations]
+  - id: zodiac
+    trigger: {type: HEALTH_PERCENT, value: 75}
+    transition: 2s
+    skills:
+      - astral_regent/edge_of_night
+      - astral_regent/meridian
+      - astral_regent/constellations
+      - astral_regent/meteor_shower
+      - astral_regent/court_of_stars
+      - astral_regent/parallax
+    modifiers: {cooldown-multiplier: 0.9}
+    actions:
+      - {type: MESSAGE, text: "<#7FA8FF><i>Every star has a name. I gave it to them."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: eclipse
+    trigger: {type: HEALTH_PERCENT, value: 48}
+    transition: 2s
+    skills:
+      - astral_regent/edge_of_night
+      - astral_regent/meridian
+      - astral_regent/constellations
+      - astral_regent/meteor_shower
+      - astral_regent/event_horizon
+      - astral_regent/firmament
+      - astral_regent/named_stars
+    modifiers: {damage-multiplier: 1.1, cooldown-multiplier: 0.8}
+    ai: {profile: CASTER, movement: FLYING, hover-height: 4, skill-interval: 40t}
+    bar-color: PURPLE
+    actions:
+      - {type: MESSAGE, text: "<#7FA8FF><i>And I can take it back."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: starless
+    trigger: {type: HEALTH_PERCENT, value: 20}
+    transition: 2s
+    skills:
+      - astral_regent/edge_of_night
+      - astral_regent/meridian
+      - astral_regent/constellations
+      - astral_regent/meteor_shower
+      - astral_regent/event_horizon
+      - astral_regent/parallax
+      - astral_regent/named_stars
+      - astral_regent/collapse_of_the_sky
+    reset-cooldowns: true
+    modifiers: {damage-multiplier: 1.25, speed-multiplier: 1.25, cooldown-multiplier: 0.6}
+    ai: {profile: BERSERKER, skill-interval: 40t}
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<#7FA8FF>The last star over the citadel goes out."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: BLUE, overlay: NOTCHED_6, darken-sky: true, fog: true, range: 96}
+rewards: {table: burfinal:astral_regent}
+limit: 2
+messages:
+  appears: "<gray>Four seals break. The throne at the top of the citadel is no longer empty."
+  defeated: "<gray>The Regent kneels, and the stars come back, one by one."
+  to-whole-server: true

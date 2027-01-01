@@ -1,0 +1,112 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.7,
+ "downfall": 0.5,
+ "attributes": {
+  "minecraft:visual/sky_color": "#5a1204",
+  "minecraft:visual/fog_color": "#7a1c06",
+  "minecraft:visual/water_fog_color": "#3a1408",
+  "minecraft:audio/background_music": {
+   "default": {
+    "sound": "minecraft:music.game",
+    "min_delay": 12000,
+    "max_delay": 24000
+   }
+  },
+  "minecraft:audio/ambient_sounds": {
+   "mood": {
+    "sound": "minecraft:ambient.cave",
+    "tick_delay": 6000,
+    "block_search_extent": 8,
+    "offset": 2.0
+   }
+  },
+  "minecraft:visual/ambient_particles": [
+   {
+    "particle": {
+     "type": "minecraft:crimson_spore"
+    },
+    "probability": 0.01
+   }
+  ]
+ },
+ "effects": {
+  "water_color": "#8a3a1c",
+  "grass_color": "#8a5a3a",
+  "foliage_color": "#7c4e32",
+  "dry_foliage_color": "#7c4e32"
+ },
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:zombified_piglin",
+    "weight": 100,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:ghast",
+    "weight": 25,
+    "minCount": 1,
+    "maxCount": 1
+   },
+   {
+    "type": "minecraft:magma_cube",
+    "weight": 15,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:piglin",
+    "weight": 15,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ],
+  "creature": [
+   {
+    "type": "minecraft:strider",
+    "weight": 60,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": []
+ },
+ "spawn_costs": {},
+ "carvers": [],
+ "features": [
+  [],
+  [],
+  [
+   "burfinal:fire_vent",
+   "burfinal:glowstone_cluster"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+   "minecraft:spring_open",
+   "minecraft:patch_fire",
+   "minecraft:ore_magma",
+   "minecraft:spring_closed",
+   "minecraft:ore_gravel_nether",
+   "minecraft:ore_blackstone",
+   "minecraft:ore_gold_nether",
+   "minecraft:ore_quartz_nether",
+   "minecraft:ore_ancient_debris_large",
+   "minecraft:ore_debris_small"
+  ],
+  [],
+  [
+   "burfinal:ember"
+  ],
+  []
+ ]
+}

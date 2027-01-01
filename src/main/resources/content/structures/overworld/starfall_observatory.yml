@@ -1,0 +1,14 @@
+id: burfinal:starfall_observatory
+name: "Starfall Observatory"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:ancient_impact_basin, burfinal:celestial_monolith_fields, burfinal:moonlit_chalk_cliffs]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "They built it around the stone that fell, not under the sky it fell from."
+loot-profile: burfinal:lore_rare

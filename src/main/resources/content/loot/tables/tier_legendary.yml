@@ -1,0 +1,15 @@
+# The better part of the loot of legendary structures.
+id: burfinal:tier_legendary
+entries:
+  - {item: minecraft:diamond, weight: 9, amount: 2-6}
+  - {item: minecraft:book, weight: 8, enchant-level: 34}
+  - {item: minecraft:diamond_chestplate, weight: 4, enchant-level: 30}
+  - {item: minecraft:diamond_sword, weight: 4, enchant-level: 30}
+  - {item: minecraft:diamond_axe, weight: 3, enchant-level: 30}
+  - {item: minecraft:diamond_boots, weight: 4, enchant-level: 30}
+  - {item: minecraft:netherite_scrap, weight: 4, amount: 1-2}
+  - {item: minecraft:enchanted_golden_apple, weight: 1}
+  - {item: minecraft:totem_of_undying, weight: 2}
+  - {item: minecraft:golden_apple, weight: 7, amount: 2-3}
+  - {item: minecraft:experience_bottle, weight: 7, amount: 4-10}
+  - {item: minecraft:netherite_upgrade_smithing_template, weight: 1}

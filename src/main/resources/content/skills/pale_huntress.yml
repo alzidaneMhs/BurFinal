@@ -1,0 +1,97 @@
+# What The Pale Huntress can do.
+skills:
+  pale_huntress/winter_arrow:
+    name: Winter Arrow
+    description: Shoots at its target.
+    avoid: "It follows you, but slowly. Let it hit a wall or a pillar."
+    cooldown: 3s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 1
+        spread: 0
+        speed: 0.9
+        homing: 0.03
+        range: 36
+        particle: SNOWFLAKE
+        color: "#9BE3FF"
+        item: SPECTRAL_ARROW
+        on-hit:
+          - {type: DAMAGE, amount: 10, kind: [FROST], freeze: 140t}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 3s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4}
+  pale_huntress/volley:
+    name: Volley
+    description: Shoots at its target.
+    avoid: Strafe or hide behind something solid.
+    cooldown: 5s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 5
+        spread: 40
+        speed: 0.9
+        homing: 0
+        range: 36
+        particle: SNOWFLAKE
+        color: "#9BE3FF"
+        item: ARROW
+        on-hit:
+          - {type: DAMAGE, amount: 10, kind: [FROST], freeze: 140t}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 3s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4}
+  pale_huntress/pounce:
+    name: Pounce
+    description: Jumps at its target and lands hard.
+    avoid: Leave the circle while it is in the air.
+    cooldown: 10s
+    cast: 16t
+    recover: 20t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 4}
+    distance: "5-22"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.75, speed: 1.7}
+      - {type: DAMAGE, amount: 15, kind: [FROST], freeze: 140t, delay: 18t}
+      - {type: KNOCKBACK, strength: 0.9, lift: 0.45, delay: 18t}
+      - {type: PARTICLE, particle: SNOWFLAKE, at: AREA, count: 2, spread: 0.3, delay: 18t}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 1.4, delay: 18t}
+  pale_huntress/release_the_pack:
+    name: Release the Pack
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 3}
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: WOLF, count: "2", radius: 6, health: 24, damage: 4.5, most-alive: 4, lifetime: 90s}
+      - {type: PLAY_SOUND, sound: minecraft:block.glass.break, volume: 0.8}
+  pale_huntress/snow_blindness:
+    name: Snow Blindness
+    description: Weakens somebody who thinks they are far enough away.
+    avoid: "Stay in the middle of the group, or drink milk."
+    cooldown: 16s
+    cast: 14t
+    recover: 6t
+    target: RANDOM_VALID_PLAYER
+    distance: "0-40"
+    telegraph: {color: "#9BE3FF", sound: minecraft:block.powder_snow.step, outline: false}
+    actions:
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:blindness, duration: 5s, level: 1}
+      - {type: PARTICLE, particle: SNOWFLAKE, at: TARGETS, count: 20, spread: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:block.powder_snow.step, volume: 1.4, pitch: 1.4}

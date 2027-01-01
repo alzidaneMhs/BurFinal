@@ -1,0 +1,12 @@
+id: burfinal:golden_prairie_waves
+name: "Golden Prairie Waves"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Rolling plains with a wide view, good for camps and caravans."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:ruined_caravan_camp, burfinal:bandit_hideout, burfinal:cloudpiercer_tower, burfinal:broken_airship_wreck, burfinal:windcaller_altar, burfinal:colossal_skeleton_site, burfinal:ancient_battlefield, burfinal:fallen_hero_memorial, burfinal:royal_ruins, burfinal:lost_kings_palace]

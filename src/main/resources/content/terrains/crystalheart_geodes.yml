@@ -1,0 +1,12 @@
+id: burfinal:crystalheart_geodes
+name: "Crystalheart Geodes"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Crystal chambers with veins of ore."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:deep_delver_station, burfinal:underground_dwarven_hall, burfinal:crystalheart_sanctum]

@@ -1,0 +1,156 @@
+{
+ "has_precipitation": false,
+ "temperature": 2.0,
+ "downfall": 0.0,
+ "attributes": {
+  "minecraft:visual/sky_color": "#d86a30",
+  "minecraft:visual/fog_color": "#e08a50",
+  "minecraft:visual/water_fog_color": "#3a1408",
+  "minecraft:audio/background_music": {
+   "default": {
+    "sound": "minecraft:music.nether.basalt_deltas",
+    "min_delay": 12000,
+    "max_delay": 24000
+   }
+  },
+  "minecraft:audio/ambient_sounds": {
+   "mood": {
+    "sound": "minecraft:ambient.cave",
+    "tick_delay": 6000,
+    "block_search_extent": 8,
+    "offset": 2.0
+   }
+  },
+  "minecraft:visual/ambient_particles": [
+   {
+    "particle": {
+     "type": "minecraft:ash"
+    },
+    "probability": 0.03
+   }
+  ]
+ },
+ "effects": {
+  "water_color": "#8a3a1c",
+  "grass_color": "#7a5a3a",
+  "foliage_color": "#6c4e32",
+  "dry_foliage_color": "#6c4e32"
+ },
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:magma_cube",
+    "weight": 60,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:husk",
+    "weight": 60,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:blaze",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 1
+   },
+   {
+    "type": "minecraft:skeleton",
+    "weight": 40,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "creature": [],
+  "ambient": [
+   {
+    "type": "minecraft:bat",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 6
+   }
+  ],
+  "axolotls": [],
+  "underground_water_creature": [
+   {
+    "type": "minecraft:glow_squid",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": []
+ },
+ "spawn_costs": {},
+ "carvers": [
+  "minecraft:cave",
+  "minecraft:canyon"
+ ],
+ "features": [
+  [],
+  [
+   "minecraft:lake_lava_underground",
+   "burfinal:lava_pool"
+  ],
+  [
+   "minecraft:amethyst_geode",
+   "burfinal:fire_vent",
+   "burfinal:obsidian_shard",
+   "burfinal:magma_boulder"
+  ],
+  [
+   "minecraft:monster_room",
+   "minecraft:monster_room_deep"
+  ],
+  [
+   "burfinal:small_columns",
+   "burfinal:large_columns"
+  ],
+  [],
+  [
+   "minecraft:ore_dirt",
+   "minecraft:ore_gravel",
+   "minecraft:ore_granite_upper",
+   "minecraft:ore_granite_lower",
+   "minecraft:ore_diorite_upper",
+   "minecraft:ore_diorite_lower",
+   "minecraft:ore_andesite_upper",
+   "minecraft:ore_andesite_lower",
+   "minecraft:ore_tuff",
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_medium",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:underwater_magma"
+  ],
+  [],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava",
+   "burfinal:lavafall"
+  ],
+  [
+   "minecraft:glow_lichen",
+   "burfinal:ember"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ]
+}

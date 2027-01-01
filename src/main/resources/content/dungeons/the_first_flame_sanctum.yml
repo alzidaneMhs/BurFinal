@@ -1,0 +1,12 @@
+# lockout: how long somebody who has finished it gets no rewards here again. 0s for no limit.
+id: burfinal:the_first_flame_sanctum
+name: The First Flame Sanctum
+structure: burfinal:the_first_flame_sanctum
+encounter: burfinal:the_first_flame_sanctum
+entry:
+  marker: entrance
+  radius: 10
+  title: "<#FFD24A>The First Flame Sanctum"
+  subtitle: "<gray>Older than the Nether around it."
+  sound: minecraft:block.portal.ambient
+lockout: 20h

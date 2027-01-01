@@ -1,0 +1,68 @@
+# The Blooming Horror, saint of the Spore Cathedral
+id: burfinal:blooming_horror
+name: The Blooming Horror
+display-name: "<#A05BD6><bold>The Blooming Horror"
+title: Saint of the Spore Cathedral
+category: RAID_BOSS
+entity: {type: WITCH, scale: 2.3, width: 1.4, height: 4.5}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1, movement-speed: 0.26, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {FIRE: -0.3, MAGIC: 0.3}
+  factors: {burpath:nether: 1.15}
+visual: {mode: HYBRID, model: burfinal:blooming_horror, fallback: VANILLA, with-pack: burfinal:blooming_horror_pack}
+ai: {profile: CASTER}
+skills:
+  - blooming_horror/incense
+  - blooming_horror/choir
+  - blooming_horror/sermon
+  - blooming_horror/blessing
+  - blooming_horror/congregation
+  - blooming_horror/vision
+  - blooming_horror/communion
+  - blooming_horror/last_rites
+phases:
+  - id: prayer
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [blooming_horror/incense, blooming_horror/choir, blooming_horror/sermon, blooming_horror/congregation]
+  - id: revelation
+    trigger: {type: HEALTH_PERCENT, value: 65}
+    transition: 2s
+    skills:
+      - blooming_horror/incense
+      - blooming_horror/choir
+      - blooming_horror/sermon
+      - blooming_horror/blessing
+      - blooming_horror/congregation
+      - blooming_horror/vision
+      - blooming_horror/communion
+    modifiers: {cooldown-multiplier: 0.85}
+    actions:
+      - {type: MESSAGE, text: "<#A05BD6>The windows of the cathedral begin to glow from the inside."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: ascension
+    trigger: {type: HEALTH_PERCENT, value: 28}
+    transition: 2s
+    skills:
+      - blooming_horror/incense
+      - blooming_horror/choir
+      - blooming_horror/sermon
+      - blooming_horror/blessing
+      - blooming_horror/congregation
+      - blooming_horror/vision
+      - blooming_horror/last_rites
+    modifiers: {damage-multiplier: 1.2, cooldown-multiplier: 0.65}
+    ai: {profile: SKIRMISHER, skill-interval: 30t}
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<#A05BD6>It opens like a flower. There is another one in it."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PINK, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:blooming_horror}
+limit: 2
+messages:
+  appears: "<gray>The organ plays a single, very long note."
+  defeated: "<gray>The Horror closes its petals. The cathedral is only a building again."

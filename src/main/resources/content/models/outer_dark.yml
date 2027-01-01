@@ -1,0 +1,257 @@
+# Holes in the world. The deeper the night, the more there are.
+id: burfinal:outer_dark
+parts:
+  - {id: holes, item: minecraft:stone, position: [0, 4, 0], rotation: [10, 0, 0], scale: [0, 0, 0]}
+  - {id: holes_1, parent: holes, item: minecraft:black_concrete, position: [0, 0, 2.8], scale: [0.7, 0.7, 0.7]}
+  - {id: holes_2, parent: holes, item: minecraft:black_concrete, position: [2.663, 0, 0.865], rotation: [0, 72, 0], scale: [0.7, 0.7, 0.7]}
+  - {id: holes_3, parent: holes, item: minecraft:black_concrete, position: [1.646, 0, -2.265], rotation: [0, 144, 0], scale: [0.7, 0.7, 0.7]}
+  - {id: holes_4, parent: holes, item: minecraft:black_concrete, position: [-1.646, 0, -2.265], rotation: [0, 216, 0], scale: [0.7, 0.7, 0.7]}
+  - {id: holes_5, parent: holes, item: minecraft:black_concrete, position: [-2.663, 0, 0.865], rotation: [0, 288, 0], scale: [0.7, 0.7, 0.7]}
+  - {id: night, item: minecraft:stone, position: [0, 2.4, 0], scale: [0, 0, 0]}
+  - id: night_1
+    parent: night
+    item: minecraft:black_concrete
+    position: [0, 0, 3.9]
+    rotation: [0, 0, 25]
+    scale: [0.4, 1.8, 0.4]
+    states: [night, midnight, the_outer_dark]
+  - id: night_2
+    parent: night
+    item: minecraft:obsidian
+    position: [2.758, 0, 2.758]
+    rotation: [0, 45, 25]
+    scale: [0.4, 1.8, 0.4]
+    states: [night, midnight, the_outer_dark]
+  - id: night_3
+    parent: night
+    item: minecraft:black_concrete
+    position: [3.9, 0, 0]
+    rotation: [0, 90, 25]
+    scale: [0.4, 1.8, 0.4]
+    states: [night, midnight, the_outer_dark]
+  - id: night_4
+    parent: night
+    item: minecraft:obsidian
+    position: [2.758, 0, -2.758]
+    rotation: [0, 135, 25]
+    scale: [0.4, 1.8, 0.4]
+    states: [night, midnight, the_outer_dark]
+  - id: night_5
+    parent: night
+    item: minecraft:black_concrete
+    position: [0, 0, -3.9]
+    rotation: [0, 180, 25]
+    scale: [0.4, 1.8, 0.4]
+    states: [night, midnight, the_outer_dark]
+  - id: night_6
+    parent: night
+    item: minecraft:obsidian
+    position: [-2.758, 0, -2.758]
+    rotation: [0, 225, 25]
+    scale: [0.4, 1.8, 0.4]
+    states: [night, midnight, the_outer_dark]
+  - id: night_7
+    parent: night
+    item: minecraft:black_concrete
+    position: [-3.9, 0, 0]
+    rotation: [0, 270, 25]
+    scale: [0.4, 1.8, 0.4]
+    states: [night, midnight, the_outer_dark]
+  - id: night_8
+    parent: night
+    item: minecraft:obsidian
+    position: [-2.758, 0, 2.758]
+    rotation: [0, 315, 25]
+    scale: [0.4, 1.8, 0.4]
+    states: [night, midnight, the_outer_dark]
+  - {id: eyes, item: minecraft:stone, position: [0, 5.2, 0], scale: [0, 0, 0]}
+  - id: eyes_1
+    parent: eyes
+    item: minecraft:pearlescent_froglight
+    position: [0, 0, 3.3]
+    scale: [0.35, 0.1, 0.1]
+    light: 15
+    states: [midnight, the_outer_dark]
+  - id: eyes_2
+    parent: eyes
+    item: minecraft:pearlescent_froglight
+    position: [2.121, 0, 2.528]
+    rotation: [0, 40, 0]
+    scale: [0.35, 0.1, 0.1]
+    light: 15
+    states: [midnight, the_outer_dark]
+  - id: eyes_3
+    parent: eyes
+    item: minecraft:pearlescent_froglight
+    position: [3.25, 0, 0.573]
+    rotation: [0, 80, 0]
+    scale: [0.35, 0.1, 0.1]
+    light: 15
+    states: [midnight, the_outer_dark]
+  - id: eyes_4
+    parent: eyes
+    item: minecraft:pearlescent_froglight
+    position: [2.858, 0, -1.65]
+    rotation: [0, 120, 0]
+    scale: [0.35, 0.1, 0.1]
+    light: 15
+    states: [midnight, the_outer_dark]
+  - id: eyes_5
+    parent: eyes
+    item: minecraft:pearlescent_froglight
+    position: [1.129, 0, -3.101]
+    rotation: [0, 160, 0]
+    scale: [0.35, 0.1, 0.1]
+    light: 15
+    states: [midnight, the_outer_dark]
+  - id: eyes_6
+    parent: eyes
+    item: minecraft:pearlescent_froglight
+    position: [-1.129, 0, -3.101]
+    rotation: [0, 200, 0]
+    scale: [0.35, 0.1, 0.1]
+    light: 15
+    states: [midnight, the_outer_dark]
+  - id: eyes_7
+    parent: eyes
+    item: minecraft:pearlescent_froglight
+    position: [-2.858, 0, -1.65]
+    rotation: [0, 240, 0]
+    scale: [0.35, 0.1, 0.1]
+    light: 15
+    states: [midnight, the_outer_dark]
+  - id: eyes_8
+    parent: eyes
+    item: minecraft:pearlescent_froglight
+    position: [-3.25, 0, 0.573]
+    rotation: [0, 280, 0]
+    scale: [0.35, 0.1, 0.1]
+    light: 15
+    states: [midnight, the_outer_dark]
+  - id: eyes_9
+    parent: eyes
+    item: minecraft:pearlescent_froglight
+    position: [-2.121, 0, 2.528]
+    rotation: [0, 320, 0]
+    scale: [0.35, 0.1, 0.1]
+    light: 15
+    states: [midnight, the_outer_dark]
+  - {id: horizon, item: minecraft:stone, position: [0, 0.4, 0], scale: [0, 0, 0]}
+  - {id: horizon_1, parent: horizon, item: minecraft:black_concrete, position: [0, 0, 5.4], scale: [1.6, 0.15, 0.5], states: [the_outer_dark]}
+  - id: horizon_2
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [2.343, 0, 4.865]
+    rotation: [0, 25.7, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_3
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [4.222, 0, 3.367]
+    rotation: [0, 51.4, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_4
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [5.265, 0, 1.202]
+    rotation: [0, 77.1, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_5
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [5.265, 0, -1.202]
+    rotation: [0, 102.9, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_6
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [4.222, 0, -3.367]
+    rotation: [0, 128.6, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_7
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [2.343, 0, -4.865]
+    rotation: [0, 154.3, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_8
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [0, 0, -5.4]
+    rotation: [0, 180, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_9
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [-2.343, 0, -4.865]
+    rotation: [0, 205.7, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_10
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [-4.222, 0, -3.367]
+    rotation: [0, 231.4, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_11
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [-5.265, 0, -1.202]
+    rotation: [0, 257.1, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_12
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [-5.265, 0, 1.202]
+    rotation: [0, 282.9, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_13
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [-4.222, 0, 3.367]
+    rotation: [0, 308.6, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+  - id: horizon_14
+    parent: horizon
+    item: minecraft:black_concrete
+    position: [-2.343, 0, 4.865]
+    rotation: [0, 334.3, 0]
+    scale: [1.6, 0.15, 0.5]
+    states: [the_outer_dark]
+animations:
+  idle:
+    length: 220t
+    loop: true
+    linear: true
+    tracks:
+      holes:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 220t, rotation: [0, 360, 0]}
+      night:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 220t, rotation: [0, -360, 0]}
+      eyes:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 220t, rotation: [0, 360, 0]}
+      horizon:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 220t, rotation: [0, -360, 0]}
+  cast:
+    length: 20t
+    loop: false
+    tracks:
+      night:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [0, 120, 0], position: [0, 0.5, 0]}
+        - {at: 20t, rotation: [0, 360, 0]}

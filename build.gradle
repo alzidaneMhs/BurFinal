@@ -10,15 +10,51 @@ repositories {
         name = 'papermc'
         url = 'https://repo.papermc.io/repository/maven-public/'
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'enginehub'
+                url = 'https://maven.enginehub.org/repo/'
+            }
+        }
+        filter {
+            includeGroupByRegex 'com\\.sk89q.*'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'placeholderapi'
+                url = 'https://repo.extendedclip.com/releases/'
+            }
+        }
+        filter {
+            includeGroup 'me.clip'
+        }
+    }
 }
 
 dependencies {
     compileOnly "io.papermc.paper:paper-api:${paperApiVersion}"
+    // Optional at runtime. Only the classes in the integration package may use them.
+    compileOnly files('libs/burcore-api-1.0.0.jar', 'libs/BurPath-1.0.0.jar', 'libs/BurEnchant-0.1.0.jar', 'libs/Akashic-0.1.0.jar')
+    compileOnly("me.clip:placeholderapi:${placeholderApiVersion}") { transitive = false }
+    compileOnly("com.sk89q.worldguard:worldguard-bukkit:${worldGuardVersion}") { transitive = false }
+    compileOnly("com.sk89q.worldguard:worldguard-core:${worldGuardVersion}") { transitive = false }
+    compileOnly('com.sk89q.worldedit:worldedit-core:7.3.9') { transitive = false }
+    compileOnly('com.sk89q.worldedit:worldedit-bukkit:7.3.9') { transitive = false }
 
     testImplementation platform("org.junit:junit-bom:${junitVersion}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation "io.papermc.paper:paper-api:${paperApiVersion}"
+    testImplementation "org.mockbukkit.mockbukkit:mockbukkit-v1.21:${mockBukkitVersion}"
+    // The tests run BurFinal together with the real JARs of the other plugins.
+    testImplementation files('libs/burcore-api-1.0.0.jar', 'libs/BurPath-1.0.0.jar', 'libs/BurEnchant-0.1.0.jar', 'libs/Akashic-0.1.0.jar')
+    testImplementation("me.clip:placeholderapi:${placeholderApiVersion}") { transitive = false }
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly "org.xerial:sqlite-jdbc:${sqliteVersion}"
+    // The version MockBukkit brings in does not support Java 25.
+    testImplementation "net.bytebuddy:byte-buddy:${byteBuddyVersion}"
 }
 
 // Minecraft 1.21.11 servers run on Java 21 or newer.
@@ -28,12 +64,37 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs.add('-Xlint:all,-processing,-classfile')
 }
 
+// The models of the bosses. It is also inside the plugin, which puts it into its folder, so that the owner always has the file that belongs to it.
+def resourcePack = tasks.register('resourcePack', Zip) {
+    description = 'Zips the resource pack and writes its SHA-1 next to it.'
+    group = 'build'
+    archiveFileName = 'BurFinal-ResourcePack.zip'
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    from 'resourcepack'
+    def hash = layout.buildDirectory.file('libs/BurFinal-ResourcePack.sha1')
+    outputs.file(hash)
+    doLast {
+        def bytes = java.security.MessageDigest.getInstance('SHA-1').digest(archiveFile.get().asFile.bytes)
+        hash.get().asFile.setText(HexFormat.of().formatHex(bytes) + '\n', 'UTF-8')
+    }
+}
+
 processResources {
     def properties = [version: project.version]
     inputs.properties(properties)
     filteringCharset = 'UTF-8'
     filesMatching('paper-plugin.yml') {
         expand(properties)
+    }
+    from resourcePack
+    // A plugin cannot ask its own JAR which files it has without opening it a second time.
+    doLast {
+        def folder = destinationDir.toPath().resolve('content')
+        def names = new ArrayList<String>()
+        folder.toFile().eachFileRecurse(groovy.io.FileType.FILES) {
+            names.add(folder.relativize(it.toPath()).toString().replace('\\', '/'))
+        }
+        destinationDir.toPath().resolve('content-index.txt').toFile().write(names.sort().join('\n') + '\n', 'UTF-8')
     }
 }
 
@@ -42,16 +103,61 @@ tasks.withType(AbstractArchiveTask).configureEach {
     reproducibleFileOrder = true
 }
 
+// What other plugins compile against. It contains only contracts, nothing of how BurFinal works.
+tasks.register('apiJar', Jar) {
+    description = 'Packs the public API for other plugins.'
+    group = 'build'
+    archiveBaseName = 'BurFinal-api'
+    archiveVersion = '1.0.0'
+    from(sourceSets.main.output) {
+        include 'io/github/azenenen/burfinal/api/**'
+    }
+}
+
+tasks.named('assemble') {
+    dependsOn 'apiJar', 'resourcePack'
+}
+
 test {
-    useJUnitPlatform()
+    useJUnitPlatform {
+        excludeTags 'benchmark'
+    }
     // The tests also look into the finished JAR, because Paper reads the datapack from there.
     def pluginJar = tasks.named('jar').flatMap { it.archiveFile }
+    inputs.dir('resourcepack').withPropertyName('resourcepack').withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir('libs').withPropertyName('libs').withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.file(pluginJar).withPropertyName('pluginJar').withPathSensitivity(PathSensitivity.NONE)
     jvmArgumentProviders.add({ ["-Dburfinal.jar=${pluginJar.get().asFile}".toString()] } as CommandLineArgumentProvider)
-    systemProperty 'junit.jupiter.execution.timeout.default', '30s'
-    timeout = Duration.ofMinutes(2)
+    // MockBukkit skips a test that reaches something it does not simulate. Count that as a failure.
+    afterTest { descriptor, result ->
+        if (result.resultType == TestResult.ResultType.SKIPPED) {
+            throw new GradleException("${descriptor.className}.${descriptor.name} was skipped")
+        }
+    }
+    maxParallelForks = Math.clamp(Runtime.runtime.availableProcessors().intdiv(2), 1, 8)
+    systemProperty 'junit.jupiter.execution.timeout.default', '120s'
+    timeout = Duration.ofMinutes(5)
     testLogging {
         events 'failed', 'skipped'
         exceptionFormat = 'full'
+    }
+}
+
+// Not a test: it only writes down how long BurFinal needs for a tick in the simulated server.
+tasks.register('benchmark', Test) {
+    description = 'Measures fights with many bosses and players, and writes build/benchmark.md.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'benchmark'
+    }
+    outputs.upToDateWhen { false }
+    // One after another, so that they do not slow each other down.
+    maxParallelForks = 1
+    timeout = Duration.ofMinutes(10)
+    def report = layout.buildDirectory.file('benchmark.md').get().asFile
+    doFirst {
+        report.delete()
     }
 }

@@ -1,0 +1,12 @@
+id: burfinal:obsidian_starfall_craters
+name: "Obsidian Starfall Craters"
+dimension: END
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Craters of fallen stars with rare metal."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:endwatch_spire, burfinal:voidwalker_shrine, burfinal:endstone_colosseum, burfinal:voidglass_citadel, burfinal:fallen_endship, burfinal:ender_dragon_reliquary, burfinal:dragonbone_graveyard, burfinal:shardkeeper_tower, burfinal:forgotten_portal_chamber, burfinal:enderman_sovereign_court, burfinal:nullstone_vault, burfinal:echoing_labyrinth_gate, burfinal:shattered_crown_palace, burfinal:the_last_pilgrim_camp, burfinal:astral_forge]

@@ -1,0 +1,130 @@
+{
+ "structures": [
+  {
+   "structure": "burfinal:ashen_watchfort",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:infernal_warcamp",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:piglin_emperors_court",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:crimson_bastion",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:warped_grove_sanctuary",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:soulfire_cathedral",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:bonefire_colosseum",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:wither_reliquary",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:ancient_blaze_foundry",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:magma_kings_forge",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:obsidian_chain_fortress",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:lavafall_citadel",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:infernal_observatory",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:nether_rail_terminus",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:lost_expedition_station",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:ghast_nest_complex",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:hoglin_hunting_grounds",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:basalt_titan_grave",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:fossilized_dragon_shrine",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:bloodroot_temple",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:cinder_crypt",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:ashen_library",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:soul_archive",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:ember_vault",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:magma_reservoir",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:furnace_cathedral",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:broken_portal_nexus",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:nether_prison_pits",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:crimson_throne_hall",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:the_first_flame_sanctum",
+   "weight": 20
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 20,
+  "separation": 9,
+  "salt": 229431389
+ }
+}

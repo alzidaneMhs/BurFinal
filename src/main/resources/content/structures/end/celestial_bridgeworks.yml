@@ -1,0 +1,14 @@
+id: burfinal:celestial_bridgeworks
+name: "Celestial Bridgeworks"
+dimension: END
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:astral_skyreach]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The bridge was finished. The other side was not."
+loot-profile: burfinal:astral_epic

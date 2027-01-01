@@ -1,0 +1,12 @@
+id: burfinal:underground_sea
+name: "Underground Sea"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A dark sea with beaches below the ground."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:deep_delver_station, burfinal:drowned_archive]

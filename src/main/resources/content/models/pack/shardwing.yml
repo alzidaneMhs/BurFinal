@@ -1,0 +1,305 @@
+# A moth of crystal. One sees it only because it glitters.
+# For players with the resource pack. Everybody else sees the item of each part. Made by tools/burgen/looks_*.py.
+id: burfinal:shardwing_pack
+resource-pack: {pack-id: burfinal:visuals, least-version: 2}
+tilts: true
+parts:
+  - id: body
+    item-model: burfinal:shardwing/body
+    position: [0, 0.533, 0]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:amethyst_block
+    without-pack:
+      position: [0, 0, 0]
+      scale: [0.6, 0.467, 1.467]
+  - id: head
+    parent: body
+    item-model: burfinal:shardwing/head
+    position: [0, 0, 0.6]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:amethyst_block
+    without-pack:
+      position: [0, -0.133, 0.52]
+      scale: [1.307, 0.667, 0.64]
+  - id: wing_left
+    parent: body
+    item-model: burfinal:shardwing/wing_left
+    position: [0.233, 0.067, 0]
+    rotation: [0, 0, 8]
+    scale: [1.28, 1.28, 1.28]
+    item: minecraft:purple_stained_glass
+    without-pack:
+      position: [0.9, 0.007, -0.133]
+      scale: [0.733, 0.067, 1.067]
+  - id: tip_left
+    parent: wing_left
+    item-model: burfinal:shardwing/tip_left
+    position: [1.267, 0, 0]
+    rotation: [0, 0, -14]
+    scale: [1.28, 1.28, 1.28]
+    item: minecraft:purple_stained_glass
+    without-pack:
+      position: [0.113, -0.003, -0.433]
+      scale: [0.307, 0.06, 1.133]
+  - id: wing_right
+    parent: body
+    item-model: burfinal:shardwing/wing_right
+    position: [-0.233, 0.067, 0]
+    rotation: [0, 0, -8]
+    scale: [1.28, 1.28, 1.28]
+    item: minecraft:purple_stained_glass
+    without-pack:
+      position: [-0.9, 0.007, -0.133]
+      scale: [0.733, 0.067, 1.067]
+  - id: tip_right
+    parent: wing_right
+    item-model: burfinal:shardwing/tip_right
+    position: [-1.267, 0, 0]
+    rotation: [0, 0, 14]
+    scale: [1.28, 1.28, 1.28]
+    item: minecraft:purple_stained_glass
+    without-pack:
+      position: [-0.113, -0.003, -0.433]
+      scale: [0.307, 0.06, 1.133]
+  - id: tail_1
+    parent: body
+    item-model: burfinal:shardwing/tail_1
+    position: [0, 0, -0.733]
+    scale: [1.067, 1.067, 1.067]
+    item: minecraft:amethyst_block
+    without-pack:
+      position: [0, -0.007, -0.213]
+      scale: [0.4, 0.333, 0.507]
+  - {id: tail_2, parent: tail_1, item-model: burfinal:shardwing/tail_2, position: [0, 0, -0.467], scale: [1.067, 1.067, 1.067]}
+  - id: glare
+    parent: body
+    item-model: burfinal:shardwing/glare
+    position: [0, 0, 0]
+    rotation: [14, 0, 0]
+    scale: [1.387, 1.387, 1.387]
+    states: [glare]
+    light: 15
+animations:
+  idle:
+    length: 16t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, position: [0, -0.133, 0]}
+        - {at: 4t, position: [0, 0, 0]}
+        - {at: 8t, position: [0, 0.133, 0]}
+        - {at: 12t, position: [0, 0, 0]}
+        - {at: 16t, position: [0, -0.133, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, 0, 38]}
+        - {at: 8t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -26.6]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, 0, -38]}
+        - {at: 8t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 26.6]}
+        - {at: 16t, rotation: [0, 0, 0]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, -19]}
+        - {at: 4t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 0, 22.8]}
+        - {at: 12t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [0, 0, -19]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, 19]}
+        - {at: 4t, rotation: [0, 0, 0]}
+        - {at: 8t, rotation: [0, 0, -22.8]}
+        - {at: 12t, rotation: [0, 0, 0]}
+        - {at: 16t, rotation: [0, 0, 19]}
+      tail_1:
+        - {at: 0t, rotation: [4, 0, 0]}
+        - {at: 8t, rotation: [-4, 0, 0]}
+        - {at: 16t, rotation: [4, 0, 0]}
+      tail_2:
+        - {at: 0t, rotation: [4, 0, 0]}
+        - {at: 8t, rotation: [-4, 0, 0]}
+        - {at: 16t, rotation: [4, 0, 0]}
+      glare:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 4t, rotation: [0, 11.25, 0]}
+        - {at: 8t, rotation: [0, 22.5, 0]}
+        - {at: 12t, rotation: [0, 33.75, 0]}
+        - {at: 16t, rotation: [0, 45, 0]}
+  walk:
+    length: 12t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, rotation: [12, 0, 0], position: [0, -0.133, 0]}
+        - {at: 3t, rotation: [12, 0, 0]}
+        - {at: 6t, rotation: [12, 0, 0], position: [0, 0.133, 0]}
+        - {at: 9t, rotation: [12, 0, 0]}
+        - {at: 12t, rotation: [12, 0, 0], position: [0, -0.133, 0]}
+      head:
+        - {at: 0t, rotation: [-10, 0, 0]}
+        - {at: 6t, rotation: [-8, 0, 0]}
+        - {at: 12t, rotation: [-10, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [0, 0, 38]}
+        - {at: 6t, rotation: [0, 0, 0]}
+        - {at: 9t, rotation: [0, 0, -38]}
+        - {at: 12t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [0, 0, -38]}
+        - {at: 6t, rotation: [0, 0, 0]}
+        - {at: 9t, rotation: [0, 0, 38]}
+        - {at: 12t, rotation: [0, 0, 0]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, -19]}
+        - {at: 3t, rotation: [0, 0, 0]}
+        - {at: 6t, rotation: [0, 0, 22.8]}
+        - {at: 9t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -19]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, 19]}
+        - {at: 3t, rotation: [0, 0, 0]}
+        - {at: 6t, rotation: [0, 0, -22.8]}
+        - {at: 9t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 19]}
+      tail_1:
+        - {at: 0t, rotation: [8, 0, 0]}
+        - {at: 6t, rotation: [-2, 0, 0]}
+        - {at: 12t, rotation: [8, 0, 0]}
+      tail_2:
+        - {at: 0t, rotation: [8, 0, 0]}
+        - {at: 6t, rotation: [-2, 0, 0]}
+        - {at: 12t, rotation: [8, 0, 0]}
+      glare:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [0, 11.25, 0]}
+        - {at: 6t, rotation: [0, 22.5, 0]}
+        - {at: 9t, rotation: [0, 33.75, 0]}
+        - {at: 12t, rotation: [0, 45, 0]}
+  cast:
+    length: 24t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [-28, 0, 0], position: [0, 0.2, -0.133]}
+        - {at: 24t, rotation: [-30, 0, 0], position: [0, 0.2, -0.133]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [18, 0, 0]}
+        - {at: 24t, rotation: [18, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 57]}
+        - {at: 24t, rotation: [0, 0, 60.8]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 0, -57]}
+        - {at: 24t, rotation: [0, 0, -60.8]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 15.2]}
+        - {at: 24t, rotation: [0, 0, 15.2]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [0, 0, -15.2]}
+        - {at: 24t, rotation: [0, 0, -15.2]}
+  attack:
+    length: 18t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [-28, 0, 0]}
+        - {at: 5t, rotation: [34, 0, 0], position: [0, -0.2, 0.267]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [16, 0, 0]}
+        - {at: 5t, rotation: [-20, 0, 0]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 57]}
+        - {at: 5t, rotation: [0, 0, -41.8]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, -57]}
+        - {at: 5t, rotation: [0, 0, 41.8]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, 15.2]}
+        - {at: 5t, rotation: [0, 0, -19]}
+        - {at: 18t, rotation: [0, 0, 0]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, -15.2]}
+        - {at: 5t, rotation: [0, 0, 19]}
+        - {at: 18t, rotation: [0, 0, 0]}
+  hurt:
+    length: 8t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [-10, 0, 12]}
+        - {at: 8t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 3t, rotation: [-14, 0, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+  phase-transition:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [20, 0, 0], position: [0, -0.267, 0]}
+        - {at: 24t, rotation: [-24, 0, 0], position: [0, 0.333, 0]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -53.2]}
+        - {at: 24t, rotation: [0, 0, 64.6]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 53.2]}
+        - {at: 24t, rotation: [0, 0, -64.6]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, -30.4]}
+        - {at: 24t, rotation: [0, 0, 19]}
+        - {at: 40t, rotation: [0, 0, 0]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [0, 0, 30.4]}
+        - {at: 24t, rotation: [0, 0, -19]}
+        - {at: 40t, rotation: [0, 0, 0]}
+  death:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [40, 60, 30], position: [0, -0.333, 0]}
+        - {at: 40t, rotation: [70, 140, 40], position: [0, -0.8, 0]}
+      wing_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 60.8]}
+        - {at: 40t, rotation: [0, 0, 72.2]}
+      wing_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 0, -60.8]}
+        - {at: 40t, rotation: [0, 0, -72.2]}
+      tip_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 38]}
+        - {at: 40t, rotation: [0, 0, 45.6]}
+      tip_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 20t, rotation: [0, 0, -38]}
+        - {at: 40t, rotation: [0, 0, -45.6]}

@@ -1,0 +1,9 @@
+id: burfinal:furnace_cathedral
+structure: burfinal:furnace_cathedral
+boss: burfinal:furnace_hierarch
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>Feed the furnace at the altar. Any hand will do."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#FFD24A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

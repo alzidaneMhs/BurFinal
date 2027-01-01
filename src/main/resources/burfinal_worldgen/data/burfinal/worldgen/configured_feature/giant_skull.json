@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:fossil",
+ "config": {
+  "fossil_structures": [
+   "burfinal:landmark/giant_skull_1",
+   "burfinal:landmark/giant_skull_2"
+  ],
+  "overlay_structures": [
+   "burfinal:landmark/nothing",
+   "burfinal:landmark/nothing"
+  ],
+  "fossil_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building"
+    }
+   ]
+  },
+  "overlay_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:block_rot",
+     "integrity": 0.55
+    },
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building_only"
+    }
+   ]
+  },
+  "max_empty_corners_allowed": 5
+ }
+}

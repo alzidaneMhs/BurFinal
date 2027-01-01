@@ -1,0 +1,14 @@
+id: burfinal:infernal_warcamp
+name: "Infernal Warcamp"
+dimension: NETHER
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:crimson_spirelands, burfinal:magma_ocean_shelves, burfinal:ashen_titan_fields, burfinal:withered_bone_wastes]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The drums stop when you arrive."
+loot-profile: burfinal:war_rare

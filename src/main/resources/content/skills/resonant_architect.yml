@@ -1,0 +1,151 @@
+# What The Resonant Architect can do.
+skills:
+  resonant_architect/tuning_fork:
+    name: Tuning Fork
+    description: Shoots at its target.
+    avoid: "It follows you, but slowly. Let it hit a wall or a pillar."
+    cooldown: 5s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 3
+        spread: 24
+        speed: 0.9
+        homing: 0.03
+        range: 36
+        particle: END_ROD
+        color: "#E79BFF"
+        on-hit:
+          - {type: DAMAGE, amount: 16, kind: [MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4}
+  resonant_architect/blueprint:
+    name: Blueprint
+    description: Locks its target in for a moment.
+    avoid: Break through or jump over it with help. It falls down by itself after a few seconds.
+    cooldown: 24s
+    cast: 22t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 5}
+    distance: "3-26"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate}
+    actions:
+      - {type: SET_BLOCK_WITH_REVERT, block: minecraft:amethyst_block, at: OUTLINE, height: 4, duration: 6s, most: 40}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4}
+  resonant_architect/harmony:
+    name: Harmony
+    description: "Four lines at once, in the shape of a cross."
+    avoid: Stand between the lines.
+    cooldown: 12s
+    cast: 32t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CROSS, radius: 18, width: 3}
+    distance: "0-18"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 25, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.6}
+      - {type: PARTICLE, particle: END_ROD, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4}
+  resonant_architect/octave:
+    name: Octave
+    description: Everything burns except for the ground right next to it.
+    avoid: "Go close to the boss, into the middle of the ring."
+    cooldown: 13s
+    cast: 36t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 14, inner-radius: 5}
+    distance: "0-14"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 28.5, kind: [MAGIC]}
+      - {type: PARTICLE, particle: END_ROD, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4}
+  resonant_architect/rearrange:
+    name: Rearrange
+    description: "Vanishes, appears behind its target and strikes."
+    avoid: Turn around and step back when it vanishes. The circle shows where it will hit.
+    cooldown: 11s
+    cast: 14t
+    recover: 18t
+    target: CURRENT_TARGET
+    distance: "4-24"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, outline: false}
+    actions:
+      - {type: PARTICLE, particle: END_ROD, at: BOSS, count: 12, spread: 0.3}
+      - {type: TELEPORT, to: BEHIND_TARGET, distance: 2.5}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 16t
+        duration: 4t
+        every: 20t
+        particle: END_ROD
+        color: "#E79BFF"
+        at: TARGETS
+        actions:
+          - {type: DAMAGE, amount: 22, kind: [MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4, delay: 16t}
+  resonant_architect/echo:
+    name: Echo
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 5}
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: VEX, count: "2-3", radius: 6, health: 14, damage: 6.5, most-alive: 6, lifetime: 90s, name: "<light_purple>Echo"}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 0.8}
+  resonant_architect/chord:
+    name: Chord
+    description: Marks the place of every fighter at once.
+    avoid: "Spread out before it comes, then leave your circle."
+    cooldown: 16s
+    cast: 20t
+    recover: 14t
+    target: ENCOUNTER_PARTICIPANTS
+    distance: "0-48"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 26t
+        duration: 4t
+        every: 20t
+        particle: END_ROD
+        color: "#E79BFF"
+        at: TARGETS
+        count: 16
+        actions:
+          - {type: DAMAGE, amount: 25, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.7}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4, delay: 26t}
+  resonant_architect/finale:
+    name: Finale
+    description: Gathers all of its power for one enormous strike.
+    avoid: "Go to the boss: right next to it is the only safe place."
+    cooldown: 50s
+    cast: 70t
+    recover: 60t
+    weight: 14
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 24, inner-radius: 5}
+    distance: "0-32"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, fill: true, title: "<#E79BFF>Da capo."}
+    actions:
+      - {type: DAMAGE, amount: 38, kind: [MAGIC], at-edge: 0.5}
+      - {type: KNOCKBACK, strength: 1.6, lift: 0.7}
+      - {type: PARTICLE, particle: END_ROD, at: AREA, count: 4, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4, pitch: 0.6}

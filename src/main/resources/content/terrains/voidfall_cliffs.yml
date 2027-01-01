@@ -1,0 +1,12 @@
+id: burfinal:voidfall_cliffs
+name: "Voidfall Cliffs"
+dimension: END
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Vertical walls that end in the void."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:endwatch_spire, burfinal:voidwalker_shrine, burfinal:astral_observatory, burfinal:shattered_end_cathedral, burfinal:voidglass_citadel, burfinal:starless_library, burfinal:ender_dragon_reliquary, burfinal:voidfall_monastery, burfinal:floating_end_bastion, burfinal:forgotten_portal_chamber, burfinal:celestial_prison, burfinal:void_observatory, burfinal:the_last_pilgrim_camp, burfinal:the_outer_dark_citadel]

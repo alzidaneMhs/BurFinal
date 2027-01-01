@@ -1,0 +1,12 @@
+id: burfinal:cloudsea_plateaus
+name: "Cloudsea Plateaus"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "High plateaus above a sea of pale fog."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ancient_observatory, burfinal:mountain_monastery, burfinal:skybridge_bastion, burfinal:cloudpiercer_tower, burfinal:aerial_trading_post, burfinal:fallen_hero_memorial, burfinal:lost_kings_palace]

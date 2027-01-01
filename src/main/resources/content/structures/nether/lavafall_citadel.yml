@@ -1,0 +1,14 @@
+id: burfinal:lavafall_citadel
+name: "Lavafall Citadel"
+dimension: NETHER
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:infernal_crown_caldera, burfinal:magma_ocean_shelves, burfinal:blackglass_inferno_peaks]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The curtains are liquid."
+loot-profile: burfinal:war_epic

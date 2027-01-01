@@ -1,0 +1,14 @@
+id: burfinal:broken_portal_nexus
+name: "Broken Portal Nexus"
+dimension: NETHER
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:ashen_titan_fields, burfinal:withered_bone_wastes, burfinal:infernal_crown_caldera, burfinal:magma_ocean_shelves, burfinal:soulfire_chasm, burfinal:blackglass_inferno_peaks, burfinal:crimson_spirelands, burfinal:warped_sky_bridges]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Seven doors. None of them leads home."
+loot-profile: burfinal:treasure_uncommon

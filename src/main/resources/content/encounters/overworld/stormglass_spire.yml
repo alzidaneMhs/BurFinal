@@ -1,0 +1,9 @@
+id: burfinal:stormglass_spire
+structure: burfinal:stormglass_spire
+boss: burfinal:crown_of_the_tempest
+trigger: BOSS_SUMMON
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>Two rods on the altar wait for storm cores.", item: {id: storm_core, amount: 2, consumed: true}}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#F2E94E>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

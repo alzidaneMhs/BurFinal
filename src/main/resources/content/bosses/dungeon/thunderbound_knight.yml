@@ -1,0 +1,53 @@
+# Thunderbound Knight, sworn to the Storm
+id: burfinal:thunderbound_knight
+name: Thunderbound Knight
+display-name: "<#F2E94E><bold>Thunderbound Knight"
+title: Sworn to the Storm
+category: DUNGEON_BOSS
+entity:
+  type: ZOMBIFIED_PIGLIN
+  scale: 1.7
+  width: 1
+  height: 3.3
+  equipment: {head: "iron_helmet*", chest: "iron_chestplate*", legs: "iron_leggings*", feet: "iron_boots*", main-hand: "mace*", off-hand: shield}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {LIGHTNING: 1}
+  factors: {akashic:stormcaller: 0.8, burpath:stone: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:thunderbound_knight_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills:
+  - thunderbound_knight/thunderclap
+  - thunderbound_knight/lightning_charge
+  - thunderbound_knight/call_the_storm
+  - thunderbound_knight/oath
+  - thunderbound_knight/hammerfall
+  - thunderbound_knight/forked_lightning
+phases:
+  - id: bound
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [thunderbound_knight/thunderclap, thunderbound_knight/lightning_charge, thunderbound_knight/call_the_storm, thunderbound_knight/oath]
+  - id: unleashed
+    trigger: {type: HEALTH_PERCENT, value: 50}
+    transition: 2s
+    skills:
+      - thunderbound_knight/thunderclap
+      - thunderbound_knight/lightning_charge
+      - thunderbound_knight/call_the_storm
+      - thunderbound_knight/oath
+      - thunderbound_knight/hammerfall
+      - thunderbound_knight/forked_lightning
+    modifiers: {speed-multiplier: 1.2, cooldown-multiplier: 0.75}
+    actions:
+      - {type: MESSAGE, text: "<#F2E94E><i>Then let the sky decide!"}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: YELLOW, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:thunderbound_knight}
+limit: 5
+messages:
+  appears: "<gray>The armor on the wall raises its hammer."
+  defeated: "<gray>His helmet is empty. A last spark jumps from it to the iron door."

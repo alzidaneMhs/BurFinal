@@ -1,0 +1,107 @@
+# The chests of common structures. One profile per theme.
+# mode: PER_PLAYER (everybody finds their own loot), PER_PARTY or SHARED (first come, first served).
+# reset.mode: INSTANCE (every structure has its own time), GLOBAL_PROFILE (all structures of a profile together) or DAILY_WINDOW (daily at 'time').
+# enchantment-books: which chance of loot.enchantment-books in config.yml counts for a book of BurEnchant. Leave it out for none.
+profiles:
+  burfinal:ruin_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:ruin, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:war_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:war, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:camp_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:camp, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:faith_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:faith, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:lore_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:lore, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:treasure_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:treasure, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:mine_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:mine, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:nature_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:nature, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:sea_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:sea, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:void_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:void, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:fire_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:fire, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:echo_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:echo, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:frost_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:frost, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:storm_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:storm, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:spore_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:spore, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:crystal_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:crystal, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}
+  burfinal:astral_common:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:astral, rolls: 2-4}, {table: burfinal:tier_common, rolls: 1-2}]
+    enchantment-books: COMMON
+    experience: 3-8
+    reset: {enabled: true, mode: INSTANCE, interval: 6h}

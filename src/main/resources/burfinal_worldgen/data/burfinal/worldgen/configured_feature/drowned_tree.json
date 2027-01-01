@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:fossil",
+ "config": {
+  "fossil_structures": [
+   "burfinal:landmark/drowned_tree_1",
+   "burfinal:landmark/drowned_tree_2",
+   "burfinal:landmark/drowned_tree_3"
+  ],
+  "overlay_structures": [
+   "burfinal:landmark/nothing",
+   "burfinal:landmark/nothing",
+   "burfinal:landmark/nothing"
+  ],
+  "fossil_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building"
+    }
+   ]
+  },
+  "overlay_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:block_rot",
+     "integrity": 0.55
+    },
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building_only"
+    }
+   ]
+  },
+  "max_empty_corners_allowed": 5
+ }
+}

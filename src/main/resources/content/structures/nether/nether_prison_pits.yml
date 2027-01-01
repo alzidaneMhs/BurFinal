@@ -1,0 +1,14 @@
+id: burfinal:nether_prison_pits
+name: "Nether Prison Pits"
+dimension: NETHER
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:soulfire_chasm, burfinal:ashen_titan_fields, burfinal:withered_bone_wastes, burfinal:magma_ocean_shelves]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The locks are on the inside."
+loot-profile: burfinal:war_rare

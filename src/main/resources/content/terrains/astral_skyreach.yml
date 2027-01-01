@@ -1,0 +1,23 @@
+id: burfinal:astral_skyreach
+name: "The Astral Skyreach"
+dimension: END
+signature: true
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Floating islands with glowing trees and ruins of an old empire."
+  sound: minecraft:ui.toast.challenge_complete
+# Given once, for the first visit.
+first-visit-experience: 120
+# Dangers of this place. Every one of them warns first and can be avoided.
+hazards:
+    - id: thin_air
+      # A warning before the drop: whoever falls off an island lands softly once in a while.
+      when: {falling: 12}
+      grace: 0s
+      every: 90s
+      warning: "<light_purple>The stars catch you.</light_purple> <gray>Not every time."
+      effects: [{effect: minecraft:slow_falling, level: 1, duration: 10s}]
+      particle: minecraft:end_rod
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:astral_archive, burfinal:celestial_bridgeworks, burfinal:starfall_sanctuary, burfinal:skygrave_citadel]

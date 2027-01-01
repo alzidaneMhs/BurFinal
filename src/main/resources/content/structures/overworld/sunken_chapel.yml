@@ -1,0 +1,14 @@
+id: burfinal:sunken_chapel
+name: "Sunken Chapel"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:blackwater_marshlands, burfinal:scarlet_tide, burfinal:shattered_coral_shelf]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The bell still moves with the current."
+loot-profile: burfinal:faith_rare

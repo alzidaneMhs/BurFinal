@@ -1,0 +1,46 @@
+# Abyssal Archivist, reader of Wet Pages
+id: burfinal:abyssal_archivist
+name: Abyssal Archivist
+display-name: "<#2F9FD6><bold>Abyssal Archivist"
+title: Reader of Wet Pages
+category: DUNGEON_BOSS
+entity: {type: EVOKER, scale: 1.6, width: 1, height: 3.1}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {FIRE: 0.5, LIGHTNING: -0.3}
+  factors: {burpath:storm: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:abyssal_archivist_pack}
+ai: {profile: CASTER, movement: FLYING, hover-height: 1, preferred-range: "6-14"}
+skills:
+  - abyssal_archivist/ink
+  - abyssal_archivist/blot_out
+  - abyssal_archivist/shelves
+  - abyssal_archivist/loose_pages
+  - abyssal_archivist/footnotes
+  - abyssal_archivist/index
+phases:
+  - id: reading
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [abyssal_archivist/ink, abyssal_archivist/blot_out, abyssal_archivist/shelves, abyssal_archivist/loose_pages]
+  - id: overdue
+    trigger: {type: HEALTH_PERCENT, value: 50}
+    transition: 2s
+    skills:
+      - abyssal_archivist/ink
+      - abyssal_archivist/blot_out
+      - abyssal_archivist/shelves
+      - abyssal_archivist/loose_pages
+      - abyssal_archivist/footnotes
+      - abyssal_archivist/index
+    modifiers: {cooldown-multiplier: 0.7}
+    actions:
+      - {type: MESSAGE, text: "<#2F9FD6><i>That book was due back four hundred years ago."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: BLUE, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:abyssal_archivist}
+limit: 5
+messages: {appears: "<gray>Somebody turns a page behind you.", defeated: "<gray>The Archivist files himself under 'E', for 'ended'."}

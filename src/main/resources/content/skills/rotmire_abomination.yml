@@ -1,0 +1,140 @@
+# What Rotmire Abomination can do.
+skills:
+  rotmire_abomination/heavy_hands:
+    name: Heavy Hands
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 7}
+    distance: "0-8"
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 18.5, kind: [MAGIC], at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1, lift: 0.45}
+      - {type: PARTICLE, particle: WARPED_SPORE, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 1.4}
+  rotmire_abomination/rotmire:
+    name: Rotmire
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 4
+        arm: 24t
+        duration: 240t
+        every: 20t
+        particle: WARPED_SPORE
+        color: "#A05BD6"
+        at: RANDOM
+        count: 4
+        actions:
+          - {type: DAMAGE, amount: 5, kind: [MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:poison, duration: 2s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 1.4}
+  rotmire_abomination/bile:
+    name: Bile
+    description: Shoots at its target.
+    avoid: Strafe or hide behind something solid.
+    cooldown: 5s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 3
+        spread: 24
+        speed: 0.9
+        homing: 0
+        range: 36
+        particle: WARPED_SPORE
+        color: "#A05BD6"
+        on-hit:
+          - {type: DAMAGE, amount: 13, kind: [MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:poison, duration: 3s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 1.4}
+  rotmire_abomination/pilgrims:
+    name: Pilgrims
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 7}
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, outline: false}
+    actions:
+      - type: SUMMON_ENTITY
+        entity: ZOMBIE
+        count: "3-4"
+        radius: 6
+        health: 18
+        damage: 4
+        most-alive: 8
+        lifetime: 90s
+        name: "<dark_green>Lost Pilgrim"
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 0.8}
+  rotmire_abomination/join_us:
+    name: Join Us
+    description: Draws everybody close and strikes right afterwards.
+    avoid: Run away from the middle as soon as you have been pulled. There is a second to do it.
+    cooldown: 18s
+    cast: 24t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 13}
+    distance: "0-13"
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up}
+    actions:
+      - {type: KNOCKBACK, pull: true, strength: 2.2, lift: 0.35}
+      - {type: PARTICLE, particle: WARPED_SPORE, at: AREA, count: 1, spread: 0.3}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 5
+        arm: 24t
+        duration: 4t
+        every: 20t
+        particle: WARPED_SPORE
+        color: "#A05BD6"
+        at: BOSS
+        actions:
+          - {type: DAMAGE, amount: 22, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 1.2, lift: 0.5}
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 1.4, delay: 24t}
+  rotmire_abomination/burst_boils:
+    name: Burst Boils
+    description: The ground breaks open again and again around the place where its target was.
+    avoid: Leave the area. Each small circle shows a moment before where it will hit.
+    cooldown: 8s
+    cast: 24t
+    recover: 10t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "0-28"
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, fill: true}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2
+        arm: 18t
+        duration: 4t
+        every: 14t
+        particle: WARPED_SPORE
+        color: "#A05BD6"
+        at: RANDOM
+        times: 6
+        actions:
+          - {type: DAMAGE, amount: 17, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 1.4}

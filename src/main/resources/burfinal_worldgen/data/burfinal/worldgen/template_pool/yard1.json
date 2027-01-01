@@ -1,0 +1,21 @@
+{
+ "fallback": "minecraft:empty",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "burfinal:yard1",
+    "projection": "rigid",
+    "processors": {
+     "processors": [
+      {
+       "processor_type": "minecraft:protected_blocks",
+       "value": "#burfinal:outside"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

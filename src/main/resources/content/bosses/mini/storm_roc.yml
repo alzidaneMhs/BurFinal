@@ -1,0 +1,35 @@
+# Storm Roc, rider of the Upper Winds
+id: burfinal:storm_roc
+name: Storm Roc
+display-name: "<#F2E94E><bold>Storm Roc"
+title: Rider of the Upper Winds
+category: MINI_BOSS
+entity: {type: PHANTOM, scale: 1, width: 2.5, height: 1.4, size: 12}
+attributes: {max-health: 760, attack-damage: 10.5, armor: 4, knockback-resistance: 0.6}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 114, max-per-second: 285}
+  resistances: {LIGHTNING: 1}
+  factors: {burpath:stone: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:storm_roc_pack}
+ai: {profile: FLYER, hover-height: 8}
+skills: [storm_roc/thunder_feathers, storm_roc/dive, storm_roc/static, storm_roc/wingbeat, storm_roc/eye_of_the_storm]
+phases:
+  - {id: circling, trigger: {type: HEALTH_PERCENT, value: 100}, skills: [storm_roc/thunder_feathers, storm_roc/dive, storm_roc/static]}
+  - id: storming
+    trigger: {type: HEALTH_PERCENT, value: 45}
+    transition: 2s
+    skills: [storm_roc/thunder_feathers, storm_roc/dive, storm_roc/static, storm_roc/wingbeat, storm_roc/eye_of_the_storm]
+    modifiers: {cooldown-multiplier: 0.7}
+    ai: {profile: FLYER, hover-height: 4, speed: 1.3}
+    actions:
+      - {type: MESSAGE, text: "<#F2E94E>The clouds come down to where the Roc is."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: YELLOW, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:storm_roc}
+limit: 5
+messages:
+  appears: "<gray>The beacon is lit. Something up there has seen it."
+  defeated: "<gray>The Roc falls through its own thunder and is gone before it hits the ground."

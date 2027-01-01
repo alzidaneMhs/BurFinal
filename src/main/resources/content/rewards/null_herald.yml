@@ -1,0 +1,11 @@
+# What everybody gets who has helped to defeat Null Herald.
+id: burfinal:null_herald
+guaranteed:
+  - {experience: "120-200"}
+  - {item: minecraft:diamond, amount: "1-2"}
+  - {item: minecraft:crying_obsidian, amount: "4-10"}
+  - {item: burfinal:rift_shard}
+bonus-rolls: "1-2"
+bonus:
+  - {item: minecraft:golden_apple, weight: 10}
+  - {item: minecraft:book, enchant-level: 22, weight: 8}

@@ -1,0 +1,24 @@
+id: burfinal:glassfrost_summit
+name: "Glassfrost Summit"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Ice glazed peaks for climbers."
+# Given once, for the first visit.
+first-visit-experience: 30
+# Dangers of this place. Every one of them warns first and can be avoided.
+hazards:
+    - id: blizzard
+      # Leather armor, a fire nearby or a roof help.
+      when: {sky: true, dimension-weather: STORM}
+      grace: 30s
+      every: 5s
+      warning: "<aqua>The blizzard bites.</aqua> <gray>Wear leather, light a fire or get under a roof."
+      freeze: 100
+      effects: [{effect: minecraft:slowness, level: 1, duration: 6s}]
+      protection: {armor: [LEATHER_HELMET, LEATHER_CHESTPLATE, LEATHER_LEGGINGS, LEATHER_BOOTS], near: [CAMPFIRE, SOUL_CAMPFIRE, FIRE, LAVA], near-distance: 5}
+      particle: minecraft:snowflake
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ancient_observatory, burfinal:mountain_monastery, burfinal:wyvern_roost, burfinal:frozen_expedition_camp, burfinal:glacierheart_vault]

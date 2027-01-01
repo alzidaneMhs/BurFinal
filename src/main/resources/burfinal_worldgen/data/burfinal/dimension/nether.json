@@ -1,0 +1,252 @@
+{
+ "type": "burfinal:nether",
+ "generator": {
+  "type": "minecraft:noise",
+  "settings": "burfinal:nether",
+  "biome_source": {
+   "type": "minecraft:multi_noise",
+   "biomes": [
+    {
+     "biome": "burfinal:magma_ocean_shelves",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.0023
+      ],
+      "humidity": [
+       -2.0,
+       -0.2026
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:ashen_titan_fields",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.0023
+      ],
+      "humidity": [
+       -0.2026,
+       -0.0195
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:withered_bone_wastes",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.0023
+      ],
+      "humidity": [
+       -0.0195,
+       0.1601
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:infernal_crown_caldera",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -2.0,
+       -0.0023
+      ],
+      "humidity": [
+       0.1601,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:warped_sky_bridges",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       2.0
+      ],
+      "humidity": [
+       -2.0,
+       -0.2017
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:crimson_spirelands",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       2.0
+      ],
+      "humidity": [
+       -0.2017,
+       -0.0023
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:soulfire_chasm",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       2.0
+      ],
+      "humidity": [
+       -0.0023,
+       0.1995
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    },
+    {
+     "biome": "burfinal:blackglass_inferno_peaks",
+     "parameters": {
+      "offset": 0.0,
+      "temperature": [
+       -0.0023,
+       2.0
+      ],
+      "humidity": [
+       0.1995,
+       2.0
+      ],
+      "continentalness": [
+       -2.0,
+       2.0
+      ],
+      "erosion": [
+       -2.0,
+       2.0
+      ],
+      "weirdness": [
+       -2.0,
+       2.0
+      ],
+      "depth": [
+       -2.0,
+       2.0
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

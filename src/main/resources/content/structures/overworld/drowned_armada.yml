@@ -1,0 +1,14 @@
+id: burfinal:drowned_armada
+name: "Drowned Armada"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:scarlet_tide]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Eleven ships left the harbor. Eleven are here."
+loot-profile: burfinal:sea_epic

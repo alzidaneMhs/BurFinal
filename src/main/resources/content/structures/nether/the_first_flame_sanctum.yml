@@ -1,0 +1,14 @@
+id: burfinal:the_first_flame_sanctum
+name: "The First Flame Sanctum"
+dimension: NETHER
+rarity: MYTHIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 20
+  biomes: [burfinal:infernal_crown_caldera]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Before there was fire, there was the will to burn."
+loot-profile: burfinal:treasure_mythic

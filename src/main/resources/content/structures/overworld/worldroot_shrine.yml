@@ -1,0 +1,14 @@
+id: burfinal:worldroot_shrine
+name: "Worldroot Shrine"
+dimension: OVERWORLD
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:elderwild_reach]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Do not pull at it. It is attached to everything."
+loot-profile: burfinal:nature_uncommon

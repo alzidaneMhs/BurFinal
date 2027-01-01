@@ -1,0 +1,107 @@
+# The chests of epic structures. One profile per theme.
+# mode: PER_PLAYER (everybody finds their own loot), PER_PARTY or SHARED (first come, first served).
+# reset.mode: INSTANCE (every structure has its own time), GLOBAL_PROFILE (all structures of a profile together) or DAILY_WINDOW (daily at 'time').
+# enchantment-books: which chance of loot.enchantment-books in config.yml counts for a book of BurEnchant. Leave it out for none.
+profiles:
+  burfinal:ruin_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:ruin, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:war_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:war, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:camp_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:camp, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:faith_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:faith, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:lore_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:lore, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:treasure_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:treasure, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:mine_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:mine, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:nature_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:nature, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:sea_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:sea, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:void_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:void, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:fire_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:fire, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:echo_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:echo, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:frost_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:frost, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:storm_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:storm, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:spore_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:spore, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:crystal_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:crystal, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}
+  burfinal:astral_epic:
+    mode: PER_PLAYER
+    tables: [{table: burfinal:astral, rolls: 4-6}, {table: burfinal:tier_epic, rolls: 2-4}]
+    enchantment-books: EPIC
+    experience: 22-40
+    reset: {enabled: true, mode: INSTANCE, interval: 24h}

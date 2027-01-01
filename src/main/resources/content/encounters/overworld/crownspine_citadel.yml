@@ -1,0 +1,10 @@
+id: burfinal:crownspine_citadel
+structure: burfinal:crownspine_citadel
+boss: burfinal:crownspine_guardian
+trigger: STRUCTURE_INTERACTION
+delay: 5s
+stages:
+  - {type: TOUCH, marker: seal, text: "<gray>Three seals hold the oath of the mountain. Touch all of them.", keep: true}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#D85A4A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

@@ -1,0 +1,9 @@
+id: burfinal:ender_dragon_reliquary
+structure: burfinal:ender_dragon_reliquary
+boss: burfinal:relic_guardian
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>The relics of dead dragons. Touch the altar only if you mean it."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#FFD24A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

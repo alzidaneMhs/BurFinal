@@ -1,0 +1,12 @@
+# lockout: how long somebody who has finished it gets no rewards here again. 0s for no limit.
+id: burfinal:crystalheart_sanctum
+name: Crystalheart Sanctum
+structure: burfinal:crystalheart_sanctum
+encounter: burfinal:crystalheart_sanctum
+entry:
+  marker: entrance
+  radius: 10
+  title: "<#FFD24A>Crystalheart Sanctum"
+  subtitle: "<gray>The cave has a pulse."
+  sound: minecraft:block.amethyst_block.resonate
+lockout: 0s

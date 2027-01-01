@@ -1,0 +1,14 @@
+id: burfinal:bandit_hideout
+name: "Bandit Hideout"
+dimension: OVERWORLD
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:redstone_badlands, burfinal:windcarved_needles, burfinal:golden_prairie_waves, burfinal:thornveil_jungle, burfinal:blackwater_marshlands, burfinal:thunderhead_highlands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Somebody sharpened every one of these stakes by hand."
+loot-profile: burfinal:war_common

@@ -1,0 +1,38 @@
+{
+ "type": "minecraft:fossil",
+ "config": {
+  "fossil_structures": [
+   "burfinal:landmark/red_spire_1",
+   "burfinal:landmark/red_spire_2",
+   "burfinal:landmark/red_spire_3",
+   "burfinal:landmark/red_spire_4"
+  ],
+  "overlay_structures": [
+   "burfinal:landmark/red_spire_1_veins",
+   "burfinal:landmark/red_spire_2_veins",
+   "burfinal:landmark/red_spire_3_veins",
+   "burfinal:landmark/red_spire_4_veins"
+  ],
+  "fossil_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building"
+    }
+   ]
+  },
+  "overlay_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:block_rot",
+     "integrity": 0.55
+    },
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building_only"
+    }
+   ]
+  },
+  "max_empty_corners_allowed": 5
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "structures": [
+  {
+   "structure": "burfinal:abandoned_watchtower",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:rangers_outpost",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:ruined_caravan_camp",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:bandit_hideout",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:mossbound_shrine",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:forgotten_chapel",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:sunken_chapel",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:ancient_observatory",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:starfall_observatory",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:mountain_monastery",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:cliffside_fortress",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:crownspine_citadel",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:skybridge_bastion",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:floating_keep",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:sky_temple",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:cloudpiercer_tower",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:hanging_garden_sanctuary",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:broken_airship_wreck",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:aerial_trading_post",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:windcaller_altar",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:giants_stair_hall",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:titan_burial_ground",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:colossal_skeleton_site",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:dragons_rest",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:wyvern_roost",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:crystal_quarry",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:worldtree_hollow",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:mycelium_research_lab",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:fungal_cathedral",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:overgrown_palace",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:thornveil_labyrinth",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:ancient_battlefield",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:fallen_hero_memorial",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:royal_ruins",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:lost_kings_palace",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:sunken_city",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:drowned_archive",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:leviathan_lighthouse",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:coastal_smuggler_den",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:tidebound_temple",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:desert_glass_pyramid",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:buried_sandstone_city",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:canyon_colossus_gate",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:frozen_expedition_camp",
+   "weight": 400
+  },
+  {
+   "structure": "burfinal:glacierheart_vault",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:rift_obelisk",
+   "weight": 392
+  },
+  {
+   "structure": "burfinal:null_temple",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:shattered_watchers_tower",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:void_gate_ruins",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:sunken_forge",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:solar_crucible",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:ember_crown_fortress",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:caldera_sanctum",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:echo_monastery",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:sculkbound_city",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:silent_bell_sanctum",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:buried_echo_vault",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:frostbound_cathedral",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:glacial_prison",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:frozen_skywatch",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:winter_kings_tomb",
+   "weight": 60
+  },
+  {
+   "structure": "burfinal:drowned_armada",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:scarlet_observatory",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:sunken_palace",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:broken_tide_citadel",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:redwater_catacombs",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:the_drowned_dominion",
+   "weight": 12
+  },
+  {
+   "structure": "burfinal:worldroot_shrine",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:elderwood_observatory",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:overgrown_royal_court",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:verdant_reliquary",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:stormglass_spire",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:thunder_bastion",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:skybreaker_monastery",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:tempest_beacon",
+   "weight": 180
+  },
+  {
+   "structure": "burfinal:spore_cathedral",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:mycelium_research_station",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:rotting_pilgrim_city",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:fungus_kings_court",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:resonance_observatory",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:prism_bastion",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:shardheart_vault",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:crystal_choir_temple",
+   "weight": 180
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 23,
+  "separation": 9,
+  "salt": 1740514896
+ }
+}

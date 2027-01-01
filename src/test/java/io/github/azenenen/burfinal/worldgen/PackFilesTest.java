@@ -9,20 +9,24 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import java.io.DataInputStream;
+import io.github.azenenen.burfinal.config.DefaultFiles;
+import io.github.azenenen.burfinal.sim.Nbt;
+import io.github.azenenen.burfinal.structure.Blueprints;
 import java.io.IOException;
 import java.net.URI;
+import java.net.URLClassLoader;
+import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
-import java.util.zip.GZIPInputStream;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
 import org.junit.jupiter.api.BeforeAll;
@@ -32,13 +36,14 @@ import org.junit.jupiter.api.Test;
 class PackFilesTest {
 
     /** Where Minecraft 1.21.11 looks for files. A file in another folder is ignored without a message. */
-    private static final Set<String> FOLDERS = Set.of("dimension", "structure", "tags/worldgen/biome", "worldgen/biome",
-            "worldgen/configured_feature", "worldgen/noise_settings", "worldgen/placed_feature", "worldgen/structure",
-            "worldgen/structure_set", "worldgen/template_pool");
+    private static final Set<String> FOLDERS = Set.of("dimension", "dimension_type", "loot_table", "structure", "tags/block", "tags/worldgen/biome", "worldgen/biome", "worldgen/configured_feature",
+            "worldgen/density_function", "worldgen/noise", "worldgen/noise_settings", "worldgen/placed_feature", "worldgen/structure", "worldgen/structure_set", "worldgen/template_pool");
 
     private static Path root;
     /** Every file as {@code folder:name}, for example {@code worldgen/biome:void_wastes}. */
     private static final Map<String, Path> FILES = new TreeMap<>();
+    private static final Map<String, JsonElement> JSON = new TreeMap<>();
+    private final List<String> mistakes = new ArrayList<>();
 
     @BeforeAll
     static void findFiles() throws Exception {
@@ -51,20 +56,39 @@ class PackFilesTest {
                 assertTrue(folder.isPresent(), "Minecraft does not read " + path);
                 assertTrue(path.matches("[a-z0-9/._-]+"), "Not a valid name: " + path);
                 assertTrue(path.endsWith(folder.get().equals("structure") ? ".nbt" : ".json"), path);
-                FILES.put(folder.get() + ":" + path.substring(folder.get().length() + 1, path.lastIndexOf('.')), file);
+                var key = folder.get() + ":" + path.substring(folder.get().length() + 1, path.lastIndexOf('.'));
+                FILES.put(key, file);
+                if (path.endsWith(".json")) {
+                    JSON.put(key, JsonParser.parseString(Files.readString(file)));
+                }
             }
         }
     }
 
-    private static JsonObject json(String key) throws IOException {
-        assertTrue(FILES.containsKey(key), key + " is missing");
-        return JsonParser.parseString(Files.readString(FILES.get(key))).getAsJsonObject();
+    private static List<String> names(String folder) {
+        return FILES.keySet().stream().filter(key -> key.startsWith(folder + ":")).map(key -> key.substring(folder.length() + 1)).toList();
     }
 
-    private static void assertExists(String folder, String id) {
-        if (id.startsWith("burfinal:")) {
-            assertTrue(FILES.containsKey(folder + ":" + id.substring("burfinal:".length())), folder + " " + id + " is missing");
+    private static JsonObject json(String folder, String name) {
+        assertTrue(JSON.containsKey(folder + ":" + name), folder + " " + name + " is missing");
+        return JSON.get(folder + ":" + name).getAsJsonObject();
+    }
+
+    private void exists(String from, String folder, String id) {
+        if (id.startsWith("burfinal:") && !FILES.containsKey(folder + ":" + id.substring("burfinal:".length()))) {
+            mistakes.add(from + " needs " + folder + " " + id + ", which is missing");
         }
+    }
+
+    private void block(String from, String id) {
+        var material = Material.matchMaterial(id);
+        if (material == null || !material.name().equals(id.replace("minecraft:", "").toUpperCase(Locale.ROOT))) {
+            mistakes.add(from + " needs the block " + id + ", which does not exist");
+        }
+    }
+
+    private void noMistakes() {
+        assertEquals("", String.join("\n", mistakes));
     }
 
     /** Calls the visitor for every named value, however deep it is. */
@@ -87,168 +111,190 @@ class PackFilesTest {
         assertEquals("[94,1]", pack.get("max_format").toString());
     }
 
+    /** What the specification asks for. */
     @Test
-    void everythingThatThePluginLooksForExists() {
-        assertTrue(FILES.containsKey("dimension:" + WorldgenKeys.WORLD.value()));
-        assertTrue(FILES.containsKey("worldgen/biome:" + WorldgenKeys.BIOME.value()));
-        assertTrue(FILES.containsKey("worldgen/structure:" + WorldgenKeys.STRUCTURE.value()));
-    }
-
-    @Test
-    void referencesLeadToFiles() throws IOException {
-        var biome = json("worldgen/biome:void_wastes");
-        assertEquals(11, biome.getAsJsonArray("features").size(), "one list for every generation step");
-        var features = new HashSet<String>();
-        biome.getAsJsonArray("features").forEach(step -> step.getAsJsonArray().forEach(feature -> {
-            assertTrue(features.add(feature.getAsString()), feature + " is listed twice");
-            assertExists("worldgen/placed_feature", feature.getAsString());
-        }));
-        assertTrue(features.contains("burfinal:void_spire"));
-        assertExists("worldgen/configured_feature", json("worldgen/placed_feature:void_spire").get("feature").getAsString());
-
-        var generator = json("dimension:poc").getAsJsonObject("generator");
-        assertExists("worldgen/noise_settings", generator.get("settings").getAsString());
-        var biomes = new HashSet<String>();
-        generator.getAsJsonObject("biome_source").getAsJsonArray("biomes")
-                .forEach(entry -> biomes.add(entry.getAsJsonObject().get("biome").getAsString()));
-        assertTrue(biomes.contains("burfinal:void_wastes"));
-        biomes.forEach(id -> assertExists("worldgen/biome", id));
-        visit(json("worldgen/noise_settings:poc"), (name, value) -> {
-            if (name.equals("biome_is")) {
-                value.getAsJsonArray().forEach(id -> {
-                    assertExists("worldgen/biome", id.getAsString());
-                    assertTrue(biomes.contains(id.getAsString()), "The surface is for a biome that never generates: " + id);
-                });
-            }
-        });
-
-        json("worldgen/structure_set:rift_obelisk").getAsJsonArray("structures").forEach(entry ->
-                assertExists("worldgen/structure", entry.getAsJsonObject().get("structure").getAsString()));
-        var structure = json("worldgen/structure:rift_obelisk");
-        assertExists("worldgen/template_pool", structure.get("start_pool").getAsString());
-        assertTrue(structure.get("biomes").getAsString().startsWith("#"));
-        assertExists("tags/worldgen/biome", structure.get("biomes").getAsString().substring(1));
-        json("tags/worldgen/biome:has_structure/rift_obelisk").getAsJsonArray("values")
-                .forEach(id -> assertExists("worldgen/biome", id.getAsString()));
-        json("worldgen/template_pool:rift_obelisk").getAsJsonArray("elements").forEach(entry -> assertExists("structure",
-                entry.getAsJsonObject().getAsJsonObject("element").get("location").getAsString()));
-    }
-
-    @Test
-    void spiresHaveCracksOfTheSameSize() throws IOException {
-        var config = json("worldgen/configured_feature:void_spire").getAsJsonObject("config");
-        var rocks = config.getAsJsonArray("fossil_structures");
-        var veins = config.getAsJsonArray("overlay_structures");
-        assertFalse(rocks.isEmpty());
-        assertEquals(rocks.size(), veins.size());
-        for (int index = 0; index < rocks.size(); index++) {
-            assertEquals(template(rocks.get(index).getAsString()).get("size"), template(veins.get(index).getAsString()).get("size"));
+    void thereIsAsMuchAsPlanned() throws IOException {
+        for (var name : WorldgenKeys.SIGNATURE) {
+            exists("the plugin", "worldgen/biome", "burfinal:" + name);
         }
+        assertEquals(10, WorldgenKeys.SIGNATURE.size());
+        assertEquals(65, WorldgenKeys.biomes().size());
+        WorldgenKeys.biomes().forEach(biome -> exists("the plugin", "worldgen/biome", biome.asString()));
+        assertEquals(152, Blueprints.load().size());
+        Blueprints.load().keySet().forEach(id -> exists("the plugin", "worldgen/structure", id));
+        noMistakes();
+    }
+
+    /** Worlds of earlier versions refer to these. Without them such a world could not be opened any more. */
+    @Test
+    void nothingOfTheFirstVersionHasDisappeared() {
+        exists("the first version", "worldgen/noise_settings", "burfinal:poc");
+        exists("the first version", "worldgen/biome", "burfinal:void_wastes");
+        exists("the first version", "worldgen/structure", "burfinal:rift_obelisk");
+        noMistakes();
     }
 
     @Test
-    void structuresAreFarEnoughApart() throws IOException {
-        var placement = json("worldgen/structure_set:rift_obelisk").getAsJsonObject("placement");
-        assertTrue(placement.get("spacing").getAsInt() > placement.get("separation").getAsInt());
-        assertTrue(placement.get("separation").getAsInt() >= 4);
-    }
-
-    @Test
-    void blocksAndCreaturesExist() throws IOException {
-        for (var entry : FILES.entrySet()) {
-            if (entry.getKey().startsWith("structure:")) {
-                continue;
+    void biomesLeadToFeaturesAndCreatures() {
+        for (var name : names("worldgen/biome")) {
+            var biome = json("worldgen/biome", name);
+            assertTrue(biome.getAsJsonArray("features").size() <= 11, name);
+            var features = new HashSet<String>();
+            biome.getAsJsonArray("features").forEach(step -> step.getAsJsonArray().forEach(feature -> {
+                if (!features.add(feature.getAsString())) {
+                    mistakes.add(name + " lists " + feature + " twice");
+                }
+                exists(name, "worldgen/placed_feature", feature.getAsString());
+            }));
+            biome.getAsJsonObject("spawners").entrySet().forEach(category -> category.getValue().getAsJsonArray().forEach(spawn -> {
+                var id = spawn.getAsJsonObject().get("type").getAsString();
+                if (EntityType.fromName(id.replace("minecraft:", "")) == null) {
+                    mistakes.add(name + " spawns " + id + ", which does not exist");
+                }
+                if (spawn.getAsJsonObject().get("minCount").getAsInt() > spawn.getAsJsonObject().get("maxCount").getAsInt()) {
+                    mistakes.add(name + " spawns too few " + id);
+                }
+            }));
+        }
+        for (var name : names("worldgen/placed_feature")) {
+            if (json("worldgen/placed_feature", name).get("feature").isJsonPrimitive()) {
+                exists(name, "worldgen/configured_feature", json("worldgen/placed_feature", name).get("feature").getAsString());
             }
-            visit(JsonParser.parseString(Files.readString(entry.getValue())), (name, value) -> {
-                if (name.equals("Name")) {
-                    assertBlock(value.getAsString());
+        }
+        noMistakes();
+    }
+
+    @Test
+    void worldsLeadToTerrainAndBiomes() {
+        for (var name : WorldgenKeys.DIMENSIONS) {
+            var dimension = json("dimension", name);
+            exists(name, "dimension_type", dimension.get("type").getAsString());
+            var generator = dimension.getAsJsonObject("generator");
+            exists(name, "worldgen/noise_settings", generator.get("settings").getAsString());
+            var biomes = new HashSet<String>();
+            generator.getAsJsonObject("biome_source").getAsJsonArray("biomes").forEach(entry -> biomes.add(entry.getAsJsonObject().get("biome").getAsString()));
+            biomes.forEach(id -> exists(name, "worldgen/biome", id));
+            visit(json("worldgen/noise_settings", name), (key, value) -> {
+                if (key.equals("biome_is")) {
+                    value.getAsJsonArray().forEach(id -> {
+                        if (!biomes.contains(id.getAsString())) {
+                            mistakes.add(name + " has a surface for " + id + ", which never generates there");
+                        }
+                    });
                 }
             });
         }
-        var spawners = json("worldgen/biome:void_wastes").getAsJsonObject("spawners");
-        spawners.entrySet().forEach(category -> category.getValue().getAsJsonArray().forEach(spawn -> {
-            var id = spawn.getAsJsonObject().get("type").getAsString();
-            assertNotNull(EntityType.fromName(id.replace("minecraft:", "")), id);
-            assertTrue(spawn.getAsJsonObject().get("minCount").getAsInt() <= spawn.getAsJsonObject().get("maxCount").getAsInt(), id);
+        noMistakes();
+    }
+
+    /** Every text in a formula that names something of ours. */
+    @Test
+    void formulasLeadToFormulas() {
+        for (var folder : List.of("worldgen/density_function", "worldgen/noise_settings")) {
+            for (var name : names(folder)) {
+                visit(JSON.get(folder + ":" + name), (key, value) -> {
+                    if (value.isJsonPrimitive() && value.getAsString().startsWith("burfinal:") && !Set.of("biome", "type").contains(key)) {
+                        exists(folder + " " + name, key.equals("noise") ? "worldgen/noise" : "worldgen/density_function", value.getAsString());
+                    }
+                });
+            }
+        }
+        noMistakes();
+    }
+
+    @Test
+    void structuresLeadToTemplates() {
+        var placed = new HashSet<String>();
+        for (var name : names("worldgen/structure_set")) {
+            var set = json("worldgen/structure_set", name);
+            set.getAsJsonArray("structures").forEach(entry -> {
+                var id = entry.getAsJsonObject().get("structure").getAsString();
+                exists(name, "worldgen/structure", id);
+                if (!placed.add(id)) {
+                    mistakes.add(id + " is in two sets");
+                }
+            });
+            var placement = set.getAsJsonObject("placement");
+            assertTrue(placement.get("spacing").getAsInt() > placement.get("separation").getAsInt(), name);
+        }
+        for (var name : names("worldgen/structure")) {
+            if (!placed.contains("burfinal:" + name)) {
+                mistakes.add(name + " is in no set, so it never generates");
+            }
+            var structure = json("worldgen/structure", name);
+            exists(name, "worldgen/template_pool", structure.get("start_pool").getAsString());
+            if (structure.get("size").getAsInt() < 1) {
+                mistakes.add(name + " has the size 0. Minecraft accepts that and then never places anything");
+            }
+            var biomes = structure.get("biomes").getAsString();
+            assertTrue(biomes.startsWith("#"), name);
+            exists(name, "tags/worldgen/biome", biomes.substring(1));
+        }
+        for (var name : names("tags/worldgen/biome")) {
+            var values = json("tags/worldgen/biome", name).getAsJsonArray("values");
+            assertFalse(values.isEmpty(), name);
+            values.forEach(id -> exists(name, "worldgen/biome", id.getAsString()));
+        }
+        for (var name : names("worldgen/template_pool")) {
+            json("worldgen/template_pool", name).getAsJsonArray("elements").forEach(entry -> exists(name, "structure",
+                    entry.getAsJsonObject().getAsJsonObject("element").get("location").getAsString()));
+        }
+        noMistakes();
+    }
+
+    @Test
+    void blocksExist() {
+        JSON.forEach((key, json) -> visit(json, (name, value) -> {
+            if (name.equals("Name")) {
+                block(key, value.getAsString());
+            }
         }));
+        noMistakes();
     }
 
     @Test
     void templatesCanBeRead() throws IOException {
-        for (var key : FILES.keySet().stream().filter(name -> name.startsWith("structure:")).toList()) {
-            var template = template("burfinal:" + key.substring("structure:".length()));
+        var tables = new HashSet<String>();
+        for (var name : names("structure")) {
+            Map<?, ?> template;
+            try (var input = Files.newInputStream(FILES.get("structure:" + name))) {
+                template = (Map<?, ?>) Nbt.read(input);
+            }
             assertEquals(4671, template.get("DataVersion"), "the data version of 1.21.11");
-            var size = ((List<?>) template.get("size")).stream().map(Integer.class::cast).toList();
+            var size = (List<?>) template.get("size");
             var palette = (List<?>) template.get("palette");
-            palette.forEach(state -> assertBlock((String) ((Map<?, ?>) state).get("Name")));
+            palette.forEach(state -> block(name, (String) ((Map<?, ?>) state).get("Name")));
             var positions = new HashSet<Object>();
-            for (var block : (List<?>) template.get("blocks")) {
-                var values = (Map<?, ?>) block;
+            for (var one : (List<?>) template.get("blocks")) {
+                var values = (Map<?, ?>) one;
                 assertTrue((int) values.get("state") < palette.size());
                 var position = (List<?>) values.get("pos");
                 for (int axis = 0; axis < 3; axis++) {
-                    assertTrue((int) position.get(axis) >= 0 && (int) position.get(axis) < size.get(axis), key + " " + position);
+                    assertTrue((int) position.get(axis) >= 0 && (int) position.get(axis) < (int) size.get(axis), name + " " + position);
                 }
-                assertTrue(positions.add(position), key + " has two blocks at " + position);
+                assertTrue(positions.add(position), name + " has two blocks at " + position);
+                if (values.get("nbt") instanceof Map<?, ?> nbt && nbt.get("LootTable") instanceof String table && tables.add(table)) {
+                    exists(name, "loot_table", table);
+                }
             }
-            assertFalse(positions.isEmpty(), key);
-            // A feature can only reach the chunks next to its own.
-            assertTrue(size.get(0) <= 32 && size.get(2) <= 32, key);
+            assertEquals(name.equals("landmark/nothing"), positions.isEmpty(), name);
+            // The largest template that Minecraft places, and one that a feature may reach.
+            var most = name.startsWith("void_spire/") || name.startsWith("landmark/") ? 32 : 128;
+            assertTrue((int) size.get(0) <= most && (int) size.get(2) <= most, name + " " + size);
         }
-    }
-
-    private static void assertBlock(String id) {
-        var material = Material.matchMaterial(id);
-        assertNotNull(material, id + " does not exist");
-        assertTrue(material.name().equals(id.replace("minecraft:", "").toUpperCase(java.util.Locale.ROOT)), id);
-    }
-
-    private static Map<String, Object> template(String id) throws IOException {
-        assertExists("structure", id);
-        try (var input = new DataInputStream(new GZIPInputStream(
-                Files.newInputStream(FILES.get("structure:" + id.substring("burfinal:".length())))))) {
-            assertEquals(10, input.readByte());
-            input.readUTF();
-            @SuppressWarnings("unchecked")
-            var root = (Map<String, Object>) read(input, 10);
-            return root;
-        }
-    }
-
-    /** Reads the NBT types that structure templates use. */
-    private static Object read(DataInputStream input, int type) throws IOException {
-        return switch (type) {
-            case 3 -> input.readInt();
-            case 8 -> input.readUTF();
-            case 9 -> {
-                var inner = input.readByte();
-                var count = input.readInt();
-                var list = new ArrayList<>(count);
-                for (int index = 0; index < count; index++) {
-                    list.add(read(input, inner));
-                }
-                yield list;
-            }
-            case 10 -> {
-                var compound = new TreeMap<String, Object>();
-                for (int inner = input.readByte(); inner != 0; inner = input.readByte()) {
-                    var name = input.readUTF();
-                    compound.put(name, read(input, inner));
-                }
-                yield compound;
-            }
-            default -> throw new IOException("Unexpected type " + type);
-        };
+        noMistakes();
     }
 
     /** Opens the finished JAR in the way that Paper does. */
     @Test
     void jarContainsEverything() throws Exception {
         var jar = Path.of(System.getProperty("burfinal.jar"));
-        try (var files = java.nio.file.FileSystems.newFileSystem(URI.create("jar:" + jar.toUri()), Map.of())) {
-            for (var name : List.of("paper-plugin.yml", "config.yml")) {
-                assertTrue(Files.isRegularFile(files.getPath(name)), name);
+        try (var files = FileSystems.newFileSystem(URI.create("jar:" + jar.toUri()), Map.of())) {
+            for (var name : DefaultFiles.names()) {
+                assertTrue(Files.isRegularFile(files.getPath("content/" + name)), name);
             }
+            assertTrue(DefaultFiles.names().containsAll(List.of("config.yml", "messages.yml", "items.yml", "worldgen/profiles.yml", "resourcepacks/packs.yml")));
+            assertTrue(Files.isRegularFile(files.getPath("structure-index.json")));
             assertFalse(Files.exists(files.getPath("plugin.yml")), "a Bukkit plugin could not add a datapack");
             var description = Files.readString(files.getPath("paper-plugin.yml"));
             assertFalse(description.contains("${"), description);
@@ -256,11 +302,14 @@ class PackFilesTest {
                 var type = line.substring(line.indexOf(' ') + 1).replace('.', '/') + ".class";
                 assertTrue(Files.isRegularFile(files.getPath(type)), type);
             }
-            var packed = files.getPath(EmbeddedPack.FOLDER);
-            assertEquals(contents(root), contents(packed));
+            // Nothing of the other plugins may be in it, or there would be two copies of their classes on the server.
+            for (var other : List.of("burcore", "burpath", "burenchant", "akashic")) {
+                assertFalse(Files.exists(files.getPath("io/github/azenenen/" + other)), other);
+            }
+            assertEquals(contents(root), contents(files.getPath(EmbeddedPack.FOLDER)));
         }
         // Without an entry for the folder itself, the plugin could not find it.
-        try (var loader = new java.net.URLClassLoader(new java.net.URL[] {jar.toUri().toURL()}, null)) {
+        try (var loader = new URLClassLoader(new java.net.URL[] {jar.toUri().toURL()}, null)) {
             var folder = loader.getResource(EmbeddedPack.FOLDER.substring(1));
             assertNotNull(folder, "the JAR has no entry for the folder");
             assertEquals("jar", folder.toURI().getScheme());

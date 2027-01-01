@@ -1,0 +1,124 @@
+# What Spore Matriarch can do.
+skills:
+  spore_matriarch/spore_vents:
+    name: Spore Vents
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3
+        arm: 24t
+        duration: 200t
+        every: 20t
+        particle: WARPED_SPORE
+        color: "#A05BD6"
+        at: RANDOM
+        count: 4
+        actions:
+          - {type: DAMAGE, amount: 5, kind: [MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:poison, duration: 2s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 1.4}
+  spore_matriarch/burst:
+    name: Burst
+    description: Shots into all directions.
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 14
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 1
+        every: 14t
+        particle: WARPED_SPORE
+        color: "#A05BD6"
+        on-hit:
+          - {type: DAMAGE, amount: 12, kind: [MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 1.4, times: 1, every: 14t}
+  spore_matriarch/offspring:
+    name: Offspring
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 5}
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: MOOSHROOM, count: "2-3", radius: 6, health: 20, damage: 4, most-alive: 6, lifetime: 90s, baby: true}
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 0.8}
+  spore_matriarch/feed_the_colony:
+    name: Feed the Colony
+    description: Heals 8 percent of its health if nobody stops it.
+    avoid: "Deal 45 damage while it casts, and it is interrupted."
+    cooldown: 45s
+    cast: 80t
+    recover: 10t
+    target: SELF
+    distance: "0-48"
+    interrupt-damage: 45
+    condition: {health-below: 70}
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, outline: false, action-bar: "<yellow>It is healing. Interrupt it!"}
+    actions:
+      - {type: HEAL, percent: 8}
+      - {type: PARTICLE, particle: WARPED_SPORE, at: BOSS, count: 25, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.power_select, volume: 1.4}
+    on-cancel:
+      - {type: PLAY_SOUND, sound: minecraft:entity.item.break, volume: 1.4}
+      - {type: PARTICLE, particle: WARPED_SPORE, at: BOSS, count: 10, spread: 0.3}
+  spore_matriarch/trample:
+    name: Trample
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 6}
+    distance: "0-7"
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 18.5, kind: [MAGIC], at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1, lift: 0.45}
+      - {type: PARTICLE, particle: WARPED_SPORE, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 1.4}
+  spore_matriarch/infection:
+    name: Infection
+    description: Marks the place of every fighter at once.
+    avoid: "Spread out before it comes, then leave your circle."
+    cooldown: 16s
+    cast: 20t
+    recover: 14t
+    target: ENCOUNTER_PARTICIPANTS
+    distance: "0-48"
+    telegraph: {color: "#A05BD6", sound: minecraft:entity.puffer_fish.blow_up, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 26t
+        duration: 4t
+        every: 20t
+        particle: WARPED_SPORE
+        color: "#A05BD6"
+        at: TARGETS
+        count: 16
+        actions:
+          - {type: DAMAGE, amount: 20.5, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.7}
+      - {type: PLAY_SOUND, sound: minecraft:block.fungus.break, volume: 1.4, delay: 26t}

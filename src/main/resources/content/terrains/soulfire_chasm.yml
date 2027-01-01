@@ -1,0 +1,12 @@
+id: burfinal:soulfire_chasm
+name: "Soulfire Chasm"
+dimension: NETHER
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Ravines with blue fire at the bottom."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:soulfire_cathedral, burfinal:bonefire_colosseum, burfinal:wither_reliquary, burfinal:lost_expedition_station, burfinal:ghast_nest_complex, burfinal:soul_archive, burfinal:broken_portal_nexus, burfinal:nether_prison_pits]

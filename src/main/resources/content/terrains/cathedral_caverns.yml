@@ -1,0 +1,12 @@
+id: burfinal:cathedral_caverns
+name: "Cathedral Caverns"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Vaulted halls that stand on natural pillars."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_mine_complex, burfinal:underground_dwarven_hall]

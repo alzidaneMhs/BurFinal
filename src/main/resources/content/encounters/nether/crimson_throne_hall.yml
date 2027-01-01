@@ -1,0 +1,28 @@
+id: burfinal:crimson_throne_hall
+structure: burfinal:crimson_throne_hall
+boss: burfinal:crimson_throne
+trigger: ROOM_CLEAR
+entry: {marker: guard, radius: 12}
+stages:
+  - type: WAVES
+    marker: guard
+    text: "<red>The guards of the throne draw their weapons."
+    waves:
+      - creatures:
+          - entity: PIGLIN_BRUTE
+            count: "2"
+            health: 60
+            damage: 11
+            name: "<red>Guard of the Throne"
+            equipment: {head: golden_helmet, main-hand: golden_axe}
+      - creatures:
+          - entity: PIGLIN_BRUTE
+            count: "2"
+            health: 60
+            damage: 11
+            name: "<red>Guard of the Throne"
+            equipment: {head: golden_helmet, main-hand: golden_axe}
+          - {entity: HOGLIN, count: "2", health: 50, damage: 8, name: "<red>Palace Hog"}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#FFD24A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

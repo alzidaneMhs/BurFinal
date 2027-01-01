@@ -1,0 +1,22 @@
+id: burfinal:the_first_flame_sanctum
+structure: burfinal:the_first_flame_sanctum
+boss: burfinal:first_flame
+trigger: DUNGEON_ENTRY
+entry: {marker: entrance, radius: 10}
+stages:
+  - {type: TOUCH, marker: seal, text: "<gold>Four seals keep the First Flame small. Touch all of them within one minute.", within: 60s}
+  - type: WAVES
+    marker: seal
+    text: "<gold>The fire defends itself."
+    waves:
+      - creatures:
+          - {entity: BLAZE, count: "2-3", health: 30, damage: 7, name: "<gold>Ember"}
+          - {entity: MAGMA_CUBE, count: "2", health: 30, damage: 6}
+      - creatures:
+          - {entity: BLAZE, count: "3", health: 34, damage: 8, name: "<gold>Ember"}
+          - {entity: WITHER_SKELETON, count: "3", health: 40, damage: 9, name: "<gold>Ash Walker", equipment: {main-hand: stone_sword}}
+  - {type: WAIT, time: 4s, text: "<gold>For a moment it is completely dark."}
+  - {type: TOUCH, marker: altar, text: "<gold>Only the altar still glows."}
+arena: burfinal:deep_dungeon
+rules: {on-empty: PAUSE, empty-after: 60s, pause-limit: 20m, time-limit: 75m, cooldown: 12h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#FFD24A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

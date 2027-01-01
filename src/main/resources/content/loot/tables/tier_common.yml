@@ -1,0 +1,9 @@
+# The better part of the loot of common structures.
+id: burfinal:tier_common
+entries:
+  - {item: minecraft:apple, weight: 8, amount: 1-4}
+  - {item: minecraft:iron_nugget, weight: 9, amount: 3-12}
+  - {item: minecraft:copper_ingot, weight: 7, amount: 2-8}
+  - {item: minecraft:coal, weight: 8, amount: 2-8}
+  - {item: minecraft:emerald, weight: 2, amount: 1-2}
+  - {item: minecraft:iron_ingot, weight: 5, amount: 1-3}

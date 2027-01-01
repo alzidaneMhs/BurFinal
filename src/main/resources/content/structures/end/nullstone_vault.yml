@@ -1,0 +1,14 @@
+id: burfinal:nullstone_vault
+name: "Nullstone Vault"
+dimension: END
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:obsidian_starfall_craters, burfinal:silent_expanse, burfinal:pale_endstone_barrens]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It was built around an absence."
+loot-profile: burfinal:treasure_rare

@@ -2,6 +2,7 @@ package io.github.azenenen.burfinal.worldgen;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** What is known about the world generation, in the order in which things can go wrong. */
 public record WorldgenReport(List<Line> lines) {
@@ -12,9 +13,13 @@ public record WorldgenReport(List<Line> lines) {
     /** One checked thing. */
     public record Line(Result result, String text) {}
 
-    /** What the server says. Kept apart from the server so that it can be tested. */
-    public record Facts(String brand, String version, String build, boolean paper, String packName, String packProblem,
-                        boolean packEnabled, boolean biome, boolean structure, String worldFolder) {}
+    /**
+     * What the server says. Kept apart from the server so that it can be tested.
+     *
+     * @param worlds the folder of every world, or {@code null} for one that is not loaded
+     */
+    public record Facts(String brand, String version, String build, boolean paper, String packName, String packProblem, boolean packEnabled, String profile, int changes,
+                        int biomes, List<String> missingBiomes, int structures, List<String> missingStructures, Map<String, String> worlds) {}
 
     public WorldgenReport {
         lines = List.copyOf(lines);
@@ -41,18 +46,21 @@ public record WorldgenReport(List<Line> lines) {
                 ? new Line(Result.OK, "Datapack enabled")
                 : new Line(Result.PROBLEM, "Datapack disabled: run /datapack enable \"" + facts.packName()
                         + "\" and restart the server"));
-        lines.add(registered("Biome", WorldgenKeys.BIOME.asString(), facts.biome()));
-        lines.add(registered("Structure", WorldgenKeys.STRUCTURE.asString(), facts.structure()));
-        lines.add(facts.worldFolder() != null
-                ? new Line(Result.OK, "World " + WorldgenKeys.WORLD.asString() + " loaded: folder " + facts.worldFolder())
-                : new Line(Result.PROBLEM, "World " + WorldgenKeys.WORLD.asString() + " not loaded: restart the server"));
+        lines.add(new Line(Result.OK, "Profile " + facts.profile() + (facts.changes() == 0 ? "" : ", your settings replace " + facts.changes() + " files")));
+        lines.add(registered("Biomes", facts.biomes(), facts.missingBiomes()));
+        lines.add(registered("Structures", facts.structures(), facts.missingStructures()));
+        facts.worlds().forEach((world, folder) -> lines.add(folder != null
+                ? new Line(Result.OK, "World " + world + " loaded: folder " + folder)
+                : new Line(Result.PROBLEM, "World " + world + " not loaded: restart the server")));
         return new WorldgenReport(lines);
     }
 
-    private static Line registered(String kind, String key, boolean registered) {
-        return registered
-                ? new Line(Result.OK, kind + " registered: " + key)
-                : new Line(Result.PROBLEM, kind + " not registered: " + key + " (restart the server, /reload is not enough)");
+    private static Line registered(String kind, int all, List<String> missing) {
+        if (missing.isEmpty() && all > 0) {
+            return new Line(Result.OK, kind + " registered: all " + all);
+        }
+        var some = String.join(", ", missing.subList(0, Math.min(5, missing.size()))) + (missing.size() > 5 ? " and " + (missing.size() - 5) + " more" : "");
+        return new Line(Result.PROBLEM, kind + " not registered: " + (all == 0 ? "their list is missing in the plugin" : some) + " (restart the server, /reload is not enough)");
     }
 
     public boolean healthy() {

@@ -1,0 +1,24 @@
+id: burfinal:mycelial_abyss
+name: "The Mycelial Abyss"
+dimension: OVERWORLD
+signature: true
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Valleys between mushroom towers, with spores that hurt and spores that heal."
+  sound: minecraft:ui.toast.challenge_complete
+# Given once, for the first visit.
+first-visit-experience: 120
+# Dangers of this place. Every one of them warns first and can be avoided.
+hazards:
+    - id: spores
+      # The air between the giant mushrooms is thick. A roof, a turtle helmet or a height above the ground help. Their caps count as a roof.
+      when: {y-below: 100, time: ANY}
+      grace: 60s
+      every: 15s
+      warning: "<dark_aqua>The spores get into your lungs.</dark_aqua> <gray>Climb higher, or wear a turtle shell."
+      effects: [{effect: minecraft:nausea, level: 1, duration: 5s}, {effect: minecraft:weakness, level: 1, duration: 8s}]
+      protection: {armor: [TURTLE_HELMET], effects: [minecraft:regeneration], roof: true}
+      particle: minecraft:warped_spore
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:mycelium_research_lab, burfinal:fungal_cathedral, burfinal:spore_cathedral, burfinal:mycelium_research_station, burfinal:rotting_pilgrim_city, burfinal:fungus_kings_court]

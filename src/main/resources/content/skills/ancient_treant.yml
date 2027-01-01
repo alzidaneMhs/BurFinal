@@ -1,0 +1,92 @@
+# What Ancient Treant can do.
+skills:
+  ancient_treant/falling_trunk:
+    name: Falling Trunk
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 8}
+    distance: "0-9"
+    telegraph: {color: "#6BBF3B", sound: minecraft:block.big_dripleaf.tilt_down, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 18.5, kind: [MAGIC], at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1.3, lift: 0.45}
+      - {type: PARTICLE, particle: HAPPY_VILLAGER, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.roots.break, volume: 1.4}
+  ancient_treant/root_spears:
+    name: Root Spears
+    description: The ground breaks open again and again around the place where its target was.
+    avoid: Leave the area. Each small circle shows a moment before where it will hit.
+    cooldown: 8s
+    cast: 24t
+    recover: 10t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "0-28"
+    telegraph: {color: "#6BBF3B", sound: minecraft:block.big_dripleaf.tilt_down, fill: true}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2
+        arm: 18t
+        duration: 4t
+        every: 14t
+        particle: HAPPY_VILLAGER
+        color: "#6BBF3B"
+        at: RANDOM
+        times: 6
+        actions:
+          - {type: DAMAGE, amount: 17, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:block.roots.break, volume: 1.4}
+  ancient_treant/saplings:
+    name: Saplings
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 5}
+    telegraph: {color: "#6BBF3B", sound: minecraft:block.big_dripleaf.tilt_down, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: BOGGED, count: "2-3", radius: 6, health: 18, damage: 5, most-alive: 6, lifetime: 90s, name: "<green>Sapling"}
+      - {type: PLAY_SOUND, sound: minecraft:block.roots.break, volume: 0.8}
+  ancient_treant/photosynthesis:
+    name: Photosynthesis
+    description: Heals 8 percent of its health if nobody stops it.
+    avoid: "Deal 45 damage while it casts, and it is interrupted."
+    cooldown: 45s
+    cast: 80t
+    recover: 10t
+    target: SELF
+    distance: "0-48"
+    interrupt-damage: 45
+    condition: {health-below: 70}
+    telegraph: {color: "#6BBF3B", sound: minecraft:block.big_dripleaf.tilt_down, outline: false, action-bar: "<yellow>It is healing. Interrupt it!"}
+    actions:
+      - {type: HEAL, percent: 8}
+      - {type: PARTICLE, particle: HAPPY_VILLAGER, at: BOSS, count: 25, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.power_select, volume: 1.4}
+    on-cancel:
+      - {type: PLAY_SOUND, sound: minecraft:entity.item.break, volume: 1.4}
+      - {type: PARTICLE, particle: HAPPY_VILLAGER, at: BOSS, count: 10, spread: 0.3}
+  ancient_treant/stampede:
+    name: Stampede
+    description: Lowers its head and runs through everything in its way.
+    avoid: Step off the line. It cannot turn while it runs.
+    cooldown: 11s
+    cast: 24t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 14, width: 5}
+    distance: "4-14"
+    telegraph: {color: "#6BBF3B", sound: minecraft:block.big_dripleaf.tilt_down, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.2, speed: 2.4}
+      - {type: DAMAGE, amount: 22, kind: [MAGIC], delay: 4t}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.4, delay: 4t}
+      - {type: PLAY_SOUND, sound: minecraft:block.roots.break, volume: 1.4}

@@ -1,0 +1,14 @@
+id: burfinal:cloudpiercer_tower
+name: "Cloudpiercer Tower"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:cloudsea_plateaus, burfinal:celestial_monolith_fields, burfinal:titans_staircase, burfinal:golden_prairie_waves]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Whoever built it wanted to be closer to something."
+loot-profile: burfinal:lore_rare

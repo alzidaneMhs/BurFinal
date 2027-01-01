@@ -1,0 +1,14 @@
+id: burfinal:shardheart_vault
+name: "Shardheart Vault"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:crystal_reverie]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It opens for those who can hear it."
+loot-profile: burfinal:crystal_epic

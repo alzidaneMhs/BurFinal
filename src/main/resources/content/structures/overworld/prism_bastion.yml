@@ -1,0 +1,14 @@
+id: burfinal:prism_bastion
+name: "Prism Bastion"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:crystal_reverie]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Light goes in white and comes out armed."
+loot-profile: burfinal:crystal_epic

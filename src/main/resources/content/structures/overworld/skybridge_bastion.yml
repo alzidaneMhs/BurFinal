@@ -1,0 +1,14 @@
+id: burfinal:skybridge_bastion
+name: "Skybridge Bastion"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:mistfall_valley, burfinal:crownspine_peaks, burfinal:verdant_giant_steps, burfinal:cloudsea_plateaus, burfinal:tempest_crown]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Two towers and a road between them that nobody dares to walk at night."
+loot-profile: burfinal:war_rare

@@ -1,0 +1,22 @@
+id: burfinal:elderwood_expanse
+name: "Elderwood Expanse"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "An old forest whose trees are as wide as houses."
+# Given once, for the first visit.
+first-visit-experience: 30
+# Bosses that live here. A try only happens while somebody explores this biome, never when they cross its border.
+roaming-bosses:
+  - boss: burfinal:ancient_treant
+    chance: 0.08
+    every: 10m
+    after-entering: 90s
+    cooldown: 90m
+    distance: 28-44
+    limit: 1
+    when: {}
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:rangers_outpost, burfinal:mossbound_shrine, burfinal:forgotten_chapel, burfinal:worldtree_hollow]

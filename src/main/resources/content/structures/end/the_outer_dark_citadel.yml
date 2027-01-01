@@ -1,0 +1,14 @@
+id: burfinal:the_outer_dark_citadel
+name: "The Outer Dark Citadel"
+dimension: END
+rarity: MYTHIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 20
+  biomes: [burfinal:voidfall_cliffs, burfinal:silent_expanse]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Behind it there is nothing. It guards the nothing."
+loot-profile: burfinal:war_mythic

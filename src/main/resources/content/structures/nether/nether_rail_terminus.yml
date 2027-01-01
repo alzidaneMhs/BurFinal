@@ -1,0 +1,14 @@
+id: burfinal:nether_rail_terminus
+name: "Nether Rail Terminus"
+dimension: NETHER
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:ashen_titan_fields, burfinal:withered_bone_wastes, burfinal:magma_ocean_shelves, burfinal:crimson_spirelands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Next departure: never."
+loot-profile: burfinal:mine_uncommon

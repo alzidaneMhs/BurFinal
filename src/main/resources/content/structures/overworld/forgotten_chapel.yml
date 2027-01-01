@@ -1,0 +1,14 @@
+id: burfinal:forgotten_chapel
+name: "Forgotten Chapel"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:mistfall_valley, burfinal:elderwood_expanse, burfinal:sunken_highlands, burfinal:moonlit_chalk_cliffs, burfinal:blackwater_marshlands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Something ancient stirs beneath the stone."
+loot-profile: burfinal:faith_rare

@@ -1,0 +1,20 @@
+# What everybody gets who has helped to defeat The Outer Dark.
+id: burfinal:outer_dark
+guaranteed:
+  - {experience: "3500-5000"}
+  - {item: minecraft:diamond_block, amount: "2-3"}
+  - {item: minecraft:netherite_ingot, amount: "1-2"}
+  - {item: minecraft:crying_obsidian, amount: "4-10"}
+bonus-rolls: "3-5"
+bonus:
+  - {item: minecraft:enchanted_golden_apple, amount: "1-2", weight: 10}
+  - {item: minecraft:book, enchant-level: 50, weight: 8}
+  - {item: minecraft:netherite_upgrade_smithing_template, weight: 6}
+  - {item: minecraft:elytra, weight: 4}
+  - {item: minecraft:nether_star, weight: 2}
+  - {item: minecraft:netherite_sword, enchant-level: 48, weight: 1}
+  - {item: minecraft:netherite_chestplate, enchant-level: 48, weight: 1}
+  - {item: minecraft:dragon_head, weight: 2, minimum-share: 0.05}
+first-clear:
+  - {item: burfinal:outer_dark_trophy}
+  - {item: minecraft:netherite_ingot, amount: "2-3"}

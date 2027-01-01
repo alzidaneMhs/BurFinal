@@ -1,0 +1,12 @@
+# lockout: how long somebody who has finished it gets no rewards here again. 0s for no limit.
+id: burfinal:the_outer_dark_citadel
+name: The Outer Dark Citadel
+structure: burfinal:the_outer_dark_citadel
+encounter: burfinal:the_outer_dark_citadel
+entry:
+  marker: entrance
+  radius: 10
+  title: "<#D85A4A>The Outer Dark Citadel"
+  subtitle: "<gray>Bring light. Bring friends."
+  sound: minecraft:ambient.cave
+lockout: 20h

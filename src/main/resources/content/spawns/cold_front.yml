@@ -1,0 +1,12 @@
+# Every few hours, if enough players are online, the walking glacier passes by.
+id: burfinal:cold_front
+name: Cold Front
+enabled: true
+encounter: burfinal:glacial_behemoth
+trigger: WORLD_EVENT
+every: 6h
+least-players-online: 3
+warn-minutes-before: [5]
+retries: 3
+retry-after: 5m
+place: {world: burfinal:overworld, distance-to-player: "32-48"}

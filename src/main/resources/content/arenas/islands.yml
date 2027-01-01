@@ -1,0 +1,7 @@
+# Places in the sky. There is much room above and below.
+id: burfinal:islands
+margin: 20
+above: 36
+below: 48
+edge: WARN
+edge-after: 10s

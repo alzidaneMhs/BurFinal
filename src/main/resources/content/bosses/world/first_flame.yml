@@ -1,0 +1,90 @@
+# The First Flame, older Than the Nether
+id: burfinal:first_flame
+name: The First Flame
+display-name: "<#FF8C1A><bold>The First Flame"
+title: Older Than the Nether
+category: WORLD_BOSS
+entity: {type: BLAZE, scale: 3.2, width: 1.9, height: 5.8, on-fire: true}
+attributes: {max-health: 8000, attack-damage: 21, armor: 12, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 320, max-per-second: 800}
+  resistances: {FIRE: 1, FROST: -0.3}
+  factors: {akashic:phoenix_lance: 0.7, akashic:tidecaller: 1.2, burpath:tide: 1.15}
+visual: {mode: HYBRID, model: burfinal:first_flame, fallback: VANILLA, with-pack: burfinal:first_flame_pack}
+ai: {profile: FLYER, hover-height: 3}
+skills:
+  - first_flame/first_spark
+  - first_flame/prometheus
+  - first_flame/hearths
+  - first_flame/eternal_fire
+  - first_flame/burning_sky
+  - first_flame/children_of_flame
+  - first_flame/hearthfire
+  - first_flame/rekindle
+  - first_flame/everything_burns
+  - first_flame/before_the_dark
+phases:
+  - id: ember
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [first_flame/first_spark, first_flame/prometheus, first_flame/hearths, first_flame/eternal_fire]
+  - id: flame
+    trigger: {type: HEALTH_PERCENT, value: 78}
+    transition: 2s
+    skills:
+      - first_flame/first_spark
+      - first_flame/prometheus
+      - first_flame/hearths
+      - first_flame/eternal_fire
+      - first_flame/burning_sky
+      - first_flame/children_of_flame
+      - first_flame/hearthfire
+    modifiers: {cooldown-multiplier: 0.9}
+    actions:
+      - {type: MESSAGE, text: "<gold>It remembers how to burn."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: wildfire
+    trigger: {type: HEALTH_PERCENT, value: 52}
+    transition: 2s
+    skills:
+      - first_flame/first_spark
+      - first_flame/prometheus
+      - first_flame/hearths
+      - first_flame/eternal_fire
+      - first_flame/burning_sky
+      - first_flame/children_of_flame
+      - first_flame/hearthfire
+      - first_flame/rekindle
+    modifiers: {damage-multiplier: 1.1, cooldown-multiplier: 0.75}
+    ai: {profile: FLYER, hover-height: 5, speed: 1.3}
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<gold>The four seals melt. Nothing holds it any longer."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: soulfire
+    trigger: {type: HEALTH_PERCENT, value: 24}
+    transition: 2s
+    skills:
+      - first_flame/first_spark
+      - first_flame/prometheus
+      - first_flame/hearths
+      - first_flame/eternal_fire
+      - first_flame/burning_sky
+      - first_flame/hearthfire
+      - first_flame/everything_burns
+      - first_flame/before_the_dark
+    reset-cooldowns: true
+    modifiers: {damage-multiplier: 1.25, cooldown-multiplier: 0.6}
+    bar-color: BLUE
+    actions:
+      - {type: MESSAGE, text: "<#35D6E6>The Flame turns blue. This is how it began."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: YELLOW, overlay: NOTCHED_6, darken-sky: true, fog: true, range: 96}
+rewards: {table: burfinal:first_flame}
+limit: 2
+messages:
+  appears: "<gray>All fires in the sanctum bend toward the altar."
+  defeated: "<gray>The First Flame goes out. Every torch in the world flickers once."
+  to-whole-server: true

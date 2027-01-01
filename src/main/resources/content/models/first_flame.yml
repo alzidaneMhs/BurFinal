@@ -1,0 +1,207 @@
+# Three rings around the oldest fire. The last one burns blue.
+id: burfinal:first_flame
+parts:
+  - {id: ember, item: minecraft:stone, position: [0, 3, 0], rotation: [0, 0, 20], scale: [0, 0, 0]}
+  - {id: ember_1, parent: ember, item: minecraft:magma_block, position: [0, 0, 2.4], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: ember_2, parent: ember, item: minecraft:magma_block, position: [2.078, 0, 1.2], rotation: [0, 60, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: ember_3, parent: ember, item: minecraft:magma_block, position: [2.078, 0, -1.2], rotation: [0, 120, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: ember_4, parent: ember, item: minecraft:magma_block, position: [0, 0, -2.4], rotation: [0, 180, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: ember_5, parent: ember, item: minecraft:magma_block, position: [-2.078, 0, -1.2], rotation: [0, 240, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: ember_6, parent: ember, item: minecraft:magma_block, position: [-2.078, 0, 1.2], rotation: [0, 300, 0], scale: [0.9, 0.3, 0.3], light: 15}
+  - {id: flame, item: minecraft:stone, position: [0, 3, 0], rotation: [0, 0, -26], scale: [0, 0, 0]}
+  - id: flame_1
+    parent: flame
+    item: minecraft:shroomlight
+    position: [0, 0, 3.4]
+    scale: [1, 0.3, 0.3]
+    light: 15
+    states: [flame, wildfire, soulfire]
+  - id: flame_2
+    parent: flame
+    item: minecraft:shroomlight
+    position: [2.404, 0, 2.404]
+    rotation: [0, 45, 0]
+    scale: [1, 0.3, 0.3]
+    light: 15
+    states: [flame, wildfire, soulfire]
+  - id: flame_3
+    parent: flame
+    item: minecraft:shroomlight
+    position: [3.4, 0, 0]
+    rotation: [0, 90, 0]
+    scale: [1, 0.3, 0.3]
+    light: 15
+    states: [flame, wildfire, soulfire]
+  - id: flame_4
+    parent: flame
+    item: minecraft:shroomlight
+    position: [2.404, 0, -2.404]
+    rotation: [0, 135, 0]
+    scale: [1, 0.3, 0.3]
+    light: 15
+    states: [flame, wildfire, soulfire]
+  - id: flame_5
+    parent: flame
+    item: minecraft:shroomlight
+    position: [0, 0, -3.4]
+    rotation: [0, 180, 0]
+    scale: [1, 0.3, 0.3]
+    light: 15
+    states: [flame, wildfire, soulfire]
+  - id: flame_6
+    parent: flame
+    item: minecraft:shroomlight
+    position: [-2.404, 0, -2.404]
+    rotation: [0, 225, 0]
+    scale: [1, 0.3, 0.3]
+    light: 15
+    states: [flame, wildfire, soulfire]
+  - id: flame_7
+    parent: flame
+    item: minecraft:shroomlight
+    position: [-3.4, 0, 0]
+    rotation: [0, 270, 0]
+    scale: [1, 0.3, 0.3]
+    light: 15
+    states: [flame, wildfire, soulfire]
+  - id: flame_8
+    parent: flame
+    item: minecraft:shroomlight
+    position: [-2.404, 0, 2.404]
+    rotation: [0, 315, 0]
+    scale: [1, 0.3, 0.3]
+    light: 15
+    states: [flame, wildfire, soulfire]
+  - {id: wildfire, item: minecraft:stone, position: [0, 3, 0], rotation: [24, 0, 0], scale: [0, 0, 0]}
+  - {id: wildfire_1, parent: wildfire, item: minecraft:gilded_blackstone, position: [0, 0, 4.4], scale: [1, 0.35, 0.35], states: [wildfire, soulfire]}
+  - id: wildfire_2
+    parent: wildfire
+    item: minecraft:gilded_blackstone
+    position: [2.586, 0, 3.56]
+    rotation: [0, 36, 0]
+    scale: [1, 0.35, 0.35]
+    states: [wildfire, soulfire]
+  - id: wildfire_3
+    parent: wildfire
+    item: minecraft:gilded_blackstone
+    position: [4.185, 0, 1.36]
+    rotation: [0, 72, 0]
+    scale: [1, 0.35, 0.35]
+    states: [wildfire, soulfire]
+  - id: wildfire_4
+    parent: wildfire
+    item: minecraft:gilded_blackstone
+    position: [4.185, 0, -1.36]
+    rotation: [0, 108, 0]
+    scale: [1, 0.35, 0.35]
+    states: [wildfire, soulfire]
+  - id: wildfire_5
+    parent: wildfire
+    item: minecraft:gilded_blackstone
+    position: [2.586, 0, -3.56]
+    rotation: [0, 144, 0]
+    scale: [1, 0.35, 0.35]
+    states: [wildfire, soulfire]
+  - id: wildfire_6
+    parent: wildfire
+    item: minecraft:gilded_blackstone
+    position: [0, 0, -4.4]
+    rotation: [0, 180, 0]
+    scale: [1, 0.35, 0.35]
+    states: [wildfire, soulfire]
+  - id: wildfire_7
+    parent: wildfire
+    item: minecraft:gilded_blackstone
+    position: [-2.586, 0, -3.56]
+    rotation: [0, 216, 0]
+    scale: [1, 0.35, 0.35]
+    states: [wildfire, soulfire]
+  - id: wildfire_8
+    parent: wildfire
+    item: minecraft:gilded_blackstone
+    position: [-4.185, 0, -1.36]
+    rotation: [0, 252, 0]
+    scale: [1, 0.35, 0.35]
+    states: [wildfire, soulfire]
+  - id: wildfire_9
+    parent: wildfire
+    item: minecraft:gilded_blackstone
+    position: [-4.185, 0, 1.36]
+    rotation: [0, 288, 0]
+    scale: [1, 0.35, 0.35]
+    states: [wildfire, soulfire]
+  - id: wildfire_10
+    parent: wildfire
+    item: minecraft:gilded_blackstone
+    position: [-2.586, 0, 3.56]
+    rotation: [0, 324, 0]
+    scale: [1, 0.35, 0.35]
+    states: [wildfire, soulfire]
+  - {id: soulfire, item: minecraft:stone, position: [0, 3, 0], scale: [0, 0, 0]}
+  - {id: soulfire_1, parent: soulfire, item: minecraft:sea_lantern, position: [0, 0, 5.2], scale: [0.4, 1.4, 0.4], light: 15, states: [soulfire]}
+  - id: soulfire_2
+    parent: soulfire
+    item: minecraft:sea_lantern
+    position: [4.503, 0, 2.6]
+    rotation: [0, 60, 0]
+    scale: [0.4, 1.4, 0.4]
+    light: 15
+    states: [soulfire]
+  - id: soulfire_3
+    parent: soulfire
+    item: minecraft:sea_lantern
+    position: [4.503, 0, -2.6]
+    rotation: [0, 120, 0]
+    scale: [0.4, 1.4, 0.4]
+    light: 15
+    states: [soulfire]
+  - id: soulfire_4
+    parent: soulfire
+    item: minecraft:sea_lantern
+    position: [0, 0, -5.2]
+    rotation: [0, 180, 0]
+    scale: [0.4, 1.4, 0.4]
+    light: 15
+    states: [soulfire]
+  - id: soulfire_5
+    parent: soulfire
+    item: minecraft:sea_lantern
+    position: [-4.503, 0, -2.6]
+    rotation: [0, 240, 0]
+    scale: [0.4, 1.4, 0.4]
+    light: 15
+    states: [soulfire]
+  - id: soulfire_6
+    parent: soulfire
+    item: minecraft:sea_lantern
+    position: [-4.503, 0, 2.6]
+    rotation: [0, 300, 0]
+    scale: [0.4, 1.4, 0.4]
+    light: 15
+    states: [soulfire]
+animations:
+  idle:
+    length: 180t
+    loop: true
+    linear: true
+    tracks:
+      ember:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 180t, rotation: [0, 360, 0]}
+      flame:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 180t, rotation: [0, -360, 0]}
+      wildfire:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 180t, rotation: [0, 360, 0]}
+      soulfire:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 180t, rotation: [0, -360, 0]}
+  cast:
+    length: 20t
+    loop: false
+    tracks:
+      ember:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [0, 120, 0], position: [0, 0.5, 0]}
+        - {at: 20t, rotation: [0, 360, 0]}

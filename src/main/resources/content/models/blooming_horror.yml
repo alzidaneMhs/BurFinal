@@ -1,0 +1,189 @@
+# Petals that open further in every part of the fight.
+id: burfinal:blooming_horror
+parts:
+  - {id: prayer, item: minecraft:stone, position: [0, 1.8, 0], scale: [0, 0, 0]}
+  - id: prayer_1
+    parent: prayer
+    item: minecraft:purple_wool
+    position: [0, 0, 1.2]
+    rotation: [-68, 0, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [prayer]
+  - id: prayer_2
+    parent: prayer
+    item: minecraft:purple_wool
+    position: [0.849, 0, 0.849]
+    rotation: [-68, 45, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [prayer]
+  - id: prayer_3
+    parent: prayer
+    item: minecraft:purple_wool
+    position: [1.2, 0, 0]
+    rotation: [-68, 90, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [prayer]
+  - id: prayer_4
+    parent: prayer
+    item: minecraft:purple_wool
+    position: [0.849, 0, -0.849]
+    rotation: [-68, 135, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [prayer]
+  - id: prayer_5
+    parent: prayer
+    item: minecraft:purple_wool
+    position: [0, 0, -1.2]
+    rotation: [-68, 180, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [prayer]
+  - id: prayer_6
+    parent: prayer
+    item: minecraft:purple_wool
+    position: [-0.849, 0, -0.849]
+    rotation: [-68, 225, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [prayer]
+  - id: prayer_7
+    parent: prayer
+    item: minecraft:purple_wool
+    position: [-1.2, 0, 0]
+    rotation: [-68, 270, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [prayer]
+  - id: prayer_8
+    parent: prayer
+    item: minecraft:purple_wool
+    position: [-0.849, 0, 0.849]
+    rotation: [-68, 315, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [prayer]
+  - {id: revelation, item: minecraft:stone, position: [0, 1.1, 0], scale: [0, 0, 0]}
+  - id: revelation_1
+    parent: revelation
+    item: minecraft:magenta_wool
+    position: [0, 0, 1.9]
+    rotation: [-35, 0, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [revelation]
+  - id: revelation_2
+    parent: revelation
+    item: minecraft:magenta_wool
+    position: [1.344, 0, 1.344]
+    rotation: [-35, 45, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [revelation]
+  - id: revelation_3
+    parent: revelation
+    item: minecraft:magenta_wool
+    position: [1.9, 0, 0]
+    rotation: [-35, 90, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [revelation]
+  - id: revelation_4
+    parent: revelation
+    item: minecraft:magenta_wool
+    position: [1.344, 0, -1.344]
+    rotation: [-35, 135, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [revelation]
+  - id: revelation_5
+    parent: revelation
+    item: minecraft:magenta_wool
+    position: [0, 0, -1.9]
+    rotation: [-35, 180, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [revelation]
+  - id: revelation_6
+    parent: revelation
+    item: minecraft:magenta_wool
+    position: [-1.344, 0, -1.344]
+    rotation: [-35, 225, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [revelation]
+  - id: revelation_7
+    parent: revelation
+    item: minecraft:magenta_wool
+    position: [-1.9, 0, 0]
+    rotation: [-35, 270, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [revelation]
+  - id: revelation_8
+    parent: revelation
+    item: minecraft:magenta_wool
+    position: [-1.344, 0, 1.344]
+    rotation: [-35, 315, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [revelation]
+  - {id: ascension, item: minecraft:stone, position: [0, 1.1, 0], scale: [0, 0, 0]}
+  - id: ascension_1
+    parent: ascension
+    item: minecraft:pink_wool
+    position: [0, 0, 1.9]
+    rotation: [-6, 0, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [ascension]
+  - id: ascension_2
+    parent: ascension
+    item: minecraft:pink_wool
+    position: [1.344, 0, 1.344]
+    rotation: [-6, 45, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [ascension]
+  - id: ascension_3
+    parent: ascension
+    item: minecraft:pink_wool
+    position: [1.9, 0, 0]
+    rotation: [-6, 90, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [ascension]
+  - id: ascension_4
+    parent: ascension
+    item: minecraft:pink_wool
+    position: [1.344, 0, -1.344]
+    rotation: [-6, 135, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [ascension]
+  - id: ascension_5
+    parent: ascension
+    item: minecraft:pink_wool
+    position: [0, 0, -1.9]
+    rotation: [-6, 180, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [ascension]
+  - id: ascension_6
+    parent: ascension
+    item: minecraft:pink_wool
+    position: [-1.344, 0, -1.344]
+    rotation: [-6, 225, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [ascension]
+  - id: ascension_7
+    parent: ascension
+    item: minecraft:pink_wool
+    position: [-1.9, 0, 0]
+    rotation: [-6, 270, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [ascension]
+  - id: ascension_8
+    parent: ascension
+    item: minecraft:pink_wool
+    position: [-1.344, 0, 1.344]
+    rotation: [-6, 315, 0]
+    scale: [0.9, 0.1, 2.2]
+    states: [ascension]
+animations:
+  idle:
+    length: 800t
+    loop: true
+    linear: true
+    tracks:
+      prayer:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 800t, rotation: [0, 360, 0]}
+      revelation:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 800t, rotation: [0, -360, 0]}
+      ascension:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 800t, rotation: [0, 360, 0]}

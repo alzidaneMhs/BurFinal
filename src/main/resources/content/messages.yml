@@ -1,0 +1,150 @@
+# All texts for players, in the format of MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+# An empty text ("") turns a message off. Words in <> are filled in by the plugin; which ones exist is written behind each text.
+# A text can also be a list with several lines. Texts of bosses, encounters and dungeons are in their own files.
+
+prefix: "<gradient:#8A2BE2:#E79BFF>BurFinal</gradient> <dark_gray>»</dark_gray> "
+
+discovery:
+  structure: "<prefix><gray>Discovered: <white><structure></white> (<tier>). <dark_gray><count> of <all></dark_gray>"
+  structure-again: "<gray>You are back at <white><structure></white>."
+  biome: "<prefix><gray>New biome: <white><biome></white>. <dark_gray><count> of <all></dark_gray>"
+  # Only for places whose file says announce-to-server.
+  announcement: "<prefix><white><player></white> <gray>was the first one to set foot in</gray> <white><place></white><gray>."
+
+journal:
+  title: "<prefix><gray>Structures <white><structures></white> of <all-structures>, biomes <white><biomes></white> of <all-biomes>"
+  structures: "<gray>Structures: <white><list>"
+  biomes: "<gray>Biomes: <white><list>"
+
+encounter:
+  # Stages before a boss
+  touched: "<gray><done> of <all>"
+  too-slow: "<red>That took too long. Begin again."
+  sequence-wrong: "<red>A wrong tone. Listen again."
+  wave: "<gray>Wave <white><wave></white> of <waves>"
+  needs-item: "<gray>Missing: <white><amount> × <item>"
+  ward-broken: "<gray>A crystal breaks. <white><left></white> left."
+  resumed: "<gray>The fight goes on."
+  leaving: "<red>You are leaving the fight. Turn back!"
+  time-over: "<red>Too late. The boss has lost interest."
+  interrupted: "<green><boss> was interrupted!"
+  # Why a fight does not begin
+  already: "<red>Somebody is already fighting here."
+  cooldown: "<gray>It is quiet here. Come back in <white><time></white>."
+  few-players: "<red>This needs at least <white><players></white> players."
+  limit: "<red>There are too many fights on this server right now. Try again in a moment."
+  region: "<red>No boss is allowed to appear here."
+  outside-world: "<red>There is no room for a fight here."
+  not-loaded: "<red>This place is not loaded completely. Come closer."
+  no-boss: "<red>The boss <boss> does not exist."
+  no-building: "<red>Nobody can build here during the fight."
+  not-part: "<red>You are not part of this fight."
+  refused: "<red>Something prevents this fight."
+  loot-locked: "<red>This chest stays closed until <white><boss></white> is defeated."
+  # After it
+  summary: "<gray>Your part: <white><share>%</white> of everything, <white><damage></white> damage, <white><time></white>."
+  summary-too-little: "<gray>Your part: <white><share>%</white>, <white><damage></white> damage, <white><time></white>. That was not enough for a reward."
+
+boss:
+  appears: "<prefix><boss> <gray>has appeared.</gray> <dark_gray>(<players>)</dark_gray>"
+  leaves: "<prefix><boss> <gray>has disappeared."
+  defeated: "<prefix><boss> <gray>was defeated by</gray> <white><players></white><gray>."
+
+rewards:
+  received: "<prefix><gray>Your reward: <white><items></white> items and <white><experience></white> experience."
+  full: "<gold>There is not enough room in your inventory. <white><slots></white> more slots are needed. Then use <click:suggest_command:'/burfinal rewards'><white>/burfinal rewards</white></click>."
+  nothing: "<gray>There is nothing waiting for you."
+  locked: "<gray>You can get this reward again in <white><time></white>."
+
+loot:
+  title: "<dark_gray>Treasure"
+  refills-in: "<gray>These chests are refilled in <white><time></white>."
+  empty-until: "<gray>Already looted. There will be something new in <white><time></white>."
+  broken: "<red>This chest cannot be opened right now. An administrator can find the reason in the console."
+  reset-announcement: "<prefix><gray>Chests with <white><profile></white> loot are full again."
+
+dungeon:
+  finished: "<gray>You have already finished this dungeon. There are new rewards in <white><time></white>."
+  joined: "<gray>A fight is already going on in here. You join it."
+
+schedule:
+  soon: "<prefix><white><event></white> <gray>begins in <white><time></white>."
+  now: "<prefix><white><event></white> <gray>has begun!"
+
+world:
+  searching: "<gray>Looking for a safe place..."
+  no-place: "<red>There is no safe place nearby. Try again."
+  entered: "<gray>With <click:suggest_command:'/burfinal world leave'><white>/burfinal world leave</white></click> you come back to where you were."
+  not-inside: "<gray>You are not in a world of BurFinal."
+  in-fight: "<red>Not during a fight."
+
+guide:
+  # Once for everybody who has never been in a world of BurFinal, when they join
+  invitation:
+    - "<prefix><white>Beyond this world there are three others. Ten rulers live there, and somebody should wake them."
+    - "<gray>What it is about: <click:run_command:'/burfinal guide'><white>/burfinal guide</white></click>. Straight there: <click:run_command:'/burfinal world enter overworld'><white>/burfinal world enter overworld</white></click>. You can come back at any time."
+  # When somebody enters a world of BurFinal for the first time
+  welcome:
+    - "<prefix><white>This land once had ten rulers. They are still here."
+    - "<gray>The <white>Wanderer's Guide</white> in your inventory explains what to do. Right-click it, or use <click:run_command:'/burfinal guide'><white>/burfinal guide</white></click>."
+  welcome-without-book:
+    - "<prefix><white>This land once had ten rulers. They are still here."
+    - "<gray>What to do here: <click:run_command:'/burfinal guide'><white>/burfinal guide</white></click>."
+  # When somebody comes to a building with a boss. <place> is one of the names below, <count> how many of them there are.
+  touch: "<prefix><white><boss></white> <gray>sleeps here. Look for the sign <white><place></white> and right-click the stone below it."
+  touch-all: "<prefix><white><boss></white> <gray>sleeps here. Look for the <white><count></white> signs <white><place></white> and right-click the stones below them."
+  begins-itself: "<prefix><white><boss></white> <gray>lives here. The fight begins when you go further in."
+  quiet: "<prefix><white><boss></white> <gray>was defeated here. The place wakes up again in <white><time></white>."
+  needs: "<gray>You need <white><amount> × <item></white>. You have <white><has></white>."
+  from: "<gray><item> comes from <sources>."
+  source: "<white><boss></white> (<place>)"
+  places: {altar: Altar, seal: Seal, key: Key, bell: Singing Stone, relic: Inscription, other: Stone}
+  worlds: {overworld: Overworld, nether: Nether, end: End}
+  # Floating texts above these places
+  sign: "<gold><bold><place></bold></gold><newline><gray>Right-click the stone"
+  sign-item: "<gold><bold><place></bold></gold><newline><white><amount> × <item></white><newline><gray>Right-click the stone"
+  sign-quiet: "<gray><bold><place></bold><newline>Quiet for <white><time>"
+  # Old stones in buildings without a boss. The inscriptions are in guide.yml.
+  inscription: "<dark_gray>[<structure><dark_gray>]</dark_gray> <gray><italic><text>"
+  inscription-new: "<prefix><gray>New inscription: <white><count></white> of <all>. It is in your guide now."
+  # /burfinal track
+  track:
+    searching: "<prefix><gray>Looking for the way to <white><structure></white>..."
+    found: "<prefix><gray>The arrow above your hotbar leads to <white><structure></white>, <white><distance></white> blocks away. <click:run_command:'/burfinal track stop'><dark_gray>[stop]</dark_gray></click>"
+    already: "<gray>The arrow above your hotbar already leads to <white><structure></white>."
+    level: "<gold><arrow></gold> <white><structure></white> <gray><distance> blocks"
+    above: "<gold><arrow></gold> <white><structure></white> <gray><distance> blocks, <blocks> above you"
+    below: "<gold><arrow></gold> <white><structure></white> <gray><distance> blocks, <blocks> below you"
+    arrived: "<prefix><gray>You have reached <white><structure></white>."
+    stopped: "<gray>The arrow is gone."
+    nothing: "<gray>You are not looking for anything."
+    not-found: "<gray>There is no <white><structure></white> within <radius> blocks. Try it again somewhere else."
+    other-world: "<prefix><white><structure></white> <gray>is in the <white><world></white> of BurFinal. Go there first, for example with <click:run_command:'/burfinal world enter <dimension>'><white>/burfinal world enter <dimension></white></click>."
+    choose: "<prefix><gray>Click on where you want to go: <places>"
+    wait: "<gray>Take a breath. You can search again in <white><time></white>."
+    busy: "<gray>Others are searching right now. Try it again in a moment."
+    unknown: "<red>There is no such building with a boss."
+    turned-off: "<red>Nobody can be shown the way on this server."
+  # The book. Its pages are bright, so these texts are dark.
+  book:
+    intro: "<dark_gray>Click on a chapter. Lines with an arrow can be clicked."
+    link: "<dark_blue>» <chapter>"
+    chapters: {steps: First steps, travel: Travel, quests: Rulers and bosses, dungeons: Dungeons, tale: What happened here, stories: Lands and stones}
+    travel: "<dark_gray>There are three worlds. You return to where you came from."
+    back: Return home
+    quests: "<dark_gray>Every boss, by land. A click on a building shows the way to it. Point at a name to see what it needs and who has that."
+    dungeons: "<dark_gray>These places are larger than all others. Their bosses are the strongest, and their chests stay closed until the boss falls."
+    land: "<dark_purple><bold><land>"
+    land-found: "<dark_purple><bold><land></bold> <dark_green>✔"
+    elsewhere: "<dark_purple><bold>Other places: <world>"
+    boss: "<dark_blue>» <boss>"
+    boss-defeated: "<dark_blue>» <boss> <dark_green>✔"
+    place: "<dark_gray><place>"
+    roams: wanders around here
+    needs: "<dark_red>needs <amount> × <item>"
+    about: "<gray><title>"
+    source: "<gray><item>: <source>"
+    click: "<yellow>Click to be shown the way"
+    stories: "<dark_gray>The story of a land opens when you have found it. Inscriptions you have read: <count> of <all>."
+    unread: "<dark_gray>You have not found these lands yet:"
+    stone: "<dark_blue><structure>"

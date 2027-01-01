@@ -1,0 +1,10 @@
+id: burfinal:resonance_observatory
+structure: burfinal:resonance_observatory
+boss: burfinal:resonant_architect
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: SEQUENCE, marker: bell, text: "<gray>The crystals play a melody. Repeat it.", done: "<#E79BFF>The observatory is in tune."}
+  - {type: TOUCH, marker: altar, text: "<gray>The altar has a socket for a prism lens.", item: {id: prism_lens, amount: 1, consumed: true}}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#E79BFF>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

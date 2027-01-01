@@ -1,0 +1,71 @@
+# The Magma King, smith of the Burning Crown
+id: burfinal:magma_king
+name: The Magma King
+display-name: "<#FF4E1A><bold>The Magma King"
+title: Smith of the Burning Crown
+category: RAID_BOSS
+entity:
+  type: ZOMBIFIED_PIGLIN
+  scale: 2.3
+  width: 1.4
+  height: 4.5
+  on-fire: true
+  equipment: {head: magma_block, chest: netherite_chestplate, legs: netherite_leggings, feet: netherite_boots, main-hand: "mace*"}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {FIRE: 1, FROST: -0.3}
+  factors: {burpath:frost: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:magma_king_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills:
+  - magma_king/forge_hammer
+  - magma_king/quench
+  - magma_king/pour_the_metal
+  - magma_king/castings
+  - magma_king/slag
+  - magma_king/fresh_alloy
+  - magma_king/blast_furnace
+  - magma_king/masterwork
+phases:
+  - id: heating
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [magma_king/forge_hammer, magma_king/quench, magma_king/pour_the_metal, magma_king/castings]
+  - id: hammering
+    trigger: {type: HEALTH_PERCENT, value: 66}
+    transition: 2s
+    skills:
+      - magma_king/forge_hammer
+      - magma_king/quench
+      - magma_king/pour_the_metal
+      - magma_king/castings
+      - magma_king/slag
+      - magma_king/fresh_alloy
+      - magma_king/blast_furnace
+    modifiers: {damage-multiplier: 1.1, cooldown-multiplier: 0.85}
+    actions:
+      - {type: MESSAGE, text: "<gold>The forge runs at full power."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: tempering
+    trigger: {type: HEALTH_PERCENT, value: 28}
+    transition: 2s
+    skills:
+      - magma_king/forge_hammer
+      - magma_king/quench
+      - magma_king/pour_the_metal
+      - magma_king/castings
+      - magma_king/slag
+      - magma_king/blast_furnace
+      - magma_king/masterwork
+    modifiers: {damage-multiplier: 1.2, speed-multiplier: 1.2, cooldown-multiplier: 0.7}
+    bar-color: YELLOW
+    actions:
+      - {type: MESSAGE, text: "<red>He puts on the crown while it is still liquid."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: RED, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:magma_king}
+limit: 2
+messages: {appears: "<gray>The forge comes to life, and so does its king.", defeated: "<gray>The King cools down. His crown is his best work."}

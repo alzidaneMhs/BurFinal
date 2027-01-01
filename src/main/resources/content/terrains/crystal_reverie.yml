@@ -1,0 +1,23 @@
+id: burfinal:crystal_reverie
+name: "The Crystal Reverie"
+dimension: OVERWORLD
+signature: true
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Crystal ridges with resonance puzzles and rich veins."
+  sound: minecraft:ui.toast.challenge_complete
+# Given once, for the first visit.
+first-visit-experience: 120
+# Bosses that live here. A try only happens while somebody explores this biome, never when they cross its border.
+roaming-bosses:
+  - boss: burfinal:shardwing
+    chance: 0.2
+    every: 7m
+    after-entering: 90s
+    cooldown: 90m
+    distance: 28-44
+    limit: 1
+    when: {}
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:crystal_quarry, burfinal:resonance_observatory, burfinal:prism_bastion, burfinal:shardheart_vault, burfinal:crystal_choir_temple]

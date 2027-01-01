@@ -1,0 +1,14 @@
+id: burfinal:buried_sandstone_city
+name: "Buried Sandstone City"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:redstone_badlands, burfinal:petrified_colossus_fields, burfinal:windcarved_needles]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The roofs are where the ground is now."
+loot-profile: burfinal:treasure_epic

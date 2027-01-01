@@ -1,0 +1,71 @@
+# What Infernal Warlord can do.
+skills:
+  infernal_warlord/butcher:
+    name: Butcher
+    description: A wide blow to the front.
+    avoid: Get behind it. The direction no longer changes once the cone is drawn.
+    cooldown: 6s
+    cast: 20t
+    recover: 14t
+    target: AREA_AROUND_BOSS
+    area: {shape: CONE, radius: 5, angle: 100}
+    distance: "0-5"
+    telegraph: {color: "#FFD24A", sound: minecraft:entity.piglin.angry}
+    actions:
+      - {type: DAMAGE, amount: 13, kind: [MELEE]}
+      - {type: KNOCKBACK, strength: 0.5, lift: 0.25}
+      - {type: PARTICLE, particle: WAX_ON, at: AREA, count: 1, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.anvil.land, volume: 1.4}
+  infernal_warlord/raid:
+    name: Raid
+    description: Lowers its head and runs through everything in its way.
+    avoid: Step off the line. It cannot turn while it runs.
+    cooldown: 11s
+    cast: 24t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 13, width: 3}
+    distance: "4-13"
+    telegraph: {color: "#FFD24A", sound: minecraft:entity.piglin.angry, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.2, speed: 2.4}
+      - {type: DAMAGE, amount: 17, kind: [MELEE], delay: 4t}
+      - {type: KNOCKBACK, strength: 1.4, lift: 0.4, delay: 4t}
+      - {type: PLAY_SOUND, sound: minecraft:block.anvil.land, volume: 1.4}
+  infernal_warlord/reinforcements:
+    name: Reinforcements
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 3}
+    telegraph: {color: "#FFD24A", sound: minecraft:entity.piglin.angry, outline: false}
+    actions:
+      - type: SUMMON_ENTITY
+        entity: PIGLIN_BRUTE
+        count: "1-2"
+        radius: 6
+        health: 26
+        damage: 4
+        most-alive: 4
+        lifetime: 90s
+        name: "<red>Warcamp Veteran"
+        equipment: {main-hand: golden_axe}
+      - {type: PLAY_SOUND, sound: minecraft:block.anvil.land, volume: 0.8}
+  infernal_warlord/war_drums:
+    name: War Drums
+    description: Becomes much faster for a moment.
+    avoid: Keep your distance until it calms down.
+    cooldown: 30s
+    cast: 16t
+    recover: 0t
+    target: SELF
+    distance: "0-48"
+    telegraph: {color: "#FFD24A", sound: minecraft:entity.piglin.angry, outline: false}
+    actions:
+      - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: 0.35, duration: 7s}
+      - {type: PARTICLE, particle: WAX_ON, at: BOSS, count: 6, spread: 0.3, times: 14, every: 10t, height: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.piglin.angry, volume: 1.4, pitch: 0.7}

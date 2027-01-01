@@ -1,0 +1,14 @@
+id: burfinal:leviathan_lighthouse
+name: "Leviathan Lighthouse"
+dimension: OVERWORLD
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:leviathan_coast, burfinal:scarlet_tide, burfinal:shattered_coral_shelf]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It does not warn ships. It calls something else."
+loot-profile: burfinal:sea_uncommon

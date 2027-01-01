@@ -1,0 +1,48 @@
+# Bound Wither, relic of an Older War
+id: burfinal:reliquary_wither
+name: Bound Wither
+display-name: "<#8A2BE2><bold>Bound Wither"
+title: Relic of an Older War
+category: DUNGEON_BOSS
+entity: {type: WITHER, scale: 0.9, width: 0.8, height: 3.1}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {VOID: 0.5, MAGIC: 0.2}
+  factors: {burpath:sun: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:reliquary_wither_pack}
+ai: {profile: FLYER, hover-height: 4}
+skills:
+  - reliquary_wither/black_skulls
+  - reliquary_wither/decay
+  - reliquary_wither/wilt
+  - reliquary_wither/wither_armor
+  - reliquary_wither/reliquary_guard
+  - reliquary_wither/lifeless
+phases:
+  - id: in_chains
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [reliquary_wither/black_skulls, reliquary_wither/decay, reliquary_wither/wilt, reliquary_wither/wither_armor]
+  - id: unchained
+    trigger: {type: HEALTH_PERCENT, value: 50}
+    transition: 2s
+    skills:
+      - reliquary_wither/black_skulls
+      - reliquary_wither/decay
+      - reliquary_wither/wilt
+      - reliquary_wither/wither_armor
+      - reliquary_wither/reliquary_guard
+      - reliquary_wither/lifeless
+    modifiers: {damage-multiplier: 1.1, cooldown-multiplier: 0.7}
+    actions:
+      - {type: MESSAGE, text: "<dark_gray>The last chain breaks."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: PURPLE, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:reliquary_wither}
+limit: 5
+messages:
+  appears: "<gray>The bones in the reliquary are not as dead as the inscription says."
+  defeated: "<gray>The Wither falls into its own shrine. Lock it well this time."

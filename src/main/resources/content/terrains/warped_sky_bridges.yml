@@ -1,0 +1,12 @@
+id: burfinal:warped_sky_bridges
+name: "Warped Sky Bridges"
+dimension: NETHER
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Natural bridges above a sea of lava."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:warped_grove_sanctuary, burfinal:lost_expedition_station, burfinal:soul_archive, burfinal:broken_portal_nexus]

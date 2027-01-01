@@ -1,0 +1,12 @@
+id: burfinal:redstone_badlands
+name: "Redstone Badlands"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Layered red mesas above deep canyons."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ruined_caravan_camp, burfinal:bandit_hideout, burfinal:broken_airship_wreck, burfinal:colossal_skeleton_site, burfinal:desert_glass_pyramid, burfinal:buried_sandstone_city, burfinal:canyon_colossus_gate]

@@ -1,0 +1,12 @@
+id: burfinal:celestial_monolith_fields
+name: "Celestial Monolith Fields"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Columns of rock that hang above the meadows."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:starfall_observatory, burfinal:sky_temple, burfinal:cloudpiercer_tower, burfinal:titan_burial_ground, burfinal:ancient_battlefield, burfinal:fallen_hero_memorial, burfinal:royal_ruins]

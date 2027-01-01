@@ -1,0 +1,14 @@
+id: burfinal:overgrown_royal_court
+name: "Overgrown Royal Court"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:elderwild_reach]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The forest wears the crown now."
+loot-profile: burfinal:nature_epic

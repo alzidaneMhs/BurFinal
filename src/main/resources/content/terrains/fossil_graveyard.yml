@@ -1,0 +1,12 @@
+id: burfinal:fossil_graveyard
+name: "Fossil Graveyard"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Colossal bones between the layers of rock."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_mine_complex]

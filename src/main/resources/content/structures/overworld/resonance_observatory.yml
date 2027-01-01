@@ -1,0 +1,14 @@
+id: burfinal:resonance_observatory
+name: "Resonance Observatory"
+dimension: OVERWORLD
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:crystal_reverie]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Every crystal has a note. Somebody wrote a song for this room."
+loot-profile: burfinal:crystal_legendary

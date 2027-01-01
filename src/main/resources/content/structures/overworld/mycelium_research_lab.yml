@@ -1,0 +1,14 @@
+id: burfinal:mycelium_research_lab
+name: "Mycelium Research Lab"
+dimension: OVERWORLD
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:luminous_mycelium_wilds, burfinal:mycelial_abyss, burfinal:blackwater_marshlands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Subject 14 grew through the door."
+loot-profile: burfinal:lore_uncommon

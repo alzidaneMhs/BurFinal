@@ -1,0 +1,14 @@
+id: burfinal:cliffside_fortress
+name: "Cliffside Fortress"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:leviathan_coast, burfinal:thunderhead_highlands, burfinal:moonlit_chalk_cliffs, burfinal:sunken_highlands, burfinal:crownspine_peaks, burfinal:embercrag_mountains, burfinal:obsidian_divide]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Its walls were never taken. They were abandoned from the inside."
+loot-profile: burfinal:war_rare

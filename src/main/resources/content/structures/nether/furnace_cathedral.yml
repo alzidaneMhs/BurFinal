@@ -1,0 +1,14 @@
+id: burfinal:furnace_cathedral
+name: "Furnace Cathedral"
+dimension: NETHER
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:infernal_crown_caldera, burfinal:magma_ocean_shelves, burfinal:ashen_titan_fields]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Its hymn is one long exhale."
+loot-profile: burfinal:faith_epic

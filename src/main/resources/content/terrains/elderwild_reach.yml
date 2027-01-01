@@ -1,0 +1,23 @@
+id: burfinal:elderwild_reach
+name: "The Elderwild Reach"
+dimension: OVERWORLD
+signature: true
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Colossal trees with roots to climb and hidden clearings."
+  sound: minecraft:ui.toast.challenge_complete
+# Given once, for the first visit.
+first-visit-experience: 120
+# Bosses that live here. A try only happens while somebody explores this biome, never when they cross its border.
+roaming-bosses:
+  - boss: burfinal:ancient_treant
+    chance: 0.2
+    every: 8m
+    after-entering: 90s
+    cooldown: 90m
+    distance: 28-44
+    limit: 1
+    when: {}
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:rangers_outpost, burfinal:mossbound_shrine, burfinal:worldtree_hollow, burfinal:worldroot_shrine, burfinal:elderwood_observatory, burfinal:overgrown_royal_court, burfinal:verdant_reliquary]

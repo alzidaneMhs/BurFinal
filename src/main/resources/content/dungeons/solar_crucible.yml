@@ -1,0 +1,12 @@
+# lockout: how long somebody who has finished it gets no rewards here again. 0s for no limit.
+id: burfinal:solar_crucible
+name: Solar Crucible
+structure: burfinal:solar_crucible
+encounter: burfinal:solar_crucible
+entry:
+  marker: entrance
+  radius: 10
+  title: "<#FF8C1A>Solar Crucible"
+  subtitle: "<gray>It is warm in here, and it is getting warmer."
+  sound: minecraft:entity.blaze.ambient
+lockout: 0s

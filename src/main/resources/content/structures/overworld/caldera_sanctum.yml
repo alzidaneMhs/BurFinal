@@ -1,0 +1,14 @@
+id: burfinal:caldera_sanctum
+name: "Caldera Sanctum"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:sunscar_caldera]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The mountain has a pulse, and this is where you can feel it."
+loot-profile: burfinal:fire_epic

@@ -1,0 +1,12 @@
+id: burfinal:spore_cathedral
+structure: burfinal:spore_cathedral
+boss: burfinal:blooming_horror
+trigger: BOSS_SUMMON
+stages:
+  - type: TOUCH
+    marker: altar
+    text: "<gray>The censer on the altar is empty. It needs two bloom spores."
+    item: {id: bloom_spore, amount: 2, consumed: true}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#A05BD6>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

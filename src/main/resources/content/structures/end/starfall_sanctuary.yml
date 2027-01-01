@@ -1,0 +1,14 @@
+id: burfinal:starfall_sanctuary
+name: "Starfall Sanctuary"
+dimension: END
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:astral_skyreach]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It has been falling since the beginning. Here you can see it from the side."
+loot-profile: burfinal:astral_rare

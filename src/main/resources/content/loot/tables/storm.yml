@@ -1,0 +1,14 @@
+# What fits to structures with the theme 'storm'.
+id: burfinal:storm
+entries:
+  - {item: minecraft:lightning_rod, weight: 5, amount: 1-2}
+  - {item: minecraft:copper_ingot, weight: 9, amount: 4-14}
+  - {item: minecraft:wind_charge, weight: 7, amount: 2-8}
+  - {item: minecraft:breeze_rod, weight: 4, amount: 1-3}
+  - {item: minecraft:trident, weight: 1, enchant-level: 18}
+  - {item: minecraft:feather, weight: 7, amount: 3-9}
+  - {item: minecraft:iron_ingot, weight: 8, amount: 3-9}
+  - {item: minecraft:diamond, weight: 4, amount: 1-2}
+  - {item: minecraft:phantom_membrane, weight: 5, amount: 1-3}
+  - {item: minecraft:crossbow, weight: 4, enchant-level: 24}
+  - {item: burfinal:storm_core, weight: 3}

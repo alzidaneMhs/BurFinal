@@ -1,0 +1,12 @@
+id: burfinal:leviathan_coast
+name: "Leviathan Coast"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Monumental sea cliffs with arches and coves."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:cliffside_fortress, burfinal:wyvern_roost, burfinal:sunken_city, burfinal:leviathan_lighthouse, burfinal:coastal_smuggler_den, burfinal:tidebound_temple]

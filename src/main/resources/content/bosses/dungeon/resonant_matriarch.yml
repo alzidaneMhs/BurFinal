@@ -1,0 +1,65 @@
+# The Resonant Matriarch, mother of Echoes
+id: burfinal:resonant_matriarch
+name: The Resonant Matriarch
+display-name: "<#1FB5C4><bold>The Resonant Matriarch"
+title: Mother of Echoes
+category: DUNGEON_BOSS
+entity: {type: WARDEN, scale: 1.15, width: 1, height: 3.3}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {SOUND: 1}
+  factors: {akashic:echo_saber: 1.2, burpath:echo: 0.8, burpath:wild: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:resonant_matriarch_pack}
+ai: {profile: FLYER, hover-height: 0, preferred-range: "3-8", speed: 0.8}
+skills:
+  - resonant_matriarch/shriek
+  - resonant_matriarch/resonance
+  - resonant_matriarch/undertow_of_sound
+  - resonant_matriarch/deafen
+  - resonant_matriarch/every_heartbeat
+  - resonant_matriarch/nestlings
+  - resonant_matriarch/the_fifth_bell
+phases:
+  - id: listening
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [resonant_matriarch/shriek, resonant_matriarch/resonance, resonant_matriarch/deafen]
+  - id: answering
+    trigger: {type: HEALTH_PERCENT, value: 65}
+    transition: 2s
+    skills:
+      - resonant_matriarch/shriek
+      - resonant_matriarch/resonance
+      - resonant_matriarch/undertow_of_sound
+      - resonant_matriarch/deafen
+      - resonant_matriarch/every_heartbeat
+      - resonant_matriarch/nestlings
+    modifiers: {cooldown-multiplier: 0.85}
+    actions:
+      - {type: MESSAGE, text: "<#1FB5C4>She repeats every word you have said today."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: screaming
+    trigger: {type: HEALTH_PERCENT, value: 30}
+    transition: 2s
+    skills:
+      - resonant_matriarch/shriek
+      - resonant_matriarch/resonance
+      - resonant_matriarch/undertow_of_sound
+      - resonant_matriarch/deafen
+      - resonant_matriarch/every_heartbeat
+      - resonant_matriarch/the_fifth_bell
+    modifiers: {damage-multiplier: 1.2, cooldown-multiplier: 0.7}
+    bar-color: RED
+    actions:
+      - {type: MESSAGE, text: "<#1FB5C4>The bells ring by themselves."}
+      - {type: PLAY_SOUND, sound: minecraft:block.bell.use, volume: 2, pitch: 0.6, times: 4, every: 8t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: BLUE, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:resonant_matriarch}
+limit: 5
+messages:
+  appears: "<gray>The last bell fades. Something below repeats it, a little too late."
+  defeated: "<gray>Silence. Real silence, for the first time in ages."

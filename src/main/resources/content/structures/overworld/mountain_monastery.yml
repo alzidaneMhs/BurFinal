@@ -1,0 +1,14 @@
+id: burfinal:mountain_monastery
+name: "Mountain Monastery"
+dimension: OVERWORLD
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:skybreaker_range, burfinal:crownspine_peaks, burfinal:glassfrost_summit, burfinal:crystalback_range, burfinal:cloudsea_plateaus, burfinal:tempest_crown]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Forty monks climbed up here. Their prayers came down again without them."
+loot-profile: burfinal:faith_uncommon

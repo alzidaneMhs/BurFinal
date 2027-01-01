@@ -1,0 +1,14 @@
+id: burfinal:giants_stair_hall
+name: "Giant's Stair Hall"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:titans_staircase, burfinal:verdant_giant_steps, burfinal:sunken_highlands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Each step is as high as a man. It was not built for men."
+loot-profile: burfinal:lore_epic

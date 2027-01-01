@@ -1,0 +1,9 @@
+id: burfinal:thunder_bastion
+structure: burfinal:thunder_bastion
+boss: burfinal:thunderbound_knight
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>A gauntlet lies on the altar. Take it, and you accept the duel."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#F2E94E>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

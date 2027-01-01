@@ -1,0 +1,12 @@
+id: burfinal:moonlit_chalk_cliffs
+name: "Moonlit Chalk Cliffs"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Pale cliffs and arches above narrow ravines."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:forgotten_chapel, burfinal:starfall_observatory, burfinal:cliffside_fortress, burfinal:crystal_quarry, burfinal:fallen_hero_memorial, burfinal:royal_ruins]

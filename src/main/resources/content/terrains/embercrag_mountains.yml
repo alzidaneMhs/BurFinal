@@ -1,0 +1,12 @@
+id: burfinal:embercrag_mountains
+name: "Embercrag Mountains"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Dark volcanic ridges with open vents."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:cliffside_fortress, burfinal:titan_burial_ground, burfinal:dragons_rest, burfinal:wyvern_roost]

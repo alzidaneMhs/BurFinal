@@ -1,0 +1,12 @@
+id: burfinal:crownspine_peaks
+name: "Crownspine Peaks"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A crown of stone needles that guards the way to the summit."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ancient_observatory, burfinal:mountain_monastery, burfinal:cliffside_fortress, burfinal:crownspine_citadel, burfinal:skybridge_bastion, burfinal:windcaller_altar, burfinal:wyvern_roost]

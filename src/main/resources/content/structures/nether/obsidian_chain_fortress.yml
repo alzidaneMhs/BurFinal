@@ -1,0 +1,14 @@
+id: burfinal:obsidian_chain_fortress
+name: "Obsidian Chain Fortress"
+dimension: NETHER
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:blackglass_inferno_peaks, burfinal:infernal_crown_caldera]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It is chained to the ground, so that it cannot leave."
+loot-profile: burfinal:war_epic

@@ -1,0 +1,9 @@
+id: burfinal:drowned_archive
+structure: burfinal:drowned_archive
+boss: burfinal:abyssal_archivist
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>An open book lies on the altar. Its ink is still wet."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#B8C4FF>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

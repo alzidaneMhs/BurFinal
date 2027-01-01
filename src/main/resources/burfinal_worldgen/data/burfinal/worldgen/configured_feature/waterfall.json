@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:spring_feature",
+ "config": {
+  "hole_count": 1,
+  "requires_block_below": true,
+  "rock_count": 4,
+  "state": {
+   "Name": "minecraft:water",
+   "Properties": {
+    "falling": "true"
+   }
+  },
+  "valid_blocks": [
+   "minecraft:stone",
+   "minecraft:andesite",
+   "minecraft:diorite",
+   "minecraft:granite",
+   "minecraft:dirt",
+   "minecraft:calcite",
+   "minecraft:tuff",
+   "minecraft:deepslate",
+   "minecraft:moss_block",
+   "minecraft:packed_ice",
+   "minecraft:blue_ice"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+id: burfinal:shattered_sky_archipelago
+name: "Shattered Sky Archipelago"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Broken islands in the sky, connected by natural bridges."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:floating_keep, burfinal:sky_temple, burfinal:broken_airship_wreck, burfinal:aerial_trading_post, burfinal:fallen_hero_memorial]

@@ -1,0 +1,12 @@
+id: burfinal:infernal_crown_caldera
+name: "Infernal Crown Caldera"
+dimension: NETHER
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A crown of peaks around a boiling crater."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:piglin_emperors_court, burfinal:ancient_blaze_foundry, burfinal:magma_kings_forge, burfinal:obsidian_chain_fortress, burfinal:lavafall_citadel, burfinal:infernal_observatory, burfinal:lost_expedition_station, burfinal:ghast_nest_complex, burfinal:cinder_crypt, burfinal:ember_vault, burfinal:magma_reservoir, burfinal:furnace_cathedral, burfinal:broken_portal_nexus, burfinal:crimson_throne_hall, burfinal:the_first_flame_sanctum]

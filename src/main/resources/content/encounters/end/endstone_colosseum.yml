@@ -1,0 +1,9 @@
+id: burfinal:endstone_colosseum
+structure: burfinal:endstone_colosseum
+boss: burfinal:endstone_gladiator
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>There is only one line left in the list of fighters. Sign at the altar."}
+arena: burfinal:colosseum
+rules: {on-empty: RESET, empty-after: 20s, pause-limit: 5m, time-limit: 15m, cooldown: 2h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#D85A4A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

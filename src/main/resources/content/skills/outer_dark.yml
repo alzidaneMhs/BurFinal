@@ -1,0 +1,241 @@
+# What The Outer Dark can do.
+skills:
+  outer_dark/absence:
+    name: Absence
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 32, width: 5}
+    distance: "3-32"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 32.5, kind: [VOID, MAGIC]}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: REVERSE_PORTAL, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:darkness, duration: 3s, level: 1}
+  outer_dark/fall_inward:
+    name: Fall Inward
+    description: Draws everybody close and strikes right afterwards.
+    avoid: Run away from the middle as soon as you have been pulled. There is a second to do it.
+    cooldown: 18s
+    cast: 24t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 19}
+    distance: "0-19"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare}
+    actions:
+      - {type: KNOCKBACK, pull: true, strength: 2.2, lift: 0.35}
+      - {type: PARTICLE, particle: REVERSE_PORTAL, at: AREA, count: 1, spread: 0.3}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 6
+        arm: 24t
+        duration: 4t
+        every: 20t
+        particle: REVERSE_PORTAL
+        color: "#8A2BE2"
+        at: BOSS
+        actions:
+          - {type: DAMAGE, amount: 34, kind: [VOID, MAGIC]}
+          - {type: KNOCKBACK, strength: 1.2, lift: 0.5}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4, delay: 24t}
+  outer_dark/forgotten:
+    name: Forgotten
+    description: Marks the place of every fighter at once.
+    avoid: "Spread out before it comes, then leave your circle."
+    cooldown: 16s
+    cast: 20t
+    recover: 14t
+    target: ENCOUNTER_PARTICIPANTS
+    distance: "0-48"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 26t
+        duration: 4t
+        every: 20t
+        particle: REVERSE_PORTAL
+        color: "#8A2BE2"
+        at: TARGETS
+        count: 16
+        actions:
+          - {type: DAMAGE, amount: 31, kind: [VOID, MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.7}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4, delay: 26t}
+  outer_dark/unlight:
+    name: Unlight
+    description: "Shots into all directions, in several waves."
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 22
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 2
+        every: 14t
+        particle: REVERSE_PORTAL
+        color: "#8A2BE2"
+        on-hit:
+          - {type: DAMAGE, amount: 18, kind: [VOID, MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4, times: 2, every: 14t}
+  outer_dark/things_without_names:
+    name: Things Without Names
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 4}
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - type: SUMMON_ENTITY
+        entity: ENDERMAN
+        count: "2-3"
+        radius: 6
+        health: 50
+        damage: 9
+        most-alive: 5
+        lifetime: 90s
+        name: "<obfuscated>Nameless"
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 0.8}
+  outer_dark/holes:
+    name: Holes
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 5
+        arm: 24t
+        duration: 280t
+        every: 20t
+        particle: REVERSE_PORTAL
+        color: "#8A2BE2"
+        at: RANDOM
+        count: 4
+        actions:
+          - {type: DAMAGE, amount: 8, kind: [VOID, MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:darkness, duration: 2s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4}
+  outer_dark/everywhere_at_once:
+    name: Everywhere at Once
+    description: "Vanishes, appears behind its target and strikes."
+    avoid: Turn around and step back when it vanishes. The circle shows where it will hit.
+    cooldown: 11s
+    cast: 14t
+    recover: 18t
+    target: CURRENT_TARGET
+    distance: "4-24"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - {type: PARTICLE, particle: REVERSE_PORTAL, at: BOSS, count: 12, spread: 0.3}
+      - {type: TELEPORT, to: BEHIND_TARGET, distance: 2.5}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 16t
+        duration: 4t
+        every: 20t
+        particle: REVERSE_PORTAL
+        color: "#8A2BE2"
+        at: TARGETS
+        actions:
+          - {type: DAMAGE, amount: 27.5, kind: [VOID, MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4, delay: 16t}
+  outer_dark/night:
+    name: Night
+    description: A shield that holds back damage worth 5 percent of its health.
+    avoid: "Hit it with everything you have. When the shield breaks, it can hardly move."
+    cooldown: 40s
+    cast: 20t
+    recover: 4t
+    target: SELF
+    distance: "0-48"
+    tags: [defense]
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - type: SHIELD
+        percent: 5
+        duration: 14s
+        on-break:
+          - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: -0.9, duration: 4s}
+          - {type: PLAY_SOUND, sound: minecraft:item.shield.break, volume: 1.4}
+          - {type: PARTICLE, particle: REVERSE_PORTAL, at: BOSS, count: 20, spread: 0.3}
+          - {type: ACTION_BAR, text: "<white>For a moment there is light. Use it!"}
+      - {type: PARTICLE, particle: REVERSE_PORTAL, at: BOSS, count: 20, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.activate, volume: 1.4}
+  outer_dark/unmake:
+    name: Unmake
+    description: Weakens somebody who thinks they are far enough away.
+    avoid: "Stay in the middle of the group, or drink milk."
+    cooldown: 16s
+    cast: 14t
+    recover: 6t
+    target: LOWEST_HEALTH_PLAYER
+    distance: "0-40"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:darkness, duration: 6s, level: 1}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:weakness, duration: 6s, level: 1}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 6s, level: 1}
+      - {type: PARTICLE, particle: REVERSE_PORTAL, at: TARGETS, count: 20, spread: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.stare, volume: 1.4, pitch: 1.4}
+  outer_dark/horizon:
+    name: Horizon
+    description: Everything burns except for the ground right next to it.
+    avoid: "Go close to the boss, into the middle of the ring."
+    cooldown: 13s
+    cast: 36t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 20, inner-radius: 7}
+    distance: "0-20"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 35, kind: [VOID, MAGIC]}
+      - {type: PARTICLE, particle: REVERSE_PORTAL, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:darkness, duration: 4s, level: 1}
+  outer_dark/the_long_night:
+    name: The Long Night
+    description: Gathers all of its power for one enormous strike.
+    avoid: "Go to the boss: right next to it is the only safe place."
+    cooldown: 50s
+    cast: 70t
+    recover: 60t
+    weight: 14
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 30, inner-radius: 8}
+    distance: "0-32"
+    telegraph:
+      color: "#8A2BE2"
+      sound: minecraft:entity.enderman.stare
+      fill: true
+      title: "<dark_purple>There is only one light left. It is next to him."
+    actions:
+      - {type: DAMAGE, amount: 47, kind: [VOID, MAGIC], at-edge: 0.5}
+      - {type: KNOCKBACK, strength: 1.6, lift: 0.7}
+      - {type: PARTICLE, particle: REVERSE_PORTAL, at: AREA, count: 4, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4, pitch: 0.6}

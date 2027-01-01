@@ -1,0 +1,14 @@
+id: burfinal:ghast_nest_complex
+name: "Ghast Nest Complex"
+dimension: NETHER
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:ashen_titan_fields, burfinal:withered_bone_wastes, burfinal:soulfire_chasm, burfinal:infernal_crown_caldera]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Something white and wet hangs between the ribs."
+loot-profile: burfinal:treasure_rare

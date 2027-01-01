@@ -1,0 +1,180 @@
+# What Enderman Sovereign can do.
+skills:
+  enderman_sovereign/royal_prerogative:
+    name: Royal Prerogative
+    description: "Vanishes, appears behind its target and strikes."
+    avoid: Turn around and step back when it vanishes. The circle shows where it will hit.
+    cooldown: 11s
+    cast: 14t
+    recover: 18t
+    target: CURRENT_TARGET
+    distance: "4-24"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, outline: false}
+    actions:
+      - {type: PARTICLE, particle: PORTAL, at: BOSS, count: 12, spread: 0.3}
+      - {type: TELEPORT, to: BEHIND_TARGET, distance: 2.5}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 16t
+        duration: 4t
+        every: 20t
+        particle: PORTAL
+        color: "#C45CFF"
+        at: TARGETS
+        actions:
+          - {type: DAMAGE, amount: 22, kind: [MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4, delay: 16t}
+  enderman_sovereign/stare:
+    name: Stare
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 26, width: 3}
+    distance: "3-26"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 26, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: PORTAL, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 3s, level: 1}
+  enderman_sovereign/courtiers:
+    name: Courtiers
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 3}
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, outline: false}
+    actions:
+      - type: SUMMON_ENTITY
+        entity: ENDERMAN
+        count: "2"
+        radius: 6
+        health: 40
+        damage: 7.5
+        most-alive: 4
+        lifetime: 90s
+        name: "<light_purple>Courtier"
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 0.8}
+  enderman_sovereign/bow_before_me:
+    name: Bow Before Me
+    description: Draws everybody close and strikes right afterwards.
+    avoid: Run away from the middle as soon as you have been pulled. There is a second to do it.
+    cooldown: 18s
+    cast: 24t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 15}
+    distance: "0-15"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream}
+    actions:
+      - {type: KNOCKBACK, pull: true, strength: 2.2, lift: 0.35}
+      - {type: PARTICLE, particle: PORTAL, at: AREA, count: 1, spread: 0.3}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 5
+        arm: 24t
+        duration: 4t
+        every: 20t
+        particle: PORTAL
+        color: "#C45CFF"
+        at: BOSS
+        actions:
+          - {type: DAMAGE, amount: 27.5, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 1.2, lift: 0.5}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4, delay: 24t}
+  enderman_sovereign/pearls:
+    name: Pearls
+    description: "Shots into all directions, in several waves."
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 18
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 2
+        every: 14t
+        particle: PORTAL
+        color: "#C45CFF"
+        on-hit:
+          - {type: DAMAGE, amount: 14.5, kind: [MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4, times: 2, every: 14t}
+  enderman_sovereign/banishment:
+    name: Banishment
+    description: Marks the place of every fighter at once.
+    avoid: "Spread out before it comes, then leave your circle."
+    cooldown: 16s
+    cast: 20t
+    recover: 14t
+    target: ENCOUNTER_PARTICIPANTS
+    distance: "0-48"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 26t
+        duration: 4t
+        every: 20t
+        particle: REVERSE_PORTAL
+        color: "#8A2BE2"
+        at: TARGETS
+        count: 16
+        actions:
+          - {type: DAMAGE, amount: 25, kind: [VOID, MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.7}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4, delay: 26t}
+  enderman_sovereign/purple_carpet:
+    name: Purple Carpet
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 4
+        arm: 24t
+        duration: 200t
+        every: 20t
+        particle: PORTAL
+        color: "#C45CFF"
+        at: RANDOM
+        count: 4
+        actions:
+          - {type: DAMAGE, amount: 6.5, kind: [MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 2s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+  enderman_sovereign/look_away:
+    name: Look Away
+    description: Weakens somebody who thinks they are far enough away.
+    avoid: "Stay in the middle of the group, or drink milk."
+    cooldown: 16s
+    cast: 14t
+    recover: 6t
+    target: RANDOM_VALID_PLAYER
+    distance: "0-40"
+    telegraph: {color: "#C45CFF", sound: minecraft:entity.enderman.scream, outline: false}
+    actions:
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:blindness, duration: 5s, level: 1}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:nausea, duration: 5s, level: 1}
+      - {type: PARTICLE, particle: PORTAL, at: TARGETS, count: 20, spread: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.scream, volume: 1.4, pitch: 1.4}

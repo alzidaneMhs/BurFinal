@@ -1,0 +1,137 @@
+# What Bound Wither can do.
+skills:
+  reliquary_wither/black_skulls:
+    name: Black Skulls
+    description: Shoots at its target.
+    avoid: Strafe or hide behind something solid.
+    cooldown: 5s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 3
+        spread: 24
+        speed: 0.9
+        homing: 0
+        range: 36
+        particle: REVERSE_PORTAL
+        color: "#8A2BE2"
+        item: WITHER_SKELETON_SKULL
+        on-hit:
+          - {type: DAMAGE, amount: 13, kind: [VOID, MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:darkness, duration: 3s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4}
+  reliquary_wither/decay:
+    name: Decay
+    description: Shots into all directions.
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 16
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 1
+        every: 14t
+        particle: REVERSE_PORTAL
+        color: "#8A2BE2"
+        on-hit:
+          - {type: DAMAGE, amount: 12, kind: [VOID, MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4, times: 1, every: 14t}
+  reliquary_wither/wilt:
+    name: Wilt
+    description: The ground breaks open again and again around the place where its target was.
+    avoid: Leave the area. Each small circle shows a moment before where it will hit.
+    cooldown: 8s
+    cast: 24t
+    recover: 10t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "0-28"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, fill: true}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2
+        arm: 18t
+        duration: 4t
+        every: 14t
+        particle: REVERSE_PORTAL
+        color: "#8A2BE2"
+        at: RANDOM
+        times: 5
+        actions:
+          - {type: DAMAGE, amount: 17, kind: [VOID, MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4}
+  reliquary_wither/wither_armor:
+    name: Wither Armor
+    description: A shield that holds back damage worth 8 percent of its health.
+    avoid: "Hit it with everything you have. When the shield breaks, it can hardly move."
+    cooldown: 40s
+    cast: 20t
+    recover: 4t
+    target: SELF
+    distance: "0-48"
+    tags: [defense]
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - type: SHIELD
+        percent: 8
+        duration: 12s
+        on-break:
+          - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: -0.9, duration: 4s}
+          - {type: PLAY_SOUND, sound: minecraft:item.shield.break, volume: 1.4}
+          - {type: PARTICLE, particle: REVERSE_PORTAL, at: BOSS, count: 20, spread: 0.3}
+          - {type: ACTION_BAR, text: "<gray>The bones are bare. Strike!"}
+      - {type: PARTICLE, particle: REVERSE_PORTAL, at: BOSS, count: 20, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.activate, volume: 1.4}
+  reliquary_wither/reliquary_guard:
+    name: Reliquary Guard
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 5}
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, outline: false}
+    actions:
+      - type: SUMMON_ENTITY
+        entity: WITHER_SKELETON
+        count: "2"
+        radius: 6
+        health: 28
+        damage: 5
+        most-alive: 6
+        lifetime: 90s
+        equipment: {main-hand: stone_sword}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 0.8}
+  reliquary_wither/lifeless:
+    name: Lifeless
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 24, width: 4}
+    distance: "3-24"
+    telegraph: {color: "#8A2BE2", sound: minecraft:entity.enderman.stare, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 21, kind: [VOID, MAGIC]}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: REVERSE_PORTAL, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.shoot, volume: 1.4}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:darkness, duration: 3s, level: 1}

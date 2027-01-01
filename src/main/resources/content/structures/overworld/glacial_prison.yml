@@ -1,0 +1,14 @@
+id: burfinal:glacial_prison
+name: "Glacial Prison"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:frostfang_expanse]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The ice kept them fresh for their trial."
+loot-profile: burfinal:frost_rare

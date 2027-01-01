@@ -1,0 +1,126 @@
+{
+ "type": "minecraft:flat_cache",
+ "argument": {
+  "type": "minecraft:cache_2d",
+  "argument": {
+   "type": "minecraft:mul",
+   "argument1": {
+    "type": "minecraft:spline",
+    "spline": {
+     "coordinate": "burfinal:end/region_t",
+     "points": [
+      {
+       "location": -0.2578,
+       "value": -1.0,
+       "derivative": 0.0
+      },
+      {
+       "location": -0.0513,
+       "value": -1.0,
+       "derivative": 0.0
+      },
+      {
+       "location": 0.0467,
+       "value": {
+        "coordinate": "burfinal:end/region_c",
+        "points": [
+         {
+          "location": -0.4963,
+          "value": 1.0,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.2898,
+          "value": 1.0,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.1883,
+          "value": -1.0,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.0989,
+          "value": -1.0,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.0024,
+          "value": 0.8,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.0856,
+          "value": 0.8,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.1834,
+          "value": 1.0,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.3899,
+          "value": 1.0,
+          "derivative": 0.0
+         }
+        ]
+       },
+       "derivative": 0.0
+      },
+      {
+       "location": 0.2532,
+       "value": {
+        "coordinate": "burfinal:end/region_c",
+        "points": [
+         {
+          "location": -0.4963,
+          "value": 1.0,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.2898,
+          "value": 1.0,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.1883,
+          "value": -1.0,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.0989,
+          "value": -1.0,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.0024,
+          "value": 0.8,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.0856,
+          "value": 0.8,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.1834,
+          "value": 1.0,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.3899,
+          "value": 1.0,
+          "derivative": 0.0
+         }
+        ]
+       },
+       "derivative": 0.0
+      }
+     ]
+    }
+   },
+   "argument2": "burfinal:profile/islands"
+  }
+ }
+}

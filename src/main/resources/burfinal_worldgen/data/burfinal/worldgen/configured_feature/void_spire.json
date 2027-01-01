@@ -1,29 +1,38 @@
 {
-  "type": "minecraft:fossil",
-  "config": {
-    "fossil_structures": [
-      "burfinal:void_spire/rock_1",
-      "burfinal:void_spire/rock_2",
-      "burfinal:void_spire/rock_3",
-      "burfinal:void_spire/rock_4"
-    ],
-    "overlay_structures": [
-      "burfinal:void_spire/veins_1",
-      "burfinal:void_spire/veins_2",
-      "burfinal:void_spire/veins_3",
-      "burfinal:void_spire/veins_4"
-    ],
-    "fossil_processors": {
-      "processors": []
+ "type": "minecraft:fossil",
+ "config": {
+  "fossil_structures": [
+   "burfinal:landmark/void_spire_1",
+   "burfinal:landmark/void_spire_2",
+   "burfinal:landmark/void_spire_3",
+   "burfinal:landmark/void_spire_4"
+  ],
+  "overlay_structures": [
+   "burfinal:landmark/void_spire_1_veins",
+   "burfinal:landmark/void_spire_2_veins",
+   "burfinal:landmark/void_spire_3_veins",
+   "burfinal:landmark/void_spire_4_veins"
+  ],
+  "fossil_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building"
+    }
+   ]
+  },
+  "overlay_processors": {
+   "processors": [
+    {
+     "processor_type": "minecraft:block_rot",
+     "integrity": 0.55
     },
-    "overlay_processors": {
-      "processors": [
-        {
-          "processor_type": "minecraft:block_rot",
-          "integrity": 0.55
-        }
-      ]
-    },
-    "max_empty_corners_allowed": 7
-  }
+    {
+     "processor_type": "minecraft:protected_blocks",
+     "value": "#burfinal:building_only"
+    }
+   ]
+  },
+  "max_empty_corners_allowed": 5
+ }
 }

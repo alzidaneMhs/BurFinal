@@ -1,0 +1,18 @@
+id: burfinal:lost_kings_palace
+structure: burfinal:lost_kings_palace
+boss: burfinal:lost_king
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>The throne is empty. Pay your respects at the altar anyway."}
+  - type: WAVES
+    marker: altar
+    text: "<gold>The court still obeys. Defeat it."
+    waves:
+      - creatures:
+          - {entity: HUSK, count: "3-4", health: 26, damage: 7, name: "<gold>Courtier", equipment: {main-hand: golden_sword}}
+      - creatures:
+          - {entity: HUSK, count: "3", health: 34, damage: 8, name: "<gold>Royal Guard", equipment: {head: golden_helmet, main-hand: iron_spear}}
+          - {entity: SKELETON, count: "2", health: 22, damage: 5, name: "<gold>Royal Archer", equipment: {main-hand: bow}}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#FFD24A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

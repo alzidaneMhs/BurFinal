@@ -1,0 +1,48 @@
+# Coral Abomination, what the Reef Became
+id: burfinal:coral_abomination
+name: Coral Abomination
+display-name: "<#2F9FD6><bold>Coral Abomination"
+title: What the Reef Became
+category: DUNGEON_BOSS
+entity: {type: GUARDIAN, scale: 2.6, width: 2.2, height: 2.2}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {FIRE: 0.5, LIGHTNING: -0.3}
+  factors: {burpath:storm: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:coral_abomination_pack}
+ai: {profile: FLYER, hover-height: 1, preferred-range: "2-6"}
+skills:
+  - coral_abomination/bleaching_ray
+  - coral_abomination/spines
+  - coral_abomination/growing_reef
+  - coral_abomination/stinging_cloud
+  - coral_abomination/overgrow
+  - coral_abomination/riptide
+phases:
+  - id: dormant_reef
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [coral_abomination/bleaching_ray, coral_abomination/spines, coral_abomination/growing_reef, coral_abomination/stinging_cloud]
+  - id: blooming_reef
+    trigger: {type: HEALTH_PERCENT, value: 50}
+    transition: 2s
+    skills:
+      - coral_abomination/bleaching_ray
+      - coral_abomination/spines
+      - coral_abomination/growing_reef
+      - coral_abomination/stinging_cloud
+      - coral_abomination/overgrow
+      - coral_abomination/riptide
+    modifiers: {cooldown-multiplier: 0.75}
+    actions:
+      - {type: MESSAGE, text: "<#C2182B>Red growth covers its wounds."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: BLUE, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:coral_abomination}
+limit: 5
+messages:
+  appears: "<gray>The reef opens hundreds of small eyes, and one large one."
+  defeated: "<gray>The Abomination falls apart into coral, and small fish move in at once."

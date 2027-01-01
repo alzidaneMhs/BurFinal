@@ -1,0 +1,67 @@
+# Heir of the Crimson Throne, born of Nylium and Blood
+id: burfinal:crimson_throne
+name: Heir of the Crimson Throne
+display-name: "<#C2182B><bold>Heir of the Crimson Throne"
+title: Born of Nylium and Blood
+category: RAID_BOSS
+entity: {type: HOGLIN, scale: 2.1, width: 2.9, height: 2.9}
+attributes: {max-health: 4000, attack-damage: 17, armor: 10, knockback-resistance: 1, movement-speed: 0.28, step-height: 1.2}
+combat:
+  mode: VANILLA_ENHANCED
+  target-range: 56
+  leash-range: 64
+  damage-cap: {enabled: true, max-per-hit: 240, max-per-second: 600}
+  resistances: {MAGIC: 0.2}
+  factors: {burpath:frost: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:crimson_throne_pack}
+ai: {profile: AGGRESSIVE_GUARDIAN}
+skills:
+  - crimson_throne/gore
+  - crimson_throne/tremor
+  - crimson_throne/crimson_growth
+  - crimson_throne/blood_spores
+  - crimson_throne/throne_guard
+  - crimson_throne/royal_blood
+  - crimson_throne/bloodlust
+  - crimson_throne/weeping_vines
+phases:
+  - id: heir
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [crimson_throne/gore, crimson_throne/tremor, crimson_throne/crimson_growth, crimson_throne/blood_spores]
+  - id: pretender
+    trigger: {type: HEALTH_PERCENT, value: 66}
+    transition: 2s
+    skills:
+      - crimson_throne/gore
+      - crimson_throne/tremor
+      - crimson_throne/crimson_growth
+      - crimson_throne/blood_spores
+      - crimson_throne/throne_guard
+      - crimson_throne/royal_blood
+      - crimson_throne/weeping_vines
+    modifiers: {cooldown-multiplier: 0.85}
+    actions:
+      - {type: MESSAGE, text: "<#C2182B>The throne bleeds. The Heir drinks."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+  - id: usurper
+    trigger: {type: HEALTH_PERCENT, value: 28}
+    transition: 2s
+    skills:
+      - crimson_throne/gore
+      - crimson_throne/tremor
+      - crimson_throne/crimson_growth
+      - crimson_throne/blood_spores
+      - crimson_throne/throne_guard
+      - crimson_throne/bloodlust
+      - crimson_throne/weeping_vines
+    modifiers: {damage-multiplier: 1.3, speed-multiplier: 1.15, cooldown-multiplier: 0.65}
+    bar-color: WHITE
+    actions:
+      - {type: MESSAGE, text: "<#C2182B>There is no throne left to defend. Only pride."}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: RED, overlay: NOTCHED_6, darken-sky: false, fog: false, range: 96}
+rewards: {table: burfinal:crimson_throne}
+limit: 2
+messages:
+  appears: "<gray>Both guards have fallen. What sits on the throne is not a piglin."
+  defeated: "<gray>The Heir falls down the stairs of his own throne."

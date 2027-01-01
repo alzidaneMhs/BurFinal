@@ -1,0 +1,12 @@
+id: burfinal:astral_shard_archipelago
+name: "Astral Shard Archipelago"
+dimension: END
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Many small islands with crystals."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:endwatch_spire, burfinal:voidwalker_shrine, burfinal:astral_observatory, burfinal:starless_library, burfinal:fallen_endship, burfinal:astral_dockyard, burfinal:gravity_anomaly_station, burfinal:floating_end_bastion, burfinal:shardkeeper_tower, burfinal:celestial_prison, burfinal:broken_moon_shrine, burfinal:the_last_pilgrim_camp, burfinal:astral_forge, burfinal:heart_of_the_end_sanctum]

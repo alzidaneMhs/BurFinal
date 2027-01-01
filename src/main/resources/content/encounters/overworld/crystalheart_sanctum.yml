@@ -1,0 +1,13 @@
+id: burfinal:crystalheart_sanctum
+structure: burfinal:crystalheart_sanctum
+boss: burfinal:crystalheart_sovereign
+trigger: STRUCTURE_INTERACTION
+wards: {marker: pylon, hits: 5}
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>The heart lies behind a veil. Touch the altar to lift it."}
+arena: burfinal:ruins
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 30m, cooldown: 6h, failure-cooldown: 1m, locks-loot: true}
+messages:
+  begins: "<#E79BFF>The pylons protect the heart. Destroy their crystals first!"
+  won: "<#FFD24A>The place is quiet. It will stay like this for a while."
+  lost: "<gray>The place falls asleep again. It will remember you."

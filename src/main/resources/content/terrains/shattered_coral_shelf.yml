@@ -1,0 +1,12 @@
+id: burfinal:shattered_coral_shelf
+name: "Shattered Coral Shelf"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A bright reef in steps, broken by deeper channels."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:sunken_chapel, burfinal:sunken_city, burfinal:drowned_archive, burfinal:leviathan_lighthouse, burfinal:coastal_smuggler_den, burfinal:tidebound_temple]

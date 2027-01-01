@@ -1,0 +1,12 @@
+id: burfinal:ancient_impact_basin
+name: "Ancient Impact Basin"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A crater with a high rim and metal from the sky."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:ruined_caravan_camp, burfinal:starfall_observatory, burfinal:colossal_skeleton_site, burfinal:ancient_battlefield, burfinal:desert_glass_pyramid, burfinal:canyon_colossus_gate]

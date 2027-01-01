@@ -1,0 +1,10 @@
+id: burfinal:skygrave_citadel
+structure: burfinal:skygrave_citadel
+boss: burfinal:astral_regent
+trigger: BOSS_SUMMON
+stages:
+  - {type: TOUCH, marker: seal, text: "<gray>Four seals keep the throne locked. Touch all of them.", keep: true}
+  - {type: TOUCH, marker: altar, text: "<gray>The throne asks for two star fragments.", item: {id: star_fragment, amount: 2, consumed: true}}
+arena: burfinal:citadel
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 45m, cooldown: 12h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#7FA8FF>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

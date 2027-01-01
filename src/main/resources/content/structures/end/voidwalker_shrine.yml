@@ -1,0 +1,14 @@
+id: burfinal:voidwalker_shrine
+name: "Voidwalker Shrine"
+dimension: END
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:silent_expanse, burfinal:pale_endstone_barrens, burfinal:voidfall_cliffs, burfinal:obsidian_starfall_craters, burfinal:chorus_cathedral_groves, burfinal:astral_shard_archipelago, burfinal:gravity_broken_islands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Footprints lead over the edge, and go on."
+loot-profile: burfinal:faith_common

@@ -1,0 +1,103 @@
+# A crystal that beats. Made from ordinary blocks.
+id: burfinal:crystalheart_sovereign
+parts:
+  - {id: heart, item: minecraft:pearlescent_froglight, position: [0, 1.9, 0], rotation: [45, 0, 35], scale: [1.7, 1.7, 1.7], light: 15}
+  - {id: facet_1, item: minecraft:amethyst_block, position: [0, 1.9, 0], rotation: [20, 45, 0], scale: [1.75, 1.75, 1.75], light: 12}
+  - {id: facet_2, item: minecraft:amethyst_block, position: [0, 1.9, 0], rotation: [0, 20, 45], scale: [1.75, 1.75, 1.75], light: 12}
+  - id: crack
+    item: minecraft:magenta_stained_glass
+    position: [0, 1.9, 0]
+    rotation: [10, 70, 20]
+    scale: [1.95, 1.95, 1.95]
+    light: 15
+    states: [arrhythmia]
+  - {id: shards, item: minecraft:stone, position: [0, 1.9, 0], rotation: [12, 0, 0], scale: [0, 0, 0]}
+  - {id: shards_1, parent: shards, item: minecraft:amethyst_block, position: [0, 0, 2.4], rotation: [15, 0, 20], scale: [0.3, 1, 0.3], light: 12}
+  - id: shards_2
+    parent: shards
+    item: minecraft:purple_stained_glass
+    position: [1.697, 0, 1.697]
+    rotation: [15, 45, 20]
+    scale: [0.3, 1, 0.3]
+    light: 12
+  - {id: shards_3, parent: shards, item: minecraft:amethyst_block, position: [2.4, 0, 0], rotation: [15, 90, 20], scale: [0.3, 1, 0.3], light: 12}
+  - id: shards_4
+    parent: shards
+    item: minecraft:purple_stained_glass
+    position: [1.697, 0, -1.697]
+    rotation: [15, 135, 20]
+    scale: [0.3, 1, 0.3]
+    light: 12
+  - {id: shards_5, parent: shards, item: minecraft:amethyst_block, position: [0, 0, -2.4], rotation: [15, 180, 20], scale: [0.3, 1, 0.3], light: 12}
+  - id: shards_6
+    parent: shards
+    item: minecraft:purple_stained_glass
+    position: [-1.697, 0, -1.697]
+    rotation: [15, 225, 20]
+    scale: [0.3, 1, 0.3]
+    light: 12
+  - {id: shards_7, parent: shards, item: minecraft:amethyst_block, position: [-2.4, 0, 0], rotation: [15, 270, 20], scale: [0.3, 1, 0.3], light: 12}
+  - id: shards_8
+    parent: shards
+    item: minecraft:purple_stained_glass
+    position: [-1.697, 0, 1.697]
+    rotation: [15, 315, 20]
+    scale: [0.3, 1, 0.3]
+    light: 12
+animations:
+  idle:
+    length: 40t
+    loop: true
+    tracks:
+      heart:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 6t, scale: [1.2, 1.2, 1.2]}
+        - {at: 12t, scale: [1, 1, 1]}
+        - {at: 18t, scale: [1.12, 1.12, 1.12]}
+        - {at: 26t, scale: [1, 1, 1]}
+        - {at: 40t, scale: [1, 1, 1]}
+      facet_1:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 7t, scale: [1.2, 1.2, 1.2]}
+        - {at: 14t, scale: [1, 1, 1]}
+        - {at: 40t, scale: [1, 1, 1]}
+      facet_2:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 8t, scale: [1.2, 1.2, 1.2]}
+        - {at: 16t, scale: [1, 1, 1]}
+        - {at: 40t, scale: [1, 1, 1]}
+  hurt:
+    length: 8t
+    loop: false
+    tracks:
+      heart:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 3t, scale: [0.85, 0.85, 0.85]}
+        - {at: 8t, scale: [1, 1, 1]}
+  cast:
+    length: 24t
+    loop: false
+    tracks:
+      heart:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 18t, scale: [0.75, 0.75, 0.75]}
+        - {at: 24t, scale: [1.25, 1.25, 1.25]}
+      shards:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 24t, rotation: [0, 180, 0]}
+  death:
+    length: 40t
+    loop: false
+    tracks:
+      heart:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 12t, scale: [1.4, 1.4, 1.4]}
+        - {at: 40t, scale: [0, 0, 0]}
+      facet_1:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 12t, scale: [1.4, 1.4, 1.4]}
+        - {at: 40t, scale: [0, 0, 0]}
+      facet_2:
+        - {at: 0t, scale: [1, 1, 1]}
+        - {at: 12t, scale: [1.4, 1.4, 1.4]}
+        - {at: 40t, scale: [0, 0, 0]}

@@ -1,0 +1,14 @@
+id: burfinal:mossbound_shrine
+name: "Mossbound Shrine"
+dimension: OVERWORLD
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:elderwood_expanse, burfinal:mistfall_valley, burfinal:verdant_giant_steps, burfinal:elderwild_reach, burfinal:thornveil_jungle, burfinal:emerald_sinkhole_fields, burfinal:hanging_garden_isles, burfinal:blackwater_marshlands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The stone hums when it rains."
+loot-profile: burfinal:faith_common

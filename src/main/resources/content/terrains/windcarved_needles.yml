@@ -1,0 +1,12 @@
+id: burfinal:windcarved_needles
+name: "Windcarved Needles"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "A maze of narrow rock towers shaped by wind."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:ruined_caravan_camp, burfinal:bandit_hideout, burfinal:broken_airship_wreck, burfinal:windcaller_altar, burfinal:wyvern_roost, burfinal:desert_glass_pyramid, burfinal:buried_sandstone_city]

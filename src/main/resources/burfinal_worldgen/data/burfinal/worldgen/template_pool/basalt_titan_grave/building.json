@@ -1,0 +1,16 @@
+{
+ "fallback": "minecraft:empty",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "burfinal:nether/basalt_titan_grave",
+    "projection": "rigid",
+    "processors": {
+     "processors": []
+    }
+   }
+  }
+ ]
+}

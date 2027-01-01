@@ -1,0 +1,214 @@
+# What The First Flame can do.
+skills:
+  first_flame/first_spark:
+    name: First Spark
+    description: "Shots into all directions, in several waves."
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 20
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 2
+        every: 14t
+        particle: FLAME
+        color: "#FF8C1A"
+        on-hit:
+          - {type: DAMAGE, amount: 18, kind: [FIRE], fire: 60t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4, times: 2, every: 14t}
+  first_flame/prometheus:
+    name: Prometheus
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 30, width: 4}
+    distance: "3-30"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 32.5, kind: [FIRE], fire: 60t}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: FLAME, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+  first_flame/hearths:
+    name: Hearths
+    description: The ground breaks open again and again around the place where its target was.
+    avoid: Leave the area. Each small circle shows a moment before where it will hit.
+    cooldown: 8s
+    cast: 24t
+    recover: 10t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "0-28"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, fill: true}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2
+        arm: 18t
+        duration: 4t
+        every: 14t
+        particle: FLAME
+        color: "#FF8C1A"
+        at: RANDOM
+        times: 8
+        actions:
+          - {type: DAMAGE, amount: 26, kind: [FIRE], fire: 60t}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+  first_flame/eternal_fire:
+    name: Eternal Fire
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 4
+        arm: 24t
+        duration: 280t
+        every: 20t
+        particle: FLAME
+        color: "#FF8C1A"
+        at: RANDOM
+        count: 4
+        actions:
+          - {type: DAMAGE, amount: 8, kind: [FIRE], fire: 60t}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+  first_flame/burning_sky:
+    name: Burning Sky
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 17}
+    distance: "0-25"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: FLAME
+        color: "#FF8C1A"
+        at: RANDOM
+        times: 14
+        actions:
+          - {type: DAMAGE, amount: 28.5, kind: [FIRE], fire: 60t}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4, times: 4, every: 18t}
+  first_flame/children_of_flame:
+    name: Children of Flame
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 4}
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false}
+    actions:
+      - type: SUMMON_ENTITY
+        entity: BLAZE
+        count: "2-3"
+        radius: 6
+        health: 30
+        damage: 8
+        most-alive: 5
+        lifetime: 90s
+        name: "<gold>Child of the Flame"
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 0.8}
+  first_flame/hearthfire:
+    name: Hearthfire
+    description: Everything burns except for the ground right next to it.
+    avoid: "Go close to the boss, into the middle of the ring."
+    cooldown: 13s
+    cast: 36t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 17, inner-radius: 6}
+    distance: "0-17"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 35, kind: [FIRE], fire: 60t}
+      - {type: PARTICLE, particle: FLAME, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+  first_flame/rekindle:
+    name: Rekindle
+    description: Heals 6 percent of its health if nobody stops it.
+    avoid: "Deal 80 damage while it casts, and it is interrupted."
+    cooldown: 45s
+    cast: 80t
+    recover: 10t
+    target: SELF
+    distance: "0-48"
+    interrupt-damage: 80
+    condition: {health-below: 70}
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, outline: false, action-bar: "<yellow>It is healing. Interrupt it!"}
+    actions:
+      - {type: HEAL, percent: 6}
+      - {type: PARTICLE, particle: FLAME, at: BOSS, count: 25, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.power_select, volume: 1.4}
+    on-cancel:
+      - {type: PLAY_SOUND, sound: minecraft:entity.item.break, volume: 1.4}
+      - {type: PARTICLE, particle: FLAME, at: BOSS, count: 10, spread: 0.3}
+  first_flame/everything_burns:
+    name: Everything Burns
+    description: Marks the place of every fighter at once.
+    avoid: "Spread out before it comes, then leave your circle."
+    cooldown: 16s
+    cast: 20t
+    recover: 14t
+    target: ENCOUNTER_PARTICIPANTS
+    distance: "0-48"
+    telegraph: {color: "#35D6E6", sound: minecraft:particle.soul_escape, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 26t
+        duration: 4t
+        every: 20t
+        particle: SOUL_FIRE_FLAME
+        color: "#35D6E6"
+        at: TARGETS
+        count: 16
+        actions:
+          - {type: DAMAGE, amount: 31, kind: [FIRE, MAGIC], fire: 40t}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.7}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4, delay: 26t}
+  first_flame/before_the_dark:
+    name: Before the Dark
+    description: Gathers all of its power for one enormous strike.
+    avoid: "Go to the boss: right next to it is the only safe place."
+    cooldown: 50s
+    cast: 70t
+    recover: 60t
+    weight: 14
+    target: AREA_AROUND_BOSS
+    area: {shape: RING, radius: 28, inner-radius: 7}
+    distance: "0-32"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, fill: true, title: "<gold>Let there be light."}
+    actions:
+      - {type: DAMAGE, amount: 47, kind: [FIRE], fire: 60t, at-edge: 0.5}
+      - {type: KNOCKBACK, strength: 1.6, lift: 0.7}
+      - {type: PARTICLE, particle: FLAME, at: AREA, count: 4, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.generic.explode, volume: 1.4, pitch: 0.6}

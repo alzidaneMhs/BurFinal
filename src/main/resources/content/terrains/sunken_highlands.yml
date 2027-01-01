@@ -1,0 +1,12 @@
+id: burfinal:sunken_highlands
+name: "Sunken Highlands"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Wide highlands with collapsed basins that shelter ruins."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:forgotten_chapel, burfinal:ancient_observatory, burfinal:cliffside_fortress, burfinal:giants_stair_hall, burfinal:titan_burial_ground, burfinal:ancient_battlefield, burfinal:fallen_hero_memorial, burfinal:royal_ruins, burfinal:lost_kings_palace]

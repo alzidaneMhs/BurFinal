@@ -1,0 +1,14 @@
+id: burfinal:elderwood_observatory
+name: "Elderwood Observatory"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:elderwild_reach]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The branches were trained to point at the same star."
+loot-profile: burfinal:lore_rare

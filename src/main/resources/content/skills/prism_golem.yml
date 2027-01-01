@@ -1,0 +1,121 @@
+# What Prism Golem can do.
+skills:
+  prism_golem/refracted_light:
+    name: Refracted Light
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 24, width: 3}
+    distance: "3-24"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 21, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: END_ROD, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4}
+  prism_golem/spectrum:
+    name: Spectrum
+    description: "Four lines at once, in the shape of a cross."
+    avoid: Stand between the lines.
+    cooldown: 12s
+    cast: 32t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CROSS, radius: 16, width: 3}
+    distance: "0-16"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 20.5, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.6}
+      - {type: PARTICLE, particle: END_ROD, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4}
+  prism_golem/facet_break:
+    name: Facet Break
+    description: Strikes the ground around itself.
+    avoid: "Leave the circle before it hits, or jump back in right afterwards."
+    cooldown: 9s
+    cast: 28t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 7}
+    distance: "0-8"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 18.5, kind: [MAGIC], at-edge: 0.7}
+      - {type: KNOCKBACK, strength: 1, lift: 0.45}
+      - {type: PARTICLE, particle: END_ROD, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4}
+  prism_golem/polished:
+    name: Polished
+    description: A shield that holds back damage worth 9 percent of its health.
+    avoid: "Hit it with everything you have. When the shield breaks, it can hardly move."
+    cooldown: 40s
+    cast: 20t
+    recover: 4t
+    target: SELF
+    distance: "0-48"
+    tags: [defense]
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, outline: false}
+    actions:
+      - type: SHIELD
+        percent: 9
+        duration: 14s
+        on-break:
+          - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: -0.9, duration: 4s}
+          - {type: PLAY_SOUND, sound: minecraft:item.shield.break, volume: 1.4}
+          - {type: PARTICLE, particle: END_ROD, at: BOSS, count: 20, spread: 0.3}
+          - {type: ACTION_BAR, text: "<light_purple>The facets shatter. It is blind for a moment!"}
+      - {type: PARTICLE, particle: END_ROD, at: BOSS, count: 20, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.activate, volume: 1.4}
+  prism_golem/shatter:
+    name: Shatter
+    description: "Shots into all directions, in several waves."
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 16
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 2
+        every: 14t
+        particle: END_ROD
+        color: "#E79BFF"
+        on-hit:
+          - {type: DAMAGE, amount: 12, kind: [MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4, times: 2, every: 14t}
+  prism_golem/growing_shards:
+    name: Growing Shards
+    description: The ground breaks open again and again around the place where its target was.
+    avoid: Leave the area. Each small circle shows a moment before where it will hit.
+    cooldown: 8s
+    cast: 24t
+    recover: 10t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 6}
+    distance: "0-28"
+    telegraph: {color: "#E79BFF", sound: minecraft:block.amethyst_block.resonate, fill: true}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2
+        arm: 18t
+        duration: 4t
+        every: 14t
+        particle: END_ROD
+        color: "#E79BFF"
+        at: RANDOM
+        times: 6
+        actions:
+          - {type: DAMAGE, amount: 17, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.2, lift: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:block.amethyst_block.break, volume: 1.4}

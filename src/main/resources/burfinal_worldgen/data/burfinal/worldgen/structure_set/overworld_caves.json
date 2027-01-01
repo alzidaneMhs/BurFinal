@@ -1,0 +1,34 @@
+{
+ "structures": [
+  {
+   "structure": "burfinal:abandoned_mine_complex",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:deep_delver_station",
+   "weight": 280
+  },
+  {
+   "structure": "burfinal:underground_dwarven_hall",
+   "weight": 100
+  },
+  {
+   "structure": "burfinal:crystalheart_sanctum",
+   "weight": 50
+  },
+  {
+   "structure": "burfinal:cathedral_of_roots",
+   "weight": 100
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 24,
+  "separation": 9,
+  "salt": 65470499,
+  "exclusion_zone": {
+   "other_set": "burfinal:overworld",
+   "chunk_count": 6
+  }
+ }
+}

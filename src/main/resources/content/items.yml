@@ -1,0 +1,131 @@
+# Items of BurFinal. Other files use them as burfinal:<name>, and /burfinal give hands them out.
+# Each can have an item-model from a resource pack. Items that players already own keep the look they had.
+guide:
+  name: "Wanderer's Guide"
+  material: BOOK
+  rarity: UNCOMMON
+  description: Right-click to read what there is to do. It knows the way.
+  max-stack: 1
+rift_shard:
+  name: Rift Shard
+  material: AMETHYST_SHARD
+  rarity: RARE
+  description: A splinter of the obelisk. Two of them wake the Hollow Sovereign in a Null Temple.
+solar_ember: {name: Solar Ember, material: BLAZE_POWDER, rarity: RARE, description: It never goes out. Two of them light the Solar Crucible.}
+silent_chime: {name: Silent Chime, material: BELL, rarity: EPIC, description: You can see that it rings. The Silent Archive collects such things.}
+winter_seal:
+  name: Winter Seal
+  material: HEART_OF_THE_SEA
+  rarity: RARE
+  description: Two of these are missing from the altar of a Frostbound Cathedral.
+storm_core: {name: Storm Core, material: HEAVY_CORE, rarity: RARE, description: It hums when clouds come up. A Stormglass Spire needs two of them.}
+bloom_spore:
+  name: Bloom Spore
+  material: SPORE_BLOSSOM
+  rarity: RARE
+  description: "It wants to be planted, in a Verdant Reliquary or a Spore Cathedral."
+prism_lens: {name: Prism Lens, material: PRISMARINE_CRYSTALS, rarity: RARE, description: Fits into the altar of a Resonance Observatory.}
+star_fragment:
+  name: Star Fragment
+  material: NETHER_STAR
+  rarity: EPIC
+  description: "The throne of the Skygrave Citadel asks for two, and so does the Outer Dark."
+hollow_sovereign_trophy:
+  name: Hollow Crown
+  material: GOLDEN_HELMET
+  rarity: LEGENDARY
+  description: It is always a little too large for whoever wears it.
+  max-stack: 1
+dying_sun_trophy:
+  name: Last Ember of the Sun
+  material: FIRE_CHARGE
+  rarity: LEGENDARY
+  description: It will be warm for another million years.
+  max-stack: 1
+crimson_leviathan_trophy: {name: Leviathan Scale, material: NAUTILUS_SHELL, rarity: MYTHIC, description: "On stormy nights, it is wet.", max-stack: 1}
+winter_sovereign_trophy:
+  name: "Sovereign's Snowflake"
+  material: SNOWBALL
+  rarity: LEGENDARY
+  description: It does not melt. It has been tried.
+  max-stack: 1
+first_bloom_trophy:
+  name: Petal of the First Spring
+  material: PINK_PETALS
+  rarity: LEGENDARY
+  description: It still smells of that morning.
+  max-stack: 1
+crown_of_the_tempest_trophy: {name: Bottled Tempest, material: WIND_CHARGE, rarity: LEGENDARY, description: Do not open., max-stack: 1}
+blooming_horror_trophy: {name: Hymnal of Spores, material: BOOK, rarity: LEGENDARY, description: The notes have grown since yesterday., max-stack: 1}
+resonant_architect_trophy:
+  name: "Architect's Tuning Fork"
+  material: AMETHYST_SHARD
+  rarity: LEGENDARY
+  description: Every tone it makes is the right one.
+  max-stack: 1
+astral_regent_trophy: {name: "Regent's Star Chart", material: NETHER_STAR, rarity: MYTHIC, description: One star on it has your name., max-stack: 1}
+aerial_sentinel_trophy: {name: "Sentinel's Feather", material: FEATHER, rarity: LEGENDARY, description: It falls upward., max-stack: 1}
+hoard_dragon_trophy: {name: The Missing Coin, material: GOLD_NUGGET, rarity: LEGENDARY, description: So it was you., max-stack: 1}
+crystalheart_sovereign_trophy:
+  name: Shard of the Heart
+  material: HEART_OF_THE_SEA
+  rarity: LEGENDARY
+  description: It beats when nobody is looking.
+  max-stack: 1
+lost_king_trophy:
+  name: Ring of the Lost King
+  material: GOLD_INGOT
+  rarity: LEGENDARY
+  description: There is a name engraved on the inside. It is scratched out.
+  max-stack: 1
+drowned_monarch_trophy:
+  name: "Monarch's Last Page"
+  material: PAPER
+  rarity: LEGENDARY
+  description: "Dry, for the first time in centuries."
+  max-stack: 1
+piglin_emperor_trophy: {name: Imperial Decree, material: PAPER, rarity: LEGENDARY, description: You are hereby declared to be gold., max-stack: 1}
+soulflame_hierophant_trophy:
+  name: Blue Candle
+  material: BLUE_CANDLE
+  rarity: LEGENDARY
+  description: It has burned for a thousand years and is not one bit shorter.
+  max-stack: 1
+magma_king_trophy: {name: Cooled Crown, material: NETHERITE_SCRAP, rarity: LEGENDARY, description: His best work., max-stack: 1}
+crimson_throne_trophy:
+  name: Splinter of the Throne
+  material: CRIMSON_FUNGUS
+  rarity: LEGENDARY
+  description: "It grows, very slowly, back into a throne."
+  max-stack: 1
+first_flame_trophy:
+  name: Spark of the First Flame
+  material: BLAZE_POWDER
+  rarity: MYTHIC
+  description: All other fires are its children.
+  max-stack: 1
+voidglass_sentinel_trophy:
+  name: Certificate of the Third Trial
+  material: PURPLE_STAINED_GLASS_PANE
+  rarity: LEGENDARY
+  description: Your reflection in it salutes.
+  max-stack: 1
+relic_guardian_trophy:
+  name: "Dragon's Milk Tooth"
+  material: BONE
+  rarity: LEGENDARY
+  description: She was only four hundred years old.
+  max-stack: 1
+enderman_sovereign_trophy:
+  name: "Sovereign's Gaze"
+  material: ENDER_EYE
+  rarity: LEGENDARY
+  description: Do not look at it for too long.
+  max-stack: 1
+heart_of_the_end_trophy: {name: Echo of a Heartbeat, material: ECHO_SHARD, rarity: LEGENDARY, description: Hold it to your ear., max-stack: 1}
+outer_dark_trophy:
+  name: A Piece of Nothing
+  material: BLACK_DYE
+  rarity: MYTHIC
+  description: It weighs exactly as much as you think it does.
+  max-stack: 1

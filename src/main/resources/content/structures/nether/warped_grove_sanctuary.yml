@@ -1,0 +1,14 @@
+id: burfinal:warped_grove_sanctuary
+name: "Warped Grove Sanctuary"
+dimension: NETHER
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:warped_sky_bridges]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Endermen look at the ground here."
+loot-profile: burfinal:nature_uncommon

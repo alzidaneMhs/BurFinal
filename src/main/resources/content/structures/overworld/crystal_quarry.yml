@@ -1,0 +1,14 @@
+id: burfinal:crystal_quarry
+name: "Crystal Quarry"
+dimension: OVERWORLD
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:crystalback_range, burfinal:moonlit_chalk_cliffs, burfinal:crystal_reverie]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The workers left their tools. The crystals grew over them."
+loot-profile: burfinal:mine_uncommon

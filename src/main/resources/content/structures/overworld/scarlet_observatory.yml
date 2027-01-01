@@ -1,0 +1,14 @@
+id: burfinal:scarlet_observatory
+name: "Scarlet Observatory"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:scarlet_tide]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The tides were measured here until they began to measure back."
+loot-profile: burfinal:sea_rare

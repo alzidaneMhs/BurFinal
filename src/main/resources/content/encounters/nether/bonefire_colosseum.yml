@@ -1,0 +1,17 @@
+id: burfinal:bonefire_colosseum
+structure: burfinal:bonefire_colosseum
+boss: burfinal:bonefire_champion
+trigger: STRUCTURE_INTERACTION
+stages:
+  - {type: TOUCH, marker: altar, text: "<gray>Enter your name at the altar, and the games begin."}
+  - type: WAVES
+    marker: altar
+    text: "<yellow>The preliminary rounds! The crowd is restless."
+    waves:
+      - creatures:
+          - {entity: SKELETON, count: "4", health: 20, damage: 5, name: "<yellow>Contender", equipment: {main-hand: stone_sword}}
+      - creatures:
+          - {entity: WITHER_SKELETON, count: "3", health: 34, damage: 8, name: "<yellow>Veteran", equipment: {main-hand: stone_axe}}
+arena: burfinal:colosseum
+rules: {on-empty: PAUSE, empty-after: 20s, pause-limit: 5m, time-limit: 20m, cooldown: 3h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#D85A4A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

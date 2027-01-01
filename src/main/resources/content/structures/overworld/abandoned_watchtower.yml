@@ -1,0 +1,14 @@
+id: burfinal:abandoned_watchtower
+name: "Abandoned Watchtower"
+dimension: OVERWORLD
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:golden_prairie_waves, burfinal:sunken_highlands, burfinal:celestial_monolith_fields, burfinal:floating_crown_isles, burfinal:titans_staircase, burfinal:elderwood_expanse, burfinal:mistfall_valley, burfinal:verdant_giant_steps, burfinal:elderwild_reach, burfinal:windcarved_needles, burfinal:thunderhead_highlands, burfinal:leviathan_coast]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Its fire went out long ago. Nobody came to ask why."
+loot-profile: burfinal:war_common

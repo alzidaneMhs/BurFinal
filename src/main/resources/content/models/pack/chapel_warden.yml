@@ -1,0 +1,519 @@
+# A knight who stayed in the chapel to pray, until only bones were left in his armor.
+# For players with the resource pack. Everybody else sees the item of each part. Made by tools/burgen/looks_*.py.
+id: burfinal:chapel_warden_pack
+resource-pack: {pack-id: burfinal:visuals, least-version: 2}
+parts:
+  - id: body
+    item-model: burfinal:chapel_warden/body
+    position: [0, 1.121, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:gold_block
+    without-pack:
+      position: [0, 0.155, 0.026]
+      scale: [0.685, 0.494, 0.448]
+  - id: chest
+    parent: body
+    item-model: burfinal:chapel_warden/chest
+    position: [0, 0.369, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:gold_block
+    without-pack:
+      position: [0, 0.244, 0.018]
+      scale: [0.725, 0.62, 0.432]
+  - id: head
+    parent: chest
+    item-model: burfinal:chapel_warden/head
+    position: [0, 0.554, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:bone_block
+    without-pack:
+      position: [0, 0.306, 0]
+      scale: [0.672, 0.679, 0.672]
+    looks: true
+  - id: arm_left
+    parent: chest
+    item-model: burfinal:chapel_warden/arm_left
+    position: [0.488, 0.455, 0]
+    rotation: [4, 0, 10]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:gold_block
+    without-pack:
+      position: [0.032, 0.079, 0]
+      scale: [0.396, 0.264, 0.461]
+  - id: fore_left
+    parent: arm_left
+    item-model: burfinal:chapel_warden/fore_left
+    position: [0, -0.641, 0]
+    rotation: [-36, 0, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:gold_block
+    without-pack:
+      position: [0, -0.32, 0]
+      scale: [0.303, 0.641, 0.303]
+  - id: leg_left
+    parent: body
+    item-model: burfinal:chapel_warden/leg_left
+    position: [0.155, 0, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:gold_block
+    without-pack:
+      position: [0, -0.247, 0]
+      scale: [0.369, 0.626, 0.382]
+  - id: shin_left
+    parent: leg_left
+    item-model: burfinal:chapel_warden/shin_left
+    position: [0, -0.56, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:gold_block
+    without-pack:
+      position: [0, -0.227, 0.053]
+      scale: [0.343, 0.666, 0.409]
+  - id: arm_right
+    parent: chest
+    item-model: burfinal:chapel_warden/arm_right
+    position: [-0.488, 0.455, 0]
+    rotation: [4, 0, -10]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:gold_block
+    without-pack:
+      position: [-0.032, 0.079, 0]
+      scale: [0.396, 0.264, 0.461]
+  - id: fore_right
+    parent: arm_right
+    item-model: burfinal:chapel_warden/fore_right
+    position: [0, -0.641, 0]
+    rotation: [-36, 0, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:gold_block
+    without-pack:
+      position: [0, -0.32, 0]
+      scale: [0.303, 0.641, 0.303]
+  - id: leg_right
+    parent: body
+    item-model: burfinal:chapel_warden/leg_right
+    position: [-0.155, 0, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:gold_block
+    without-pack:
+      position: [0, -0.247, 0]
+      scale: [0.369, 0.626, 0.382]
+  - id: shin_right
+    parent: leg_right
+    item-model: burfinal:chapel_warden/shin_right
+    position: [0, -0.56, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:gold_block
+    without-pack:
+      position: [0, -0.227, 0.053]
+      scale: [0.343, 0.666, 0.409]
+  - id: cape_1
+    parent: chest
+    item-model: burfinal:chapel_warden/cape_1
+    position: [0, 0.521, -0.237]
+    rotation: [6, 0, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:white_wool
+    without-pack:
+      position: [0, -0.452, -0.02]
+      scale: [0.725, 0.943, 0.053]
+  - id: cape_2
+    parent: cape_1
+    item-model: burfinal:chapel_warden/cape_2
+    position: [0, -0.923, 0]
+    rotation: [3, 0, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:white_wool
+    without-pack:
+      position: [0, -0.452, -0.02]
+      scale: [0.804, 0.943, 0.053]
+  - id: weapon
+    parent: fore_right
+    item-model: burfinal:chapel_warden/weapon
+    position: [0, -0.561, 0]
+    rotation: [98, 0, 0]
+    scale: [1.371, 1.371, 1.371]
+    item: minecraft:iron_block
+    without-pack:
+      position: [0, 1.008, 0]
+      scale: [0.066, 1.384, 0.316]
+  - id: shield
+    parent: fore_left
+    item-model: burfinal:chapel_warden/shield
+    position: [0.165, -0.32, 0]
+    rotation: [18, 0, 0]
+    scale: [1.054, 1.054, 1.054]
+    item: minecraft:white_wool
+    without-pack:
+      position: [0, 0, 0]
+      scale: [0.119, 0.976, 0.712]
+  - id: halo
+    parent: head
+    item-model: burfinal:chapel_warden/halo
+    position: [0, 0.791, -0.303]
+    scale: [1.054, 1.054, 1.054]
+    states: [requiem]
+    light: 15
+animations:
+  idle:
+    length: 70t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, position: [0, 0, 0]}
+        - {at: 35t, position: [0, -0.023, 0]}
+        - {at: 70t, position: [0, 0, 0]}
+      chest:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [1.6, 0, 0]}
+        - {at: 35t, rotation: [0, 0, 0]}
+        - {at: 52t, rotation: [-0.6, 0, 0]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [-1, 6, 0]}
+        - {at: 35t, rotation: [1, 0, 0]}
+        - {at: 52t, rotation: [-1, -6, 0]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 35t, rotation: [-2, 0, 3]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 35t, rotation: [2, 0, -3]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      fore_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 35t, rotation: [-5, 0, 0]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      fore_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 35t, rotation: [-4, 0, 0]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      leg_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 35t, rotation: [-1.2, 0, 0]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      leg_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 35t, rotation: [-1.2, 0, 0]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      shin_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 35t, rotation: [2.4, 0, 0]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      shin_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 35t, rotation: [2.4, 0, 0]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      cape_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 35t, rotation: [4, 0, 0]}
+        - {at: 70t, rotation: [0, 0, 0]}
+      cape_2:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 18t, rotation: [5, 0, 0]}
+        - {at: 35t, rotation: [2, 0, 0]}
+        - {at: 52t, rotation: [7, 0, 0]}
+        - {at: 70t, rotation: [0, 0, 0]}
+  walk:
+    length: 28t
+    loop: true
+    smooth: true
+    tracks:
+      body:
+        - {at: 0t, rotation: [5, 0, 0], position: [0, 0, 0]}
+        - {at: 7t, rotation: [5, 0, 0], position: [0, 0.053, 0]}
+        - {at: 14t, rotation: [5, 0, 0], position: [0, 0, 0]}
+        - {at: 21t, rotation: [5, 0, 0], position: [0, 0.053, 0]}
+        - {at: 28t, rotation: [5, 0, 0], position: [0, 0, 0]}
+      chest:
+        - {at: 0t, rotation: [0, 7, 0]}
+        - {at: 7t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [0, -7, 0]}
+        - {at: 21t, rotation: [0, 0, 0]}
+        - {at: 28t, rotation: [0, 7, 0]}
+      head:
+        - {at: 0t, rotation: [-4, -6, 0]}
+        - {at: 7t, rotation: [-4, 0, 0]}
+        - {at: 14t, rotation: [-4, 6, 0]}
+        - {at: 21t, rotation: [-4, 0, 0]}
+        - {at: 28t, rotation: [-4, -6, 0]}
+      leg_left:
+        - {at: 0t, rotation: [-30, 0, 0]}
+        - {at: 7t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [30, 0, 0]}
+        - {at: 21t, rotation: [0, 0, 0]}
+        - {at: 28t, rotation: [-30, 0, 0]}
+      leg_right:
+        - {at: 0t, rotation: [30, 0, 0]}
+        - {at: 7t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [-30, 0, 0]}
+        - {at: 21t, rotation: [0, 0, 0]}
+        - {at: 28t, rotation: [30, 0, 0]}
+      shin_left:
+        - {at: 0t, rotation: [8, 0, 0]}
+        - {at: 7t, rotation: [4, 0, 0]}
+        - {at: 14t, rotation: [26, 0, 0]}
+        - {at: 21t, rotation: [46, 0, 0]}
+        - {at: 28t, rotation: [8, 0, 0]}
+      shin_right:
+        - {at: 0t, rotation: [26, 0, 0]}
+        - {at: 7t, rotation: [46, 0, 0]}
+        - {at: 14t, rotation: [8, 0, 0]}
+        - {at: 21t, rotation: [4, 0, 0]}
+        - {at: 28t, rotation: [26, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [24, 0, 0]}
+        - {at: 7t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [-24, 0, 0]}
+        - {at: 21t, rotation: [0, 0, 0]}
+        - {at: 28t, rotation: [24, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [-18, 0, 0]}
+        - {at: 7t, rotation: [0, 0, 0]}
+        - {at: 14t, rotation: [18, 0, 0]}
+        - {at: 21t, rotation: [0, 0, 0]}
+        - {at: 28t, rotation: [-18, 0, 0]}
+      fore_left:
+        - {at: 0t, rotation: [-6, 0, 0]}
+        - {at: 7t, rotation: [-14, 0, 0]}
+        - {at: 14t, rotation: [-26, 0, 0]}
+        - {at: 21t, rotation: [-14, 0, 0]}
+        - {at: 28t, rotation: [-6, 0, 0]}
+      fore_right:
+        - {at: 0t, rotation: [-16, 0, 0]}
+        - {at: 7t, rotation: [-10, 0, 0]}
+        - {at: 14t, rotation: [-4, 0, 0]}
+        - {at: 21t, rotation: [-10, 0, 0]}
+        - {at: 28t, rotation: [-16, 0, 0]}
+      cape_1:
+        - {at: 0t, rotation: [22, 0, 0]}
+        - {at: 7t, rotation: [27, 0, 0]}
+        - {at: 14t, rotation: [22, 0, 0]}
+        - {at: 21t, rotation: [27, 0, 0]}
+        - {at: 28t, rotation: [22, 0, 0]}
+      cape_2:
+        - {at: 0t, rotation: [14, 0, 0]}
+        - {at: 7t, rotation: [22, 0, 0]}
+        - {at: 14t, rotation: [10, 0, 0]}
+        - {at: 21t, rotation: [18, 0, 0]}
+        - {at: 28t, rotation: [14, 0, 0]}
+  attack:
+    length: 20t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 5t, rotation: [8, 0, 0], position: [0, -0.066, 0.099]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      chest:
+        - {at: 0t, rotation: [-10, -26, 0]}
+        - {at: 5t, rotation: [20, 24, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 20, 0]}
+        - {at: 5t, rotation: [-14, -18, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [-150, 0, 12]}
+        - {at: 5t, rotation: [-34, 0, 14]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      fore_right:
+        - {at: 0t, rotation: [-34, 0, 0]}
+        - {at: 5t, rotation: [10, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [20, 0, 18]}
+        - {at: 5t, rotation: [34, 0, 14]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      leg_left:
+        - {at: 0t, rotation: [-14, 0, 0]}
+        - {at: 5t, rotation: [-26, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      leg_right:
+        - {at: 0t, rotation: [10, 0, 0]}
+        - {at: 5t, rotation: [24, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      shin_left:
+        - {at: 0t, rotation: [10, 0, 0]}
+        - {at: 5t, rotation: [24, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+      cape_1:
+        - {at: 0t, rotation: [6, 0, 0]}
+        - {at: 5t, rotation: [34, 0, 0]}
+        - {at: 20t, rotation: [0, 0, 0]}
+  cast:
+    length: 28t
+    loop: false
+    tracks:
+      weapon:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [110, 0, 0]}
+        - {at: 28t, rotation: [114, 0, 0]}
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 21t, position: [0, 0, 0]}
+        - {at: 28t, position: [0, 0, 0]}
+      chest:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [-12, 0, 0]}
+        - {at: 28t, rotation: [-14, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [-10, 0, 0]}
+        - {at: 28t, rotation: [-12, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [-150, 0, 16]}
+        - {at: 28t, rotation: [-156, 0, 18]}
+      fore_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [-12, 0, 0]}
+        - {at: 28t, rotation: [-12, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [-82.5, 0, 26]}
+        - {at: 28t, rotation: [-88.5, 0, 30]}
+      fore_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [-24, 0, 0]}
+        - {at: 28t, rotation: [-20, 0, 0]}
+      cape_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 21t, rotation: [16, 0, 0]}
+        - {at: 28t, rotation: [20, 0, 0]}
+  hurt:
+    length: 8t
+    loop: false
+    tracks:
+      chest:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 2t, rotation: [-12, 6, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 2t, rotation: [-14, 0, 0]}
+        - {at: 8t, rotation: [0, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 2t, rotation: [-14, 0, 14]}
+        - {at: 8t, rotation: [0, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 2t, rotation: [-14, 0, -14]}
+        - {at: 8t, rotation: [0, 0, 0]}
+  phase-transition:
+    length: 44t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, position: [0, -0.403, 0]}
+        - {at: 28t, position: [0, -0.403, 0]}
+        - {at: 36t, position: [0, 0.066, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      chest:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [30, 0, 0]}
+        - {at: 28t, rotation: [34, 0, 0]}
+        - {at: 34t, rotation: [-20, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [22, 0, 0]}
+        - {at: 28t, rotation: [24, 0, 0]}
+        - {at: 34t, rotation: [-22, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [-34, 0, 4]}
+        - {at: 28t, rotation: [-36, 0, 4]}
+        - {at: 34t, rotation: [-60, 0, 70]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [-34, 0, -4]}
+        - {at: 28t, rotation: [-36, 0, -4]}
+        - {at: 34t, rotation: [-60, 0, -70]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      leg_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [-72, 0, 0]}
+        - {at: 28t, rotation: [-72, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      shin_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [86, 0, 0]}
+        - {at: 28t, rotation: [86, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      leg_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [8, 0, 0]}
+        - {at: 28t, rotation: [8, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      shin_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [80, 0, 0]}
+        - {at: 28t, rotation: [80, 0, 0]}
+        - {at: 36t, rotation: [0, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+      cape_1:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [-14, 0, 0]}
+        - {at: 28t, rotation: [-16, 0, 0]}
+        - {at: 34t, rotation: [40, 0, 0]}
+        - {at: 44t, rotation: [0, 0, 0]}
+  death:
+    length: 40t
+    loop: false
+    tracks:
+      body:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, position: [0, -0.403, 0]}
+        - {at: 30t, rotation: [84, 0, 0], position: [0, -0.883, 0.132]}
+        - {at: 40t, rotation: [86, 0, 0], position: [0, -0.883, 0.132]}
+      chest:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [24, 0, 0]}
+        - {at: 30t, rotation: [2, 0, 0]}
+        - {at: 40t, rotation: [2, 0, 0]}
+      head:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [26, 0, 0]}
+        - {at: 30t, rotation: [-6, 24, 0]}
+        - {at: 40t, rotation: [-6, 28, 0]}
+      arm_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [-10, 0, 10]}
+        - {at: 30t, rotation: [-150, 0, 30]}
+        - {at: 40t, rotation: [-152, 0, 32]}
+      arm_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [-10, 0, -10]}
+        - {at: 30t, rotation: [-110, 0, -40]}
+        - {at: 40t, rotation: [-112, 0, -42]}
+      leg_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [-40, 0, 0]}
+        - {at: 30t, rotation: [4, 0, 0]}
+        - {at: 40t, rotation: [4, 0, 0]}
+      shin_left:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [96, 0, 0]}
+        - {at: 30t, rotation: [6, 0, 0]}
+        - {at: 40t, rotation: [6, 0, 0]}
+      leg_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [-30, 0, 0]}
+        - {at: 30t, rotation: [8, 0, 0]}
+        - {at: 40t, rotation: [8, 0, 0]}
+      shin_right:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 12t, rotation: [90, 0, 0]}
+        - {at: 30t, rotation: [10, 0, 0]}
+        - {at: 40t, rotation: [10, 0, 0]}

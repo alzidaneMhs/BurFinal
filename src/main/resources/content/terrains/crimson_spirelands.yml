@@ -1,0 +1,12 @@
+id: burfinal:crimson_spirelands
+name: "Crimson Spirelands"
+dimension: NETHER
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Red towers of fungus above thick undergrowth."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:infernal_warcamp, burfinal:piglin_emperors_court, burfinal:crimson_bastion, burfinal:nether_rail_terminus, burfinal:lost_expedition_station, burfinal:hoglin_hunting_grounds, burfinal:bloodroot_temple, burfinal:broken_portal_nexus, burfinal:crimson_throne_hall]

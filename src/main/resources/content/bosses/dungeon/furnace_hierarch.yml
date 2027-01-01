@@ -1,0 +1,53 @@
+# Furnace Hierarch, voice of the Burning Choir
+id: burfinal:furnace_hierarch
+name: Furnace Hierarch
+display-name: "<#FF4E1A><bold>Furnace Hierarch"
+title: Voice of the Burning Choir
+category: DUNGEON_BOSS
+entity:
+  type: ILLUSIONER
+  scale: 1.8
+  width: 1.1
+  height: 3.5
+  equipment: {head: blast_furnace}
+attributes: {max-health: 2000, attack-damage: 13.5, armor: 8, knockback-resistance: 1, movement-speed: 0.26, step-height: 1.2}
+combat:
+  mode: FULLY_CUSTOM
+  target-range: 40
+  leash-range: 48
+  damage-cap: {enabled: true, max-per-hit: 200, max-per-second: 500}
+  resistances: {FIRE: 1, FROST: -0.3}
+  factors: {burpath:frost: 1.15}
+visual: {mode: VANILLA, with-pack: burfinal:furnace_hierarch_pack}
+ai: {profile: CASTER}
+skills:
+  - furnace_hierarch/bellows
+  - furnace_hierarch/coals
+  - furnace_hierarch/cinder_psalm
+  - furnace_hierarch/draft
+  - furnace_hierarch/stokers
+  - furnace_hierarch/overheat
+phases:
+  - id: kindling
+    trigger: {type: HEALTH_PERCENT, value: 100}
+    skills: [furnace_hierarch/bellows, furnace_hierarch/coals, furnace_hierarch/cinder_psalm, furnace_hierarch/draft]
+  - id: blaze
+    trigger: {type: HEALTH_PERCENT, value: 50}
+    transition: 2s
+    skills:
+      - furnace_hierarch/bellows
+      - furnace_hierarch/coals
+      - furnace_hierarch/cinder_psalm
+      - furnace_hierarch/draft
+      - furnace_hierarch/stokers
+      - furnace_hierarch/overheat
+    modifiers: {cooldown-multiplier: 0.7}
+    actions:
+      - {type: MESSAGE, text: "<gold><i>More coal! The Lord of Fire is cold!"}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither.spawn, volume: 1.2, pitch: 1.3}
+boss-bar: {color: RED, overlay: PROGRESS, darken-sky: false, fog: false, range: 64}
+rewards: {table: burfinal:furnace_hierarch}
+limit: 5
+messages:
+  appears: "<gray>The furnaces along the nave open their doors, all at once."
+  defeated: "<gray>The choir falls silent. Only the crackling remains."

@@ -1,0 +1,14 @@
+id: burfinal:crystalheart_sanctum
+name: "Crystalheart Sanctum"
+dimension: OVERWORLD
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:crystalheart_geodes]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The heart beats once for every heart that enters."
+loot-profile: burfinal:treasure_legendary

@@ -1,0 +1,14 @@
+id: burfinal:thornveil_labyrinth
+name: "Thornveil Labyrinth"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:thornveil_jungle]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The walls were lower when you came in."
+loot-profile: burfinal:nature_rare

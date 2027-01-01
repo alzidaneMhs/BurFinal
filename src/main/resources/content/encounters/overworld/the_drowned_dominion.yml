@@ -1,0 +1,25 @@
+id: burfinal:the_drowned_dominion
+structure: burfinal:the_drowned_dominion
+boss: burfinal:crimson_leviathan
+trigger: DUNGEON_ENTRY
+entry: {marker: entrance, radius: 12}
+stages:
+  - type: WAVES
+    marker: room
+    text: "<#2F9FD6>The Dominion is still guarded."
+    waves:
+      - creatures:
+          - {entity: DROWNED, count: "3-4", health: 26, damage: 7, name: "<blue>Dominion Guard", equipment: {main-hand: trident}}
+      - creatures:
+          - {entity: DROWNED, count: "3", health: 30, damage: 8, name: "<blue>Dominion Guard", equipment: {main-hand: trident}}
+          - {entity: GUARDIAN, count: "2", health: 30, damage: 7, name: "<blue>Tame Guardian"}
+      - creatures:
+          - {entity: DROWNED, count: "4", health: 34, damage: 9, name: "<blue>Dominion Elite", equipment: {head: golden_helmet, main-hand: trident}}
+          - {entity: GUARDIAN, count: "2", health: 30, damage: 7, name: "<blue>Tame Guardian"}
+  - {type: TOUCH, marker: key, text: "<#2F9FD6>Three keys open the gate. Each of them lies in another wing.", keep: true}
+  - {type: BOSS, boss: coral_abomination, text: "<#C2182B>The keys were not unguarded. Something grows toward you."}
+  - {type: OPEN, marker: gate, text: "<#2F9FD6>The gate of the last chamber opens."}
+  - {type: TOUCH, marker: altar, text: "<#2F9FD6>The altar in the last chamber is as warm as blood."}
+arena: burfinal:deep_dungeon
+rules: {on-empty: PAUSE, empty-after: 60s, pause-limit: 20m, time-limit: 90m, cooldown: 12h, failure-cooldown: 1m, locks-loot: true}
+messages: {won: "<#2F9FD6>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

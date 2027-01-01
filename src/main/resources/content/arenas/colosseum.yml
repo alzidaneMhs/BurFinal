@@ -1,0 +1,8 @@
+# Nobody leaves the ring during a fight, and nobody builds in it.
+id: burfinal:colosseum
+margin: 3
+above: 14
+below: 4
+edge: PUSH
+edge-after: 3s
+building: false

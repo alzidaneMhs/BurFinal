@@ -1,0 +1,14 @@
+id: burfinal:rotting_pilgrim_city
+name: "Rotting Pilgrim City"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:mycelial_abyss]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "They came to be healed. In a way, they were."
+loot-profile: burfinal:spore_epic

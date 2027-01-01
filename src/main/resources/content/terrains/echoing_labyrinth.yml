@@ -1,0 +1,12 @@
+id: burfinal:echoing_labyrinth
+name: "Echoing Labyrinth"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Winding corridors that listen."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_mine_complex, burfinal:deep_delver_station]

@@ -1,0 +1,24 @@
+id: burfinal:thunderhead_highlands
+name: "Thunderhead Highlands"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Storm exposed plateaus with sheer walls between them."
+# Given once, for the first visit.
+first-visit-experience: 30
+# Dangers of this place. Every one of them warns first and can be avoided.
+hazards:
+    - id: charged_air
+      # Never real lightning: it would set buildings on fire.
+      when: {sky: true, dimension-weather: STORM, y-above: 150}
+      grace: 25s
+      every: 10s
+      warning: "<yellow>Your hair stands on end.</yellow> <gray>Get off the ridge, or take off iron and gold."
+      damage: 3
+      strike: true
+      protection: {without-armor: [IRON, GOLDEN, CHAINMAIL, COPPER], roof: true}
+      particle: minecraft:electric_spark
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:bandit_hideout, burfinal:ancient_observatory, burfinal:cliffside_fortress, burfinal:windcaller_altar]

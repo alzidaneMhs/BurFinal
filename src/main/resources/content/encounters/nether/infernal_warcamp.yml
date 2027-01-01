@@ -1,0 +1,21 @@
+id: burfinal:infernal_warcamp
+structure: burfinal:infernal_warcamp
+boss: burfinal:infernal_warlord
+trigger: ROOM_CLEAR
+entry: {marker: altar, radius: 16}
+stages:
+  - type: WAVES
+    marker: altar
+    text: "<red>The camp has seen you. Fight!"
+    waves:
+      - creatures:
+          - {entity: PIGLIN, count: "3-4", health: 20, damage: 6, name: "<red>Raider", equipment: {main-hand: golden_sword}}
+      - creatures:
+          - {entity: PIGLIN, count: "3", health: 24, damage: 6, name: "<red>Raider", equipment: {main-hand: golden_sword}}
+          - {entity: PIGLIN_BRUTE, count: "1", health: 40, damage: 9, name: "<red>Overseer", equipment: {main-hand: golden_axe}}
+      - creatures:
+          - {entity: HOGLIN, count: "2", health: 40, damage: 7, name: "<red>War Hog"}
+          - {entity: PIGLIN_BRUTE, count: "2", health: 40, damage: 9, name: "<red>Overseer", equipment: {main-hand: golden_axe}}
+arena: burfinal:ruins
+rules: {on-empty: RESET, empty-after: 20s, pause-limit: 5m, time-limit: 15m, cooldown: 2h, failure-cooldown: 1m, locks-loot: false}
+messages: {won: "<#D85A4A>The place is quiet. It will stay like this for a while.", lost: "<gray>The place falls asleep again. It will remember you."}

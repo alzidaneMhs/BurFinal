@@ -1,0 +1,14 @@
+id: burfinal:tidebound_temple
+name: "Tidebound Temple"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:scarlet_tide, burfinal:shattered_coral_shelf, burfinal:leviathan_coast]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The tide goes around it."
+loot-profile: burfinal:faith_rare

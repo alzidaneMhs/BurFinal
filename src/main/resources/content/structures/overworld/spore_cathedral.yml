@@ -1,0 +1,14 @@
+id: burfinal:spore_cathedral
+name: "Spore Cathedral"
+dimension: OVERWORLD
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:mycelial_abyss]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Breathe in. Now it is part of the choir."
+loot-profile: burfinal:spore_legendary

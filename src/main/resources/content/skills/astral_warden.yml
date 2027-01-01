@@ -1,0 +1,96 @@
+# What Astral Warden can do.
+skills:
+  astral_warden/starlight:
+    name: Starlight
+    description: Shoots at its target.
+    avoid: "It follows you, but slowly. Let it hit a wall or a pillar."
+    cooldown: 5s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 3
+        spread: 20
+        speed: 0.9
+        homing: 0.05
+        range: 36
+        particle: END_ROD
+        color: "#7FA8FF"
+        on-hit:
+          - {type: DAMAGE, amount: 10, kind: [MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4}
+  astral_warden/starfall:
+    name: Starfall
+    description: Many small strikes all over the arena.
+    avoid: "Watch the ground: every circle shows where something comes down a second later."
+    cooldown: 18s
+    cast: 30t
+    recover: 30t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-20"
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 6t
+        particle: END_ROD
+        color: "#7FA8FF"
+        at: RANDOM
+        times: 8
+        actions:
+          - {type: DAMAGE, amount: 14.5, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 0.4, lift: 0.4}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4, times: 2, every: 18t}
+  astral_warden/twinkle:
+    name: Twinkle
+    description: "Vanishes, appears behind its target and strikes."
+    avoid: Turn around and step back when it vanishes. The circle shows where it will hit.
+    cooldown: 11s
+    cast: 14t
+    recover: 18t
+    target: CURRENT_TARGET
+    distance: "4-24"
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, outline: false}
+    actions:
+      - {type: PARTICLE, particle: END_ROD, at: BOSS, count: 12, spread: 0.3}
+      - {type: TELEPORT, to: BEHIND_TARGET, distance: 2.5}
+      - {type: PLAY_SOUND, sound: minecraft:entity.enderman.teleport, volume: 1.4}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3.5
+        arm: 16t
+        duration: 4t
+        every: 20t
+        particle: END_ROD
+        color: "#7FA8FF"
+        at: TARGETS
+        actions:
+          - {type: DAMAGE, amount: 13.5, kind: [MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.firework_rocket.blast, volume: 1.4, delay: 16t}
+  astral_warden/orbit:
+    name: Orbit
+    description: A shield that holds back damage worth 8 percent of its health.
+    avoid: "Hit it with everything you have. When the shield breaks, it can hardly move."
+    cooldown: 40s
+    cast: 20t
+    recover: 4t
+    target: SELF
+    distance: "0-48"
+    tags: [defense]
+    telegraph: {color: "#7FA8FF", sound: minecraft:block.beacon.ambient, outline: false}
+    actions:
+      - type: SHIELD
+        percent: 8
+        duration: 10s
+        on-break:
+          - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: -0.9, duration: 4s}
+          - {type: PLAY_SOUND, sound: minecraft:item.shield.break, volume: 1.4}
+          - {type: PARTICLE, particle: END_ROD, at: BOSS, count: 20, spread: 0.3}
+      - {type: PARTICLE, particle: END_ROD, at: BOSS, count: 20, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.activate, volume: 1.4}

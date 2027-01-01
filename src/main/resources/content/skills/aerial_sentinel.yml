@@ -1,0 +1,168 @@
+# What Aerial Sentinel can do.
+skills:
+  aerial_sentinel/stoop:
+    name: Stoop
+    description: Jumps at its target and lands hard.
+    avoid: Leave the circle while it is in the air.
+    cooldown: 10s
+    cast: 16t
+    recover: 20t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 5}
+    distance: "5-22"
+    telegraph: {color: "#E0E4EC", sound: minecraft:item.armor.equip_netherite, fill: true}
+    actions:
+      - {type: LEAP, lift: 0.75, speed: 1.7}
+      - {type: DAMAGE, amount: 24, kind: [MELEE], delay: 18t}
+      - {type: KNOCKBACK, strength: 0.9, lift: 0.45, delay: 18t}
+      - {type: PARTICLE, particle: CRIT, at: AREA, count: 2, spread: 0.3, delay: 18t}
+      - {type: PLAY_SOUND, sound: minecraft:item.trident.hit, volume: 1.4, delay: 18t}
+  aerial_sentinel/feather_blades:
+    name: Feather Blades
+    description: Shoots at its target.
+    avoid: Strafe or hide behind something solid.
+    cooldown: 5s
+    cast: 16t
+    recover: 8t
+    target: CURRENT_TARGET
+    distance: "4-32"
+    line-of-sight: true
+    telegraph: {color: "#E0E4EC", sound: minecraft:item.armor.equip_netherite, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 6
+        spread: 50
+        speed: 0.9
+        homing: 0
+        range: 36
+        particle: CRIT
+        color: "#E0E4EC"
+        on-hit:
+          - {type: DAMAGE, amount: 16, kind: [MELEE]}
+      - {type: PLAY_SOUND, sound: minecraft:item.trident.hit, volume: 1.4}
+  aerial_sentinel/sun_lance:
+    name: Sun Lance
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 26, width: 3}
+    distance: "3-26"
+    telegraph: {color: "#FF8C1A", sound: minecraft:entity.blaze.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 26, kind: [FIRE], fire: 60t}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: FLAME, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.blaze.shoot, volume: 1.4}
+  aerial_sentinel/whirl_of_steel:
+    name: Whirl of Steel
+    description: "Shots into all directions, in several waves."
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#E0E4EC", sound: minecraft:item.armor.equip_netherite, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 16
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 2
+        every: 14t
+        particle: CRIT
+        color: "#E0E4EC"
+        on-hit:
+          - {type: DAMAGE, amount: 14.5, kind: [MELEE]}
+      - {type: PLAY_SOUND, sound: minecraft:item.trident.hit, volume: 1.4, times: 2, every: 14t}
+  aerial_sentinel/sentries:
+    name: Sentries
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 5}
+    telegraph: {color: "#E0E4EC", sound: minecraft:item.armor.equip_netherite, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: VEX, count: "2-3", radius: 6, health: 18, damage: 6.5, most-alive: 6, lifetime: 90s, name: "<white>Sentry"}
+      - {type: PLAY_SOUND, sound: minecraft:item.trident.hit, volume: 0.8}
+  aerial_sentinel/downdraft:
+    name: Downdraft
+    description: Draws everybody close and strikes right afterwards.
+    avoid: Run away from the middle as soon as you have been pulled. There is a second to do it.
+    cooldown: 18s
+    cast: 24t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 14}
+    distance: "0-14"
+    telegraph: {color: "#E0E4EC", sound: minecraft:item.armor.equip_netherite}
+    actions:
+      - {type: KNOCKBACK, pull: true, strength: 2.2, lift: 0.35}
+      - {type: PARTICLE, particle: CRIT, at: AREA, count: 1, spread: 0.3}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 5
+        arm: 24t
+        duration: 4t
+        every: 20t
+        particle: CRIT
+        color: "#E0E4EC"
+        at: BOSS
+        actions:
+          - {type: DAMAGE, amount: 27.5, kind: [MELEE]}
+          - {type: KNOCKBACK, strength: 1.2, lift: 0.5}
+      - {type: PLAY_SOUND, sound: minecraft:item.trident.hit, volume: 1.4, delay: 24t}
+  aerial_sentinel/folded_wings:
+    name: Folded Wings
+    description: A shield that holds back damage worth 6 percent of its health.
+    avoid: "Hit it with everything you have. When the shield breaks, it can hardly move."
+    cooldown: 40s
+    cast: 20t
+    recover: 4t
+    target: SELF
+    distance: "0-48"
+    tags: [defense]
+    telegraph: {color: "#E0E4EC", sound: minecraft:item.armor.equip_netherite, outline: false}
+    actions:
+      - type: SHIELD
+        percent: 6
+        duration: 12s
+        on-break:
+          - {type: MODIFY_BOSS_ATTRIBUTE, attribute: minecraft:movement_speed, value: -0.9, duration: 4s}
+          - {type: PLAY_SOUND, sound: minecraft:item.shield.break, volume: 1.4}
+          - {type: PARTICLE, particle: CRIT, at: BOSS, count: 20, spread: 0.3}
+          - {type: ACTION_BAR, text: "<white>Its wings are open. Strike!"}
+      - {type: PARTICLE, particle: CRIT, at: BOSS, count: 20, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.activate, volume: 1.4}
+  aerial_sentinel/skyfall:
+    name: Skyfall
+    description: Lightning all over the arena. It never sets anything on fire.
+    avoid: Leave the circles. Lightning comes one second after they appear.
+    cooldown: 15s
+    cast: 24t
+    recover: 20t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 13}
+    distance: "0-23"
+    telegraph: {color: "#F2E94E", sound: minecraft:entity.breeze.charge, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 2.5
+        arm: 22t
+        duration: 4t
+        every: 8t
+        particle: ELECTRIC_SPARK
+        color: "#F2E94E"
+        at: RANDOM
+        times: 8
+        actions:
+          - {type: DAMAGE, amount: 24, kind: [LIGHTNING]}
+          - {type: LIGHTNING, at: CENTER}

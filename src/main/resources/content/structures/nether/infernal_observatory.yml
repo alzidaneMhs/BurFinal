@@ -1,0 +1,14 @@
+id: burfinal:infernal_observatory
+name: "Infernal Observatory"
+dimension: NETHER
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:blackglass_inferno_peaks, burfinal:ashen_titan_fields, burfinal:withered_bone_wastes, burfinal:infernal_crown_caldera]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "There are no stars in the Nether. They were watching something else."
+loot-profile: burfinal:lore_rare

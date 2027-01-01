@@ -1,0 +1,14 @@
+id: burfinal:floating_keep
+name: "Floating Keep"
+dimension: OVERWORLD
+rarity: LEGENDARY
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 50
+  biomes: [burfinal:floating_crown_isles, burfinal:hanging_garden_isles, burfinal:shattered_sky_archipelago]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "The ground below remembers where it stood."
+loot-profile: burfinal:war_legendary

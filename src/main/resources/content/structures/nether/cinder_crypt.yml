@@ -1,0 +1,14 @@
+id: burfinal:cinder_crypt
+name: "Cinder Crypt"
+dimension: NETHER
+rarity: COMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 400
+  biomes: [burfinal:ashen_titan_fields, burfinal:withered_bone_wastes, burfinal:infernal_crown_caldera, burfinal:magma_ocean_shelves, burfinal:blackglass_inferno_peaks]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Do not blow. They are only resting."
+loot-profile: burfinal:treasure_common

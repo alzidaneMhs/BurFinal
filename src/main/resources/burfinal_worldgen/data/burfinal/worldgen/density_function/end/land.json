@@ -1,0 +1,219 @@
+{
+ "type": "minecraft:flat_cache",
+ "argument": {
+  "type": "minecraft:cache_2d",
+  "argument": {
+   "type": "minecraft:add",
+   "argument1": {
+    "type": "minecraft:noise",
+    "noise": "burfinal:land",
+    "xz_scale": 1.0,
+    "y_scale": 0.0
+   },
+   "argument2": {
+    "type": "minecraft:spline",
+    "spline": {
+     "coordinate": "burfinal:end/region_t",
+     "points": [
+      {
+       "location": -0.2578,
+       "value": {
+        "coordinate": "burfinal:end/region_c",
+        "points": [
+         {
+          "location": -0.4685,
+          "value": 0.32,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.262,
+          "value": 0.32,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.1561,
+          "value": 0.16,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.0592,
+          "value": 0.16,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.0553,
+          "value": 0.2,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.1534,
+          "value": 0.2,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.26,
+          "value": 0.18,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.4665,
+          "value": 0.18,
+          "derivative": 0.0
+         }
+        ]
+       },
+       "derivative": 0.0
+      },
+      {
+       "location": -0.0513,
+       "value": {
+        "coordinate": "burfinal:end/region_c",
+        "points": [
+         {
+          "location": -0.4685,
+          "value": 0.32,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.262,
+          "value": 0.32,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.1561,
+          "value": 0.16,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.0592,
+          "value": 0.16,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.0553,
+          "value": 0.2,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.1534,
+          "value": 0.2,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.26,
+          "value": 0.18,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.4665,
+          "value": 0.18,
+          "derivative": 0.0
+         }
+        ]
+       },
+       "derivative": 0.0
+      },
+      {
+       "location": 0.0467,
+       "value": {
+        "coordinate": "burfinal:end/region_c",
+        "points": [
+         {
+          "location": -0.4963,
+          "value": -0.16,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.2898,
+          "value": -0.16,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.1883,
+          "value": 0.14,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.0989,
+          "value": 0.14,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.0024,
+          "value": -0.04,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.0856,
+          "value": -0.04,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.1834,
+          "value": 0.0,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.3899,
+          "value": 0.0,
+          "derivative": 0.0
+         }
+        ]
+       },
+       "derivative": 0.0
+      },
+      {
+       "location": 0.2532,
+       "value": {
+        "coordinate": "burfinal:end/region_c",
+        "points": [
+         {
+          "location": -0.4963,
+          "value": -0.16,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.2898,
+          "value": -0.16,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.1883,
+          "value": 0.14,
+          "derivative": 0.0
+         },
+         {
+          "location": -0.0989,
+          "value": 0.14,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.0024,
+          "value": -0.04,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.0856,
+          "value": -0.04,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.1834,
+          "value": 0.0,
+          "derivative": 0.0
+         },
+         {
+          "location": 0.3899,
+          "value": 0.0,
+          "derivative": 0.0
+         }
+        ]
+       },
+       "derivative": 0.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

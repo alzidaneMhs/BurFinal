@@ -1,0 +1,6 @@
+# The books of BurEnchant in chests of epic structures. How often: loot.enchantment-books in config.yml.
+id: burfinal:books_epic
+entries:
+  - {item: burenchant:random, weight: 5, rarity: RARE}
+  - {item: burenchant:random, weight: 4, rarity: EPIC}
+  - {item: burenchant:random, weight: 1, rarity: SAINT}

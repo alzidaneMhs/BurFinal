@@ -1,0 +1,12 @@
+id: burfinal:luminous_mycelium_wilds
+name: "Luminous Mycelium Wilds"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Glowing groves that stay bright at night."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:rangers_outpost, burfinal:mycelium_research_lab, burfinal:fungal_cathedral]

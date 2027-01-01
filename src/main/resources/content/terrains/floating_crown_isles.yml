@@ -1,0 +1,12 @@
+id: burfinal:floating_crown_isles
+name: "Floating Crown Isles"
+dimension: OVERWORLD
+signature: false
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Large islands in the sky above calm meadows."
+# Given once, for the first visit.
+first-visit-experience: 30
+# For information only. The biomes of a structure are chosen in its own file.
+structures: [burfinal:abandoned_watchtower, burfinal:floating_keep, burfinal:sky_temple, burfinal:hanging_garden_sanctuary, burfinal:aerial_trading_post, burfinal:fallen_hero_memorial, burfinal:royal_ruins]

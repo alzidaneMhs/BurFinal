@@ -1,0 +1,74 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.7,
+ "downfall": 0.5,
+ "attributes": {
+  "minecraft:visual/sky_color": "#0a0a24",
+  "minecraft:visual/fog_color": "#14143c",
+  "minecraft:visual/water_fog_color": "#10143c",
+  "minecraft:audio/background_music": {
+   "default": {
+    "sound": "minecraft:music.game",
+    "min_delay": 12000,
+    "max_delay": 24000
+   }
+  },
+  "minecraft:audio/ambient_sounds": {
+   "mood": {
+    "sound": "minecraft:ambient.cave",
+    "tick_delay": 6000,
+    "block_search_extent": 8,
+    "offset": 2.0
+   }
+  },
+  "minecraft:visual/ambient_particles": [
+   {
+    "particle": {
+     "type": "minecraft:end_rod"
+    },
+    "probability": 0.001
+   }
+  ]
+ },
+ "effects": {
+  "water_color": "#3f4fbf",
+  "grass_color": "#7a7ab0",
+  "foliage_color": "#6c6ca0",
+  "dry_foliage_color": "#6c6ca0"
+ },
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:enderman",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ],
+  "creature": [],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": []
+ },
+ "spawn_costs": {},
+ "carvers": [],
+ "features": [
+  [],
+  [],
+  [
+   "burfinal:star_crystal",
+   "burfinal:end_shard"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ]
+}

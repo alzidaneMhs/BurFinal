@@ -1,0 +1,127 @@
+# What Coral Abomination can do.
+skills:
+  coral_abomination/bleaching_ray:
+    name: Bleaching Ray
+    description: A line that reaches far.
+    avoid: Step aside. It hits only along the drawn line.
+    cooldown: 10s
+    cast: 28t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: LINE, radius: 24, width: 3}
+    distance: "3-24"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 21, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.8, lift: 0.3}
+      - {type: PARTICLE, particle: SPLASH, at: AREA, count: 2, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 3s, level: 1}
+  coral_abomination/spines:
+    name: Spines
+    description: "Shots into all directions, in several waves."
+    avoid: "Stand between two shots. The further away you are, the wider the gaps."
+    cooldown: 14s
+    cast: 30t
+    recover: 18t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 12}
+    distance: "0-24"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, outline: false}
+    actions:
+      - type: PROJECTILE
+        count: 16
+        spread: 360
+        speed: 0.5
+        range: 22
+        times: 2
+        every: 14t
+        particle: SPLASH
+        color: "#2F9FD6"
+        on-hit:
+          - {type: DAMAGE, amount: 12, kind: [MAGIC]}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4, times: 2, every: 14t}
+  coral_abomination/growing_reef:
+    name: Growing Reef
+    description: Locks its target in for a moment.
+    avoid: Break through or jump over it with help. It falls down by itself after a few seconds.
+    cooldown: 24s
+    cast: 22t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 5}
+    distance: "3-26"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient}
+    actions:
+      - {type: SET_BLOCK_WITH_REVERT, block: minecraft:red_nether_bricks, at: OUTLINE, height: 3, duration: 6s, most: 40}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4}
+  coral_abomination/stinging_cloud:
+    name: Stinging Cloud
+    description: Leaves places on the ground that hurt for a while.
+    avoid: Do not stay in the colored circles. Fight somewhere else until they are gone.
+    cooldown: 20s
+    cast: 20t
+    recover: 8t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 10}
+    distance: "0-28"
+    telegraph: {color: "#C2182B", sound: minecraft:entity.ravager.ambient, outline: false}
+    actions:
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 3
+        arm: 24t
+        duration: 200t
+        every: 20t
+        particle: CRIMSON_SPORE
+        color: "#C2182B"
+        at: RANDOM
+        count: 3
+        actions:
+          - {type: DAMAGE, amount: 5, kind: [MAGIC]}
+          - {type: APPLY_POTION_EFFECT, effect: minecraft:wither, duration: 2s, level: 1}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.attack.crit, volume: 1.4}
+  coral_abomination/overgrow:
+    name: Overgrow
+    description: Heals 7 percent of its health if nobody stops it.
+    avoid: "Deal 45 damage while it casts, and it is interrupted."
+    cooldown: 45s
+    cast: 80t
+    recover: 10t
+    target: SELF
+    distance: "0-48"
+    interrupt-damage: 45
+    condition: {health-below: 70}
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient, outline: false, action-bar: "<yellow>It is healing. Interrupt it!"}
+    actions:
+      - {type: HEAL, percent: 7}
+      - {type: PARTICLE, particle: SPLASH, at: BOSS, count: 25, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:block.beacon.power_select, volume: 1.4}
+    on-cancel:
+      - {type: PLAY_SOUND, sound: minecraft:entity.item.break, volume: 1.4}
+      - {type: PARTICLE, particle: SPLASH, at: BOSS, count: 10, spread: 0.3}
+  coral_abomination/riptide:
+    name: Riptide
+    description: Draws everybody close and strikes right afterwards.
+    avoid: Run away from the middle as soon as you have been pulled. There is a second to do it.
+    cooldown: 18s
+    cast: 24t
+    recover: 24t
+    target: AREA_AROUND_BOSS
+    area: {shape: CIRCLE, radius: 13}
+    distance: "0-13"
+    telegraph: {color: "#2F9FD6", sound: minecraft:entity.elder_guardian.ambient}
+    actions:
+      - {type: KNOCKBACK, pull: true, strength: 2.2, lift: 0.35}
+      - {type: PARTICLE, particle: SPLASH, at: AREA, count: 1, spread: 0.3}
+      - type: CREATE_TEMPORARY_HAZARD
+        radius: 5
+        arm: 24t
+        duration: 4t
+        every: 20t
+        particle: SPLASH
+        color: "#2F9FD6"
+        at: BOSS
+        actions:
+          - {type: DAMAGE, amount: 22, kind: [MAGIC]}
+          - {type: KNOCKBACK, strength: 1.2, lift: 0.5}
+      - {type: PLAY_SOUND, sound: minecraft:entity.player.splash.high_speed, volume: 1.4, delay: 24t}

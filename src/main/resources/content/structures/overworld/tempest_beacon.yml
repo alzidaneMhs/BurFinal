@@ -1,0 +1,14 @@
+id: burfinal:tempest_beacon
+name: "Tempest Beacon"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:tempest_crown]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Light it, and it will be seen by the one who hunts above the clouds."
+loot-profile: burfinal:storm_rare

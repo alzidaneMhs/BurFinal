@@ -1,0 +1,12 @@
+# lockout: how long somebody who has finished it gets no rewards here again. 0s for no limit.
+id: burfinal:null_temple
+name: Null Temple
+structure: burfinal:null_temple
+encounter: burfinal:null_temple
+entry:
+  marker: entrance
+  radius: 10
+  title: "<#8A2BE2>Null Temple"
+  subtitle: "<gray>The light of your torch does not reach the walls."
+  sound: minecraft:entity.enderman.stare
+lockout: 0s

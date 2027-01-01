@@ -1,0 +1,14 @@
+id: burfinal:drowned_archive
+name: "Drowned Archive"
+dimension: OVERWORLD
+rarity: EPIC
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 100
+  biomes: [burfinal:underground_sea, burfinal:shattered_coral_shelf, burfinal:scarlet_tide]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Ink does not wash off as easily as people think."
+loot-profile: burfinal:lore_epic

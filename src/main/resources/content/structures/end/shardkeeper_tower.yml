@@ -1,0 +1,14 @@
+id: burfinal:shardkeeper_tower
+name: "Shardkeeper Tower"
+dimension: END
+rarity: UNCOMMON
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 280
+  biomes: [burfinal:astral_shard_archipelago, burfinal:obsidian_starfall_craters, burfinal:gravity_broken_islands]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "It sorts them by the sound they make."
+loot-profile: burfinal:mine_uncommon

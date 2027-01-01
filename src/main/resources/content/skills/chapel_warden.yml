@@ -1,0 +1,63 @@
+# What Chapel Warden can do.
+skills:
+  chapel_warden/penance:
+    name: Penance
+    description: A wide blow to the front.
+    avoid: Get behind it. The direction no longer changes once the cone is drawn.
+    cooldown: 6s
+    cast: 20t
+    recover: 14t
+    target: AREA_AROUND_BOSS
+    area: {shape: CONE, radius: 5, angle: 100}
+    distance: "0-5"
+    telegraph: {color: "#E8E0C8", sound: minecraft:entity.skeleton.ambient}
+    actions:
+      - {type: DAMAGE, amount: 13, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.5, lift: 0.25}
+      - {type: PARTICLE, particle: SOUL, at: AREA, count: 1, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither_skeleton.hurt, volume: 1.4}
+  chapel_warden/open_grave:
+    name: Open Grave
+    description: The ground breaks open below its target.
+    avoid: Keep moving. The circle stays where you were.
+    cooldown: 8s
+    cast: 24t
+    recover: 10t
+    target: AREA_AT_TARGET
+    area: {shape: CIRCLE, radius: 3}
+    distance: "0-28"
+    telegraph: {color: "#E8E0C8", sound: minecraft:entity.skeleton.ambient, fill: true}
+    actions:
+      - {type: DAMAGE, amount: 15, kind: [MAGIC]}
+      - {type: KNOCKBACK, strength: 0.3, lift: 0.8}
+      - {type: PARTICLE, particle: SOUL, at: AREA, count: 3, spread: 0.3}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither_skeleton.hurt, volume: 1.4}
+  chapel_warden/parish:
+    name: Parish
+    description: Calls helpers.
+    avoid: "Defeat them quickly, or lead them away from the others."
+    cooldown: 28s
+    cast: 30t
+    recover: 12t
+    target: SELF
+    distance: "0-48"
+    condition: {adds-max: 3}
+    telegraph: {color: "#E8E0C8", sound: minecraft:entity.skeleton.ambient, outline: false}
+    actions:
+      - {type: SUMMON_ENTITY, entity: SKELETON, count: "2", radius: 6, health: 16, damage: 4, most-alive: 4, lifetime: 90s, name: "<gray>Parishioner"}
+      - {type: PLAY_SOUND, sound: minecraft:entity.wither_skeleton.hurt, volume: 0.8}
+  chapel_warden/confession:
+    name: Confession
+    description: Weakens somebody who thinks they are far enough away.
+    avoid: "Stay in the middle of the group, or drink milk."
+    cooldown: 16s
+    cast: 14t
+    recover: 6t
+    target: CURRENT_TARGET
+    distance: "0-40"
+    telegraph: {color: "#E8E0C8", sound: minecraft:entity.skeleton.ambient, outline: false}
+    actions:
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:weakness, duration: 4s, level: 1}
+      - {type: APPLY_POTION_EFFECT, effect: minecraft:slowness, duration: 4s, level: 1}
+      - {type: PARTICLE, particle: SOUL, at: TARGETS, count: 20, spread: 0.6}
+      - {type: PLAY_SOUND, sound: minecraft:entity.skeleton.ambient, volume: 1.4, pitch: 1.4}

@@ -1,0 +1,29 @@
+# Panes of voidglass that follow the Sentinel.
+id: burfinal:voidglass_sentinel
+parts:
+  - {id: panes, item: minecraft:stone, position: [0, 2.4, 0], scale: [0, 0, 0]}
+  - {id: panes_1, parent: panes, item: minecraft:purple_stained_glass, position: [0, 0, 2.5], scale: [1, 1.9, 0.1]}
+  - {id: panes_2, parent: panes, item: minecraft:magenta_stained_glass, position: [1.768, 0, 1.768], rotation: [0, 45, 0], scale: [1, 1.9, 0.1]}
+  - {id: panes_3, parent: panes, item: minecraft:purple_stained_glass, position: [2.5, 0, 0], rotation: [0, 90, 0], scale: [1, 1.9, 0.1]}
+  - {id: panes_4, parent: panes, item: minecraft:black_stained_glass, position: [1.768, 0, -1.768], rotation: [0, 135, 0], scale: [1, 1.9, 0.1]}
+  - {id: panes_5, parent: panes, item: minecraft:purple_stained_glass, position: [0, 0, -2.5], rotation: [0, 180, 0], scale: [1, 1.9, 0.1]}
+  - {id: panes_6, parent: panes, item: minecraft:magenta_stained_glass, position: [-1.768, 0, -1.768], rotation: [0, 225, 0], scale: [1, 1.9, 0.1]}
+  - {id: panes_7, parent: panes, item: minecraft:purple_stained_glass, position: [-2.5, 0, 0], rotation: [0, 270, 0], scale: [1, 1.9, 0.1]}
+  - {id: panes_8, parent: panes, item: minecraft:black_stained_glass, position: [-1.768, 0, 1.768], rotation: [0, 315, 0], scale: [1, 1.9, 0.1]}
+animations:
+  idle:
+    length: 240t
+    loop: true
+    linear: true
+    tracks:
+      panes:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 240t, rotation: [0, 360, 0]}
+  cast:
+    length: 20t
+    loop: false
+    tracks:
+      panes:
+        - {at: 0t, rotation: [0, 0, 0]}
+        - {at: 10t, rotation: [0, 120, 0], position: [0, 0.5, 0]}
+        - {at: 20t, rotation: [0, 360, 0]}

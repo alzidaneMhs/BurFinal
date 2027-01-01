@@ -1,0 +1,14 @@
+id: burfinal:wyvern_roost
+name: "Wyvern Roost"
+dimension: OVERWORLD
+rarity: RARE
+placement:
+  # Read when the server starts, for chunks that do not exist yet.
+  enabled: true
+  weight: 180
+  biomes: [burfinal:skybreaker_range, burfinal:crownspine_peaks, burfinal:glassfrost_summit, burfinal:crystalback_range, burfinal:windcarved_needles, burfinal:leviathan_coast, burfinal:tempest_crown, burfinal:embercrag_mountains, burfinal:obsidian_divide]
+discovery:
+  enabled: true
+  first-visit-only: true
+  subtitle: "Feathers, scales, and boots."
+loot-profile: burfinal:treasure_rare
