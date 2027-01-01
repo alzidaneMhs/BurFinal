@@ -73,16 +73,16 @@ def table(seed, located, starts):
     """The first seed as a page for whoever tests in the game."""
     called = names()
     located = {dimension: {name: place for name, place in found.items() if name in called} for dimension, found in located.items()}
-    lines = [f"# Lokasi uji untuk seed `{seed}`", "",
-             "Halaman ini ditulis oleh `tools/check_worldgen.py` dari hasil generate engine Minecraft 1.21.11 yang asli. Koordinatnya hanya berlaku untuk seed ini dan",
-             "pengaturan world generation bawaan. Di dunia lain, pakai `/locate biome burfinal:<id>` atau `/burfinal structure locate <id>` dari dalam dimensinya.", "",
-             "Masuk dimensinya dulu dengan `/burfinal world enter <overworld|nether|end>`, lalu ganti ke mode spectator dan pakai perintah `/tp` di tabel.", ""]
+    lines = [f"# Test locations for seed `{seed}`", "",
+             "This page is written by `tools/check_worldgen.py` from worlds that the real Minecraft 1.21.11 engine generated. The coordinates are only valid for this seed and",
+             "the default world generation settings. In any other world, use `/locate biome burfinal:<id>` or `/burfinal structure locate <id>` from inside the dimension.", "",
+             "Enter the dimension first with `/burfinal world enter <overworld|nether|end>`, then switch to spectator mode and use the `/tp` commands in the tables.", ""]
     for dimension in engine.DIMENSIONS:
-        lines += [f"## {dimension.capitalize()}", "", "### Biome", "", "| Biome | ID | Perintah |", "|---|---|---|"]
+        lines += [f"## {dimension.capitalize()}", "", "### Biomes", "", "| Biome | ID | Command |", "|---|---|---|"]
         for name, place in sorted(located[dimension].items(), key=lambda one: (not called[one[0]][1], called[one[0]][0])):
             title, signature = called[name]
-            where = f"`/tp {place[0]} {place[1] if place[1] is not None else 160} {place[2]}`" if place else "tidak ada dalam 6400 blok"
-            lines.append(f"| {f'**{title}** (utama)' if signature else title} | `{name}` | {where} |")
+            where = f"`/tp {place[0]} {place[1] if place[1] is not None else 160} {place[2]}`" if place else "none within 6400 blocks"
+            lines.append(f"| {f'**{title}** (main)' if signature else title} | `{name}` | {where} |")
         nearest = {}
         for name, _, boxes in starts[dimension]:
             box = around(boxes)
@@ -90,7 +90,7 @@ def table(seed, located, starts):
             far = middle[0] ** 2 + middle[2] ** 2
             if name not in nearest or far < nearest[name][0]:
                 nearest[name] = far, middle
-        lines += ["", "### Structure terdekat dari tengah dunia", "", "| Structure | Tingkat | Boss | Perintah |", "|---|---|---|---|"]
+        lines += ["", "### Structures closest to the middle of the world", "", "| Structure | Rarity | Boss | Command |", "|---|---|---|---|"]
         for name, (_, (x, y, z)) in sorted(nearest.items(), key=lambda one: one[1][0]):
             entry = INDEX[name]
             lines.append(f"| `{name}` | {entry['tier'].lower()} | {'`' + entry['boss'].removeprefix('burfinal:') + '`' if entry['boss'] else '-'} | `/tp {x} {y} {z}` |")

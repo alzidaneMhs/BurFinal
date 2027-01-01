@@ -1,54 +1,54 @@
 # BurFinal
 
-Boss, dungeon, structure, dan world generation untuk Paper 1.21.11, dalam satu JAR.
+Bosses, dungeons, structures, and world generation for Paper 1.21.11, in a single JAR.
 
-**Status: 0.12.0, lengkap dan lulus tes otomatis, dan sedang diuji di game.** Yang sudah terbukti di server sungguhan ada di [checklist](docs/HASIL-UJI-MANUAL.md).
+**Status: 0.12.0 is feature complete and passes its automated tests. In-game testing is still under way.** The [manual test checklist](docs/HASIL-UJI-MANUAL.md) shows what has been confirmed on a real server so far.
 
-| Isi | Jumlah |
+| Content | Amount |
 |---|---|
-| Dunia | 3: `burfinal:overworld`, `burfinal:nether`, `burfinal:end` |
-| Biome | 65, dengan 10 biome utama |
-| Structure | 152 |
-| Boss | 59, dengan 382 skill. 52 punya model dan texture sendiri di [resource pack](docs/RESOURCE-PACK.md), 7 disusun dari balok |
-| Pertarungan | 55 encounter, 8 dungeon |
+| Worlds | 3: `burfinal:overworld`, `burfinal:nether`, `burfinal:end` |
+| Biomes | 65, including 10 main biomes |
+| Structures | 152 |
+| Bosses | 59, with 382 skills. 52 have their own model and texture in the [resource pack](docs/RESOURCE-PACK.md), 7 are built from blocks |
+| Fights | 55 encounters, 8 dungeons |
 
-Semua boss, skill, hadiah, dan loot ada di file YAML yang bisa diubah dan dimuat ulang tanpa restart. Tidak ada mod, datapack, atau resource pack yang wajib.
+All bosses, skills, rewards, and loot live in YAML files that you can edit and reload without a restart. No mod, datapack, or resource pack is required.
 
-Pemain baru dibimbing sendiri: undangan saat pertama join, buku panduan dengan cerita dan daftar boss, papan di atas altar, dan panah menuju bangunan.
+New players are shown the way: an invitation when they first join, a guide book with the story and a list of bosses, signs above the altars, and an arrow that leads to buildings.
 
-## Mulai
+## Getting started
 
-1. Taruh `BurFinal-0.12.0.jar` di `plugins/`, lalu nyalakan server. Untuk percobaan, pakai folder dunia yang baru.
+1. Put `BurFinal-0.12.0.jar` in `plugins/` and start the server. Use a new world folder if you are only trying it out.
 2. `/burfinal status`
 3. `/burfinal world enter overworld`
-4. `/burfinal guide` untuk melihat yang dilihat pemain, atau `/burfinal spawn null_herald` untuk langsung bertarung
+4. `/burfinal guide` to see what players see, or `/burfinal spawn null_herald` to start fighting right away
 
-## Dokumentasi
+## Documentation
 
-| Untuk | Halaman |
+| For | Page |
 |---|---|
-| Menguji versi ini | [Checklist pengujian manual](docs/HASIL-UJI-MANUAL.md) dan [koordinat untuk seed 11](docs/LOKASI-UJI.md) |
-| Admin | [Panduan admin](docs/PANDUAN-ADMIN.md): pemasangan, command, permission, masalah umum |
-| Mengubah boss dan loot | [Konten YAML](docs/KONTEN-YAML.md), [Model dan resource pack](docs/RESOURCE-PACK.md) |
-| Melihat isinya | [Katalog](docs/KATALOG.md) semua biome, structure, boss, dan dungeon |
-| Developer | [API](docs/API.md), [Arsitektur](docs/ARSITEKTUR.md), [Kompatibilitas](docs/KOMPATIBILITAS.md) |
-| Riwayat | [Changelog](CHANGELOG.md), [Hasil tes otomatis](docs/HASIL-UJI-OTOMATIS.md) |
+| Testing this version | [Manual test checklist](docs/HASIL-UJI-MANUAL.md) and [coordinates for seed 11](docs/LOKASI-UJI.md) |
+| Admins | [Admin guide](docs/PANDUAN-ADMIN.md): installation, commands, permissions, common problems |
+| Changing bosses and loot | [YAML content](docs/KONTEN-YAML.md), [Models and resource pack](docs/RESOURCE-PACK.md) |
+| Seeing what is inside | [Catalog](docs/KATALOG.md) of all biomes, structures, bosses, and dungeons |
+| Developers | [API](docs/API.md), [Architecture](docs/ARSITEKTUR.md), [Compatibility](docs/KOMPATIBILITAS.md) |
+| History | [Changelog](CHANGELOG.md), [Automated test results](docs/HASIL-UJI-OTOMATIS.md) |
 
-## Build
+## Building
 
-Butuh JDK 21 atau lebih baru.
-
-```
-gradlew build       # JAR, API, dan resource pack di build/libs, setelah semua tes lulus
-gradlew benchmark   # waktu per tick dengan banyak boss, di server tiruan
-```
-
-Alat Python di `tools/` hanya dibutuhkan untuk mengubah world generation atau konten bawaan:
+Requires JDK 21 or newer.
 
 ```
-python tools/check_worldgen.py   # generate dunia dengan engine Minecraft asli, beberapa seed
-python tools/check_structures.py # memeriksa semua denah: tempat tidur setengah, lampu tanpa gantungan, dan sejenisnya
-python tools/check_buildings.py  # membuat setiap jenis bangunan di alamnya, lalu mencari jalan ke setiap altar dan peti
-python tools/check_features.py   # menghitung pohon, batu, kristal, dan lainnya yang benar-benar muncul di setiap biome
-python tools/check_settings.py   # sama, dengan pengaturan worldgen/ yang diubah
+gradlew build       # JAR, API, and resource pack in build/libs, once all tests have passed
+gradlew benchmark   # time per tick with many bosses, on a simulated server
+```
+
+The Python tools in `tools/` are only needed to change the world generation or the built-in content:
+
+```
+python tools/check_worldgen.py   # generates worlds with the real Minecraft engine, using several seeds
+python tools/check_structures.py # checks every building plan for half beds, unsupported lanterns, and the like
+python tools/check_buildings.py  # generates every kind of building in its natural place, then looks for a way to each altar and chest
+python tools/check_features.py   # counts the trees, rocks, crystals, and other features that really appear in each biome
+python tools/check_settings.py   # the same, with changed worldgen/ settings
 ```

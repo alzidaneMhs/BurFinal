@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.azenenen.burfinal.Logs;
-import java.util.concurrent.locks.LockSupport;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
@@ -21,7 +20,7 @@ class TimingsTest {
     private static void work(int milliseconds) {
         var end = System.nanoTime() + milliseconds * 1_000_000L;
         while (System.nanoTime() < end) {
-            LockSupport.parkNanos(100_000);
+            Thread.onSpinWait();
         }
     }
 
@@ -29,14 +28,15 @@ class TimingsTest {
     void theSlowestPartIsFirst() {
         for (int i = 0; i < 4; i++) {
             int tick = i;
-            timings.measure("fights", () -> work(tick == 2 ? 12 : 0));
+            // Far more than a busy computer can add to the other part.
+            timings.measure("fights", () -> work(tick == 2 ? 60 : 0));
             timings.measure("guide", () -> work(1));
             timings.next();
         }
         var first = timings.parts().getFirst();
         assertEquals("fights", first.part());
-        assertTrue(first.most() >= 12 && first.average() >= 3 && first.average() < first.most(), first.toString());
-        assertTrue(timings.total().most() >= 13, timings.total().toString());
+        assertTrue(first.most() >= 60 && first.average() >= 15 && first.average() < first.most(), first.toString());
+        assertTrue(timings.total().most() >= 61, timings.total().toString());
     }
 
     @Test

@@ -1,164 +1,163 @@
-# Panduan admin
+# Admin guide
 
-Untuk BurFinal 0.12.0 di Paper 1.21.11 dengan Java 21 atau lebih baru.
+For BurFinal 0.12.0 on Paper 1.21.11 with Java 21 or newer.
 
-## 1. Memasang
+## 1. Installation
 
-1. Backup server. Untuk percobaan pertama, pakai folder dunia yang baru.
-2. Pilih seed di `server.properties` (`level-seed=`). Dunia BurFinal memakai seed yang sama. Koordinat di [LOKASI-UJI.md](LOKASI-UJI.md) berlaku untuk seed yang
-   tertulis di sana.
-3. Taruh `BurFinal-0.12.0.jar` di `plugins/`. Hapus JAR BurFinal yang lama. Tidak ada datapack yang dipasang manual.
-4. Nyalakan server. Tunggu sampai laporan `[OK]` muncul di console.
-5. `/burfinal status`, lalu `/burfinal worldgen validate`.
-6. `/burfinal world enter overworld` (atau `nether`, `end`). Kembali dengan `/burfinal world leave`.
-7. Supaya boss memakai modelnya sendiri: pasang `plugins/BurFinal/BurFinal-ResourcePack.zip` dengan salah satu [cara ini](RESOURCE-PACK.md#2-memasang-pack).
+1. Back up the server. For a first try, use a new world folder.
+2. Choose a seed in `server.properties` (`level-seed=`). The BurFinal worlds use the same seed. The coordinates in [LOKASI-UJI.md](LOKASI-UJI.md) are valid for the
+   seed that is written there.
+3. Put `BurFinal-0.12.0.jar` in `plugins/`. Delete the old BurFinal JAR. There is no datapack to install by hand.
+4. Start the server. Wait until the report with `[OK]` appears in the console.
+5. `/burfinal status`, then `/burfinal worldgen validate`.
+6. `/burfinal world enter overworld` (or `nether`, `end`). Return with `/burfinal world leave`.
+7. To give the bosses their own models: install `plugins/BurFinal/BurFinal-ResourcePack.zip` in one of [these ways](RESOURCE-PACK.md#2-installing-the-pack).
 
-BurCore, BurPath, BurEnchant, Akashic, WorldGuard, dan PlaceholderAPI dipakai kalau ada. Semuanya opsional.
+BurCore, BurPath, BurEnchant, Akashic, WorldGuard, and PlaceholderAPI are used if they are present. All of them are optional.
 
-**Pakai `stop` lalu nyalakan lagi, bukan `/reload`.** Minecraft hanya mendaftarkan biome dan structure saat server menyala.
+**Use `stop` and start again, not `/reload`.** Minecraft only registers biomes and structures when the server starts.
 
-## 2. Tiga dunia BurFinal
+## 2. The three BurFinal worlds
 
-| Dunia | Isi |
+| World | Content |
 |---|---|
-| `burfinal:overworld` | Tinggi -64 sampai 320, terrain ekstrem, pulau melayang, dan jaringan gua raksasa |
-| `burfinal:nether` | Tinggi 256, tanpa atap bedrock, lautan lava |
-| `burfinal:end` | Tinggi 256, kepulauan tanpa Ender Dragon |
+| `burfinal:overworld` | Height -64 to 320, extreme terrain, floating islands, and giant cave networks |
+| `burfinal:nether` | Height 256, no bedrock roof, a lava ocean |
+| `burfinal:end` | Height 256, an archipelago without an Ender Dragon |
 
-Dunia lama kamu tidak diubah. Semua pemain boleh `world enter` dan `world leave`, kecuali saat sedang bertarung. Kalau kamu ingin pemain masuk lewat cara lain, misalnya
-portal atau NPC, set `guide.travel-for-everyone: false` di `config.yml`. Setelah itu hanya yang punya permission `burfinal.command.world.enter` yang bisa.
+Your existing worlds are not changed. All players may use `world enter` and `world leave`, except during a fight. If you want players to enter in another way, for example
+through a portal or an NPC, set `guide.travel-for-everyone: false` in `config.yml`. After that, only players with the permission `burfinal.command.world.enter` can use it.
 
-Portal Nether yang dibuat di dalam dunia BurFinal menuju Nether **vanilla**, dan pulangnya ke Overworld vanilla. Itu aturan Minecraft untuk dunia tambahan.
+Nether portals that are built inside a BurFinal world lead to the **vanilla** Nether, and from there back to the vanilla Overworld. That is how Minecraft treats additional worlds.
 
-### Server yang sudah punya dunia
+### Servers that already have a world
 
-Dunia BurFinal ditambahkan di samping dunia lama. Kalau kamu pernah memakai versi 0.1.0, dunia uji `burfinal:poc` tidak dibuat lagi, dan foldernya boleh dihapus
-setelah backup.
+The BurFinal worlds are added next to the old ones. If you have used version 0.1.0, the test world `burfinal:poc` is no longer created, and its folder may be deleted
+after a backup.
 
-### Jangan dimatikan setelah dipakai
+### Do not switch it off once it is in use
 
-Minecraft mencatat dunia tambahan di `level.dat`. Kalau `worldgen.enabled: false` diset, atau plugin dilepas, dari server yang sudah pernah memakai dunia ini, server
-**mungkin menolak menyala**. Ini belum diuji. Panduan versi 0.1.0 menyarankan pengaturan itu sebagai jalan keluar; saran itu ditarik untuk dunia yang penting.
+Minecraft records additional worlds in `level.dat`. If `worldgen.enabled: false` is set, or the plugin is removed, on a server that has already used these worlds, the server
+**may refuse to start**. This has not been tested. The guide for version 0.1.0 suggested that setting as a way out; for worlds that matter, that advice is withdrawn.
 
-Kalau memang ingin melepas BurFinal: pulangkan semua pemain, stop, backup seluruh folder dunia, lepas plugin, lalu coba menyalakan. Kalau gagal, kembalikan backup
-bersama plugin-nya.
+If you do want to remove BurFinal: send all players home, stop, back up the whole world folder, remove the plugin, and then try to start. If that fails, restore the backup
+together with the plugin.
 
-## 3. Mengatur world generation
+## 3. Configuring world generation
 
-Semua ini dibaca saat server menyala dan hanya berlaku untuk **chunk baru**. Mengubahnya setelah dijelajahi membuat tebing lurus di batas chunk lama.
+All of this is read when the server starts and only applies to **new chunks**. Changing it after the world has been explored creates straight cliffs along the border of the old chunks.
 
-| Yang diatur | Di mana |
+| What you set | Where |
 |---|---|
-| Seberapa ekstrem | `config.yml` > `worldgen.profile`: `DEFAULT`, `DRAMATIC`, `EXTREME` |
-| Angka setiap profil | `worldgen/profiles.yml` |
-| Jarak structure, ukuran biome, biome yang dimatikan | `worldgen/dimensions/*.yml` |
-| Peluang satu structure | `structures/**` > `placement.weight` atau `enabled: false` |
+| How extreme it is | `config.yml` > `worldgen.profile`: `DEFAULT`, `DRAMATIC`, `EXTREME` |
+| The numbers of each profile | `worldgen/profiles.yml` |
+| Distance between structures, size of biomes, disabled biomes | `worldgen/dimensions/*.yml` |
+| The chance of a single structure | `structures/**` > `placement.weight` or `enabled: false` |
 
-Membuat ulang satu dunia: stop, backup, hapus **hanya** folder dunia itu (`/burfinal worldgen status` menampilkan lokasinya), lalu nyalakan. Data di `burfinal.db`
-tentang dunia itu, misalnya peti yang sudah dibuka, masih ada; peti baru mendapat isi baru.
+To create a world again: stop, back up, delete **only** the folder of that world (`/burfinal worldgen status` shows where it is), and start. The data in `burfinal.db`
+about that world, for example chests that were opened, remains; new chests get new content.
 
-Untuk mengurangi beban pemain yang menjelajah, generate lebih dulu dengan plugin pre-generator seperti Chunky, dan batasi luasnya dengan world border.
+To reduce the load of exploring players, generate the world in advance with a pre-generator plugin such as Chunky, and limit its size with a world border.
 
-## 4. Command
+## 4. Commands
 
-Alias `/bf`. Semua command punya tab-complete.
+The alias is `/bf`. All commands have tab completion.
 
-### Pemain
+### Players
 
-| Command | Fungsi | Permission |
+| Command | What it does | Permission |
 |---|---|---|
-| `/burfinal guide` | Buku panduan: langkah pertama, semua boss dan kebutuhannya, cerita | `burfinal.command.guide` |
-| `/burfinal track <structure>` | Panah menuju bangunan boss terdekat; `track stop` mematikannya | `burfinal.command.track` |
-| `/burfinal journal` | Structure dan biome yang sudah ditemukan | `burfinal.command.journal` |
-| `/burfinal rewards` | Ambil hadiah yang tidak muat di inventory | `burfinal.command.rewards` |
-| `/burfinal world leave` | Pulang dari dunia BurFinal | `burfinal.command.world.leave` |
-| `/burfinal world enter <overworld\|nether\|end>` | Masuk ke dunia BurFinal | semua orang, atau `burfinal.command.world.enter` kalau `guide.travel-for-everyone: false` |
+| `/burfinal guide` | Guide book: first steps, all bosses and what they need, the story | `burfinal.command.guide` |
+| `/burfinal track <structure>` | An arrow to the nearest boss building; `track stop` switches it off | `burfinal.command.track` |
+| `/burfinal journal` | Structures and biomes you have discovered | `burfinal.command.journal` |
+| `/burfinal rewards` | Collect rewards that did not fit into your inventory | `burfinal.command.rewards` |
+| `/burfinal world leave` | Go home from a BurFinal world | `burfinal.command.world.leave` |
+| `/burfinal world enter <overworld\|nether\|end>` | Enter a BurFinal world | everybody, or `burfinal.command.world.enter` if `guide.travel-for-everyone: false` |
 
-### Boss dan pertarungan
+### Bosses and fights
 
-| Command | Fungsi | Permission `burfinal.admin.` |
+| Command | What it does | Permission `burfinal.admin.` |
 |---|---|---|
-| `/burfinal list <bosses\|active\|encounters\|schedules> [halaman]` | Daftar | `list` |
-| `/burfinal info <boss\|pertarungan>` | Detail | `info` |
-| `/burfinal spawn <boss> [x y z] [dunia]` | Munculkan boss | `spawn` |
-| `/burfinal despawn <boss\|pertarungan\|all>` | Hilangkan tanpa hadiah | `despawn` |
-| `/burfinal encounter <start\|stop> <id>` | Mulai atau hentikan pertarungan | `encounter` |
-| `/burfinal give <item> [jumlah] [pemain]` | Item BurFinal | `give` |
-| `/burfinal dungeon list` | Daftar dungeon | `dungeon.list` |
-| `/burfinal dungeon enter <dungeon> [pemain\|party]` | Bawa ke pintu dungeon | `dungeon.enter` |
-| `/burfinal dungeon reset <dungeon\|instance>` | Ulangi dungeon | `dungeon.reset` |
+| `/burfinal list <bosses\|active\|encounters\|schedules> [page]` | Lists | `list` |
+| `/burfinal info <boss\|fight>` | Details | `info` |
+| `/burfinal spawn <boss> [x y z] [world]` | Spawn a boss | `spawn` |
+| `/burfinal despawn <boss\|fight\|all>` | Remove it without rewards | `despawn` |
+| `/burfinal encounter <start\|stop> <id>` | Start or stop a fight | `encounter` |
+| `/burfinal give <item> [amount] [player]` | BurFinal items | `give` |
+| `/burfinal dungeon list` | List of dungeons | `dungeon.list` |
+| `/burfinal dungeon enter <dungeon> [player\|party]` | Go to the entrance of a dungeon | `dungeon.enter` |
+| `/burfinal dungeon reset <dungeon\|instance>` | Make a dungeon playable again | `dungeon.reset` |
 
-### Structure, loot, dan dunia
+### Structures, loot, and worlds
 
-| Command | Fungsi | Permission `burfinal.admin.` |
+| Command | What it does | Permission `burfinal.admin.` |
 |---|---|---|
-| `/burfinal structure list [dimensi\|dunia] [halaman]` | Daftar, atau yang sudah ditemukan di satu dunia | `structure.list` |
-| `/burfinal structure info <structure>` | Detail dan marker | `structure.info` |
-| `/burfinal structure locate <structure> [radius]` | Cari yang terdekat | `structure.locate` |
-| `/burfinal structure spawn <structure> [dunia] [x y z] [rotasi] [preview]` | Bangun; `preview` hanya memeriksa | `structure.spawn` |
-| `/burfinal structure remove <instance>` | Hapus yang dibangun lewat command, dan kembalikan tanahnya | `structure.remove` |
-| `/burfinal structure repair` | Perbaiki bangunan tempat kamu berdiri; balasannya menyebut berapa balok yang salah | `structure.repair` |
-| `/burfinal loot status [instance]` | Kapan peti terisi lagi | `loot.status` |
-| `/burfinal loot reset <instance\|profil>` | Isi ulang sekarang | `loot.reset` |
-| `/burfinal discover <pemain> <structure>` | Tandai sudah ditemukan | `discover` |
-| `/burfinal biome <list\|info\|locate\|reload>` | Biome | `biome.list`, `biome.info`, `biome.locate`, `biome.reload` |
-| `/burfinal worldgen status [dunia]` | Apakah world generation bekerja | `worldgen.status` |
-| `/burfinal worldgen validate` | Periksa semua biome dan structure | `worldgen.validate` |
-| `/burfinal world create` | Menjelaskan cara dunia dibuat; tidak mengubah apa-apa | `world.create` |
+| `/burfinal structure list [dimension\|world] [page]` | A list, or those already found in one world | `structure.list` |
+| `/burfinal structure info <structure>` | Details and markers | `structure.info` |
+| `/burfinal structure locate <structure> [radius]` | Find the nearest one | `structure.locate` |
+| `/burfinal structure spawn <structure> [world] [x y z] [rotation] [preview]` | Build it; `preview` only checks | `structure.spawn` |
+| `/burfinal structure remove <instance>` | Remove one that was built by command, and restore the ground | `structure.remove` |
+| `/burfinal structure repair` | Repair the building you are standing in; the reply says how many blocks were wrong | `structure.repair` |
+| `/burfinal loot status [instance]` | When chests are refilled | `loot.status` |
+| `/burfinal loot reset <instance\|profile>` | Refill them now | `loot.reset` |
+| `/burfinal discover <player> <structure>` | Mark it as discovered | `discover` |
+| `/burfinal biome <list\|info\|locate\|reload>` | Biomes | `biome.list`, `biome.info`, `biome.locate`, `biome.reload` |
+| `/burfinal worldgen status [world]` | Whether world generation works | `worldgen.status` |
+| `/burfinal worldgen validate` | Check all biomes and structures | `worldgen.validate` |
+| `/burfinal world create` | Explains how the worlds are created; changes nothing | `world.create` |
 
-### Lainnya
+### Other
 
-| Command | Fungsi | Permission `burfinal.admin.` |
+| Command | What it does | Permission `burfinal.admin.` |
 |---|---|---|
-| `/burfinal status` | Server, integrasi, database, jumlah konten, beban per tick, siapa yang memakai resource pack | `status` |
-| `/burfinal reload` | Baca ulang semua file | `reload` |
-| `/burfinal debug <on\|off>` | Pesan rinci di console | `debug` |
+| `/burfinal status` | Server, integrations, database, amount of content, load per tick, who uses the resource pack | `status` |
+| `/burfinal reload` | Read all files again | `reload` |
+| `/burfinal debug <on\|off>` | Detailed messages in the console | `debug` |
 
-Dua permission tanpa command: `burfinal.admin.loot.break` (menghancurkan peti structure) dan `burfinal.admin.build` (membangun di arena saat pertarungan).
+Two permissions have no command: `burfinal.admin.loot.break` (break structure chests) and `burfinal.admin.build` (build in an arena during a fight).
 
-Command admin yang mengubah sesuatu dicatat di database beserta pelaku, waktu, dan hasilnya.
+Admin commands that change something are recorded in the database, with who ran them, when, and the result.
 
-## 5. Aturan main yang perlu diketahui
+## 5. Rules worth knowing
 
-- **Yang mendapat hadiah** adalah semua yang cukup membantu: damage, menahan serangan, menyelesaikan tugas, dan waktu ikut. Batasnya di `config.yml` > `contribution`.
-- **Hadiah diberikan sekali.** Kalau inventory penuh, isinya jatuh dan hanya pemiliknya yang bisa mengambil, atau disimpan untuk `/burfinal rewards`
-  (`rewards.full-inventory: KEEP`). Kalau server mati mendadak tepat saat hadiah diserahkan, hadiah itu bisa hilang, tetapi tidak pernah dobel.
-- **Kalah atau kabur.** Boss berhenti dan menyimpan nyawanya selama waktu di `rules.pause-limit`, lalu menghilang. Tempatnya bisa dipakai lagi setelah cooldown.
-- **Altar, segel, dan batu prasasti** tidak bisa dihancurkan pemain atau ledakan. Yang boleh: mode creative dengan permission `burfinal.admin.build`.
-- **Bangunan yang rusak karena alam** diperbaiki saat pemain mendekat. Hanya balok yang salah yang diganti, sedikit demi sedikit. Ini juga membawa perbaikan versi baru ke
-  dunia lama. Bangunan yang sudah lama didatangi pemain hanya diperbaiki kalau altar, segel, atau prasastinya hilang; itu ikut mengembalikan balok yang diubah pemain di
-  bangunan itu. Selain itu, di sana hanya tempat tidur yang tinggal setengah yang dihilangkan. Kalau ada peti pemain yang berisi di dalamnya, bangunan itu dibiarkan dan
-  alasannya ditulis di console. Bangunan yang sudah dibongkar tidak muncul lagi. Mematikannya: `exploration.repair-structures: false`.
-- **Pintu dungeon tidak pernah dikunci**, supaya tidak ada pemain yang terjebak.
-- **Party** adalah tim scoreboard Minecraft (`/team`).
-- Serangan skill tidak memedulikan jeda kebal sesaat setelah terkena serangan biasa. Totem, armor, perisai, dan enchantment tetap berlaku, kecuali skill yang
-  ditandai `ignore-armor`.
-- **Peti structure** punya isi sendiri untuk setiap pemain dan terisi lagi setelah beberapa waktu. Peti yang ditaruh pemain tidak pernah disentuh.
-- **Bahaya biome** (panas, spora, dan sebagainya) bisa dimatikan dengan `exploration.biome-hazards: false`.
+- **Who gets rewards:** everybody who contributed enough through damage, taking hits, completing tasks, and time in the fight. The limits are in `config.yml` > `contribution`.
+- **Rewards are given once.** If an inventory is full, the items drop and only their owner can pick them up, or they are kept for `/burfinal rewards`
+  (`rewards.full-inventory: KEEP`). If the server crashes at the very moment a reward is handed over, that reward may be lost, but it is never doubled.
+- **Losing or running away.** The boss stops and keeps its health for the time set in `rules.pause-limit`, then it disappears. Its place can be used again after the cooldown.
+- **Altars, seals, and inscription stones** cannot be destroyed by players or explosions. The exception: creative mode with the permission `burfinal.admin.build`.
+- **Buildings that nature has damaged** are repaired when a player comes closer. Only the wrong blocks are replaced, a few at a time. This also brings the fixes of a new
+  version to old worlds. A building that players have already spent a long time in is only repaired if its altar, seal, or inscription is missing; that also restores blocks
+  that players have changed in that building. Otherwise, only half beds are removed there. If a player's chest with items is inside, the building is left alone and the
+  reason is written to the console. Buildings that were taken apart do not come back. To switch this off: `exploration.repair-structures: false`.
+- **Dungeon doors are never locked**, so that no player can be trapped.
+- **A party** is a Minecraft scoreboard team (`/team`).
+- Skill attacks ignore the short immunity after a normal hit. Totems, armor, shields, and enchantments still count, except for skills marked with `ignore-armor`.
+- **Structure chests** have their own content for every player and are refilled after some time. Chests that players have placed are never touched.
+- **Biome hazards** (heat, spores, and so on) can be switched off with `exploration.biome-hazards: false`.
 
-## 6. Petunjuk untuk pemain
+## 6. Hints for players
 
-| Kapan | Yang dilihat pemain |
+| When | What the player sees |
 |---|---|
-| Pertama kali join | Satu pesan bahwa dunia BurFinal ada, dan cara ke sana |
-| Pertama kali masuk dunia BurFinal | Buku **Wanderer's Guide**. Kalau hilang, `/burfinal guide` membuka buku yang sama |
-| Tiba di bangunan boss | Pesan: siapa bossnya, altar mana yang diklik, item apa yang dibutuhkan, dan boss mana yang menjatuhkannya |
-| Dekat altar | Papan melayang yang terlihat menembus dinding. Setelah boss kalah, papan itu menghitung mundur |
-| Memegang item kunci, misalnya Rift Shard | Klik kanan ke udara: panah menuju tempat item itu dipakai |
-| Bangunan tanpa boss | 41 di antaranya punya batu prasasti yang bisa dibaca. Yang sudah dibaca masuk ke buku |
+| Joining for the first time | One message that the BurFinal worlds exist, and how to get there |
+| Entering a BurFinal world for the first time | The book **Wanderer's Guide**. If it is lost, `/burfinal guide` opens the same book |
+| Arriving at a boss building | A message: who the boss is, which altar to click, which item is needed, and which boss drops it |
+| Near an altar | A floating sign that can be seen through walls. After the boss is defeated, the sign counts down |
+| Holding a key item, for example a Rift Shard | Right-click the air: an arrow to the place where the item is used |
+| Buildings without a boss | 41 of them have an inscription stone to read. Inscriptions that have been read are added to the book |
 
-Semuanya bisa dimatikan satu per satu di `config.yml` > `guide`. Isi buku, cerita, dan prasasti ada di `guide.yml`, dan pesan lainnya di `messages.yml` > `guide`. Semuanya
-berbahasa Inggris seperti pesan lain, dan boleh diterjemahkan langsung di file itu. Daftar boss di buku dibuat sendiri dari konten, jadi boss dan bangunan yang kamu ubah ikut
-berubah di buku.
+Each of these can be switched off in `config.yml` > `guide`. The content of the book, the stories, and the inscriptions are in `guide.yml`, and the other messages are in
+`messages.yml` > `guide`. All of it is in English, like every other message, and may be translated right in those files. The list of bosses in the book is created from the
+content, so bosses and buildings that you change also change in the book.
 
-Panah hanya bisa mencari di dunia tempat pemain berdiri, sampai 12.000 blok. Mencari di daerah yang belum pernah dibuat butuh waktu, jadi setiap pemain hanya boleh mencari
-sekali per 20 detik (`guide.tracker-cooldown`).
+The arrow can only search in the world the player is in, up to 12,000 blocks. Searching in an area that has never been generated takes time, so every player may only search
+once per 20 seconds (`guide.tracker-cooldown`).
 
-## 7. Hadiah dari plugin lain
+## 7. Rewards from other plugins
 
-**Buku BurEnchant** ada di peti structure kalau BurEnchant terpasang. Semakin langka structure-nya, semakin sering dan semakin bagus bukunya:
+**BurEnchant books** are in structure chests if BurEnchant is installed. The rarer the structure, the more often there is a book, and the better it is:
 
-| Structure | Peti yang berisi buku | Rarity |
+| Structure | Chests with a book | Rarity |
 |---|---|---|
 | Common | 30% | COMMON, RARE |
 | Uncommon | 45% | COMMON, RARE, EPIC |
@@ -167,7 +166,7 @@ sekali per 20 detik (`guide.tracker-cooldown`).
 | Legendary | 90% | RARE, EPIC, SAINT |
 | Mythic | 100% | EPIC, SAINT |
 
-Angka ini milik BurFinal, jadi BurEnchant tidak perlu diatur. Mengubahnya di `config.yml`, lalu `/burfinal reload`:
+These numbers belong to BurFinal, so there is nothing to set up in BurEnchant. Change them in `config.yml`, then run `/burfinal reload`:
 
 ```yaml
 loot:
@@ -176,13 +175,13 @@ loot:
     mythic: 100
 ```
 
-SUPREME tidak ada di peti, karena di BurEnchant rarity itu hanya dijual librarian. Enchantment yang dimatikan di BurEnchant tidak muncul, dan yang baru ikut muncul sendiri.
-Pengaturan `looting: false` di satu enchantment **tidak** terbaca oleh BurFinal. Rarity mana yang keluar diatur lewat `weight` di `loot/tables/books_*.yml`, lihat
-[KONTEN-YAML.md](KONTEN-YAML.md#loot-peti-loottables-dan-lootprofiles). Peti yang isinya sudah pernah dilihat baru berubah saat terisi lagi, atau setelah
+SUPREME is not in the chests, because in BurEnchant that rarity is only sold by librarians. Enchantments that are disabled in BurEnchant do not appear, and new ones appear by themselves.
+BurFinal **cannot** see the setting `looting: false` of a single enchantment. Which rarities come out is set through `weight` in `loot/tables/books_*.yml`, see
+[KONTEN-YAML.md](KONTEN-YAML.md#chest-loot-loottables-and-lootprofiles). Chests that somebody has already looked into only change when they are refilled, or after
 `/burfinal loot reset`.
 
-Di **hadiah boss**, senjata Akashic, buku BurEnchant, dan command seperti uang tidak ada secara bawaan. Contoh menambahkannya ada di
-[KONTEN-YAML.md](KONTEN-YAML.md#hadiah-rewards). Command hanya bisa dijalankan kalau kamu menulisnya sendiri di `config.yml`:
+**Boss rewards** contain no Akashic weapons, BurEnchant books, or commands (such as money) by default. Examples of how to add them are in
+[KONTEN-YAML.md](KONTEN-YAML.md#rewards-rewards). A command can only be run if you have written it into `config.yml` yourself:
 
 ```yaml
 rewards:
@@ -190,48 +189,48 @@ rewards:
     coins: "eco give {player} 500"
 ```
 
-BurFinal belum punya hubungan langsung dengan Vault. Command di atas adalah cara untuk memberi uang.
+BurFinal has no direct connection to Vault yet. The command above is the way to give money.
 
 ## 8. WorldGuard
 
-| Flag | `deny` berarti |
+| Flag | `deny` means |
 |---|---|
-| `burfinal-bosses` | Boss tidak bisa muncul di region ini |
-| `burfinal-blocks` | Skill tidak mengubah balok sementara di region ini |
-| `burfinal-hazards` | Bahaya biome (panas, spora, dan sebagainya) tidak berlaku bagi pemain di region ini |
+| `burfinal-bosses` | Bosses cannot appear in this region |
+| `burfinal-blocks` | Skills do not place temporary blocks in this region |
+| `burfinal-hazards` | Biome hazards (heat, spores, and so on) do not affect players in this region |
 
-Contoh: `/rg flag spawn burfinal-bosses deny`. Bawaannya `allow`. Bagian ini baru dicocokkan dengan API WorldGuard, **belum dicoba dengan WorldGuard yang berjalan**.
+Example: `/rg flag spawn burfinal-bosses deny`. The default is `allow`. This part has only been matched with the WorldGuard API, it has **not been tried with a running WorldGuard**.
 
 ## 9. PlaceholderAPI
 
 `%burfinal_bosses%`, `%burfinal_encounters%`, `%burfinal_boss%`, `%burfinal_boss_health%`, `%burfinal_boss_health_percent%`, `%burfinal_boss_phase%`,
 `%burfinal_share%`, `%burfinal_structures_found%`, `%burfinal_structures_all%`, `%burfinal_biomes_found%`, `%burfinal_biomes_all%`, `%burfinal_structure%`.
 
-## 10. Memperbarui BurFinal
+## 10. Updating BurFinal
 
-1. Stop server. Backup dunia **dan** `plugins/BurFinal/`.
-2. Ganti JAR, lalu nyalakan.
-3. File konten yang belum kamu ubah ikut diperbarui. Yang sudah kamu ubah dibiarkan.
-4. `burfinal.db` diperbarui otomatis. Database dari versi yang lebih baru ditolak oleh versi lama, supaya tidak rusak.
+1. Stop the server. Back up the worlds **and** `plugins/BurFinal/`.
+2. Replace the JAR, then start.
+3. Content files that you have not changed are updated. Those that you have changed are left alone.
+4. `burfinal.db` is updated automatically. An old version refuses a database from a newer version, so that nothing gets damaged.
 5. `/burfinal worldgen validate`.
 
-## 11. Kalau ada masalah
+## 11. Troubleshooting
 
-| Gejala | Penyebab dan solusi |
+| Symptom | Cause and solution |
 |---|---|
-| Server berhenti dengan `Registry loading errors` atau `Failed to load datapacks` | Data world generation ditolak. Simpan `logs/latest.log`. Kalau baru mengubah `worldgen/` atau `structures/`, kembalikan file itu. |
-| `[PROBLEM] Datapack disabled` | `/datapack enable "BurFinal/worldgen"`, lalu restart. |
-| `[PROBLEM] World ... not loaded` | Restart sekali lagi. Kalau tetap sama, kirim log-nya. |
-| `/burfinal reload` menolak | Pesannya menyebut file, kunci, dan alasannya. Yang lama tetap aktif sampai itu diperbaiki. |
-| Boss tidak bisa muncul | Alasannya ada di balasan command. Biasanya batas di `limits`, cooldown, region WorldGuard, atau tidak ada tempat yang cukup luas. |
-| Boss diam saja | `/burfinal debug on`, lalu lihat console. Biasanya pemain dalam mode creative atau spectator. |
-| Tidak ada hadiah | Bantuan di bawah `contribution.least-share` atau `least-time`, atau masih dalam `lockout` dungeon. |
-| Altar tidak ada | Berdiri di dalam bangunannya, lalu `/burfinal structure repair`. Kalau ditolak, balasannya menyebut alasannya. |
-| Buku panduan memotong teks | Satu paragraf di `guide.yml` lebih dari sekitar 230 huruf. Pecah menjadi dua. |
-| Structure tidak ditemukan | Masuk ke dunianya dulu, lalu `/burfinal structure locate <id>`. Yang langka bisa berjarak lebih dari 10.000 blok; lihat [KATALOG.md](KATALOG.md). |
-| Integrasi `does not work` di `/burfinal status` | Versinya tidak cocok. BurFinal tetap berjalan tanpa plugin itu. |
-| MSPT tinggi | `/burfinal status`, baris `Time per tick`: berapa milidetik yang dipakai BurFinal dan berapa seluruh server. Kalau bagian BurFinal kecil, penyebabnya yang lain: rekam dengan `/spark profiler start --timeout 60`. |
-| Lag saat menjelajah | Pre-generate, perbesar `spacing`, atau pilih profil `DEFAULT`. |
-| Lag saat bertarung | Turunkan `limits.*`, lalu rekam dengan `/spark profiler start --timeout 60`. |
+| The server stops with `Registry loading errors` or `Failed to load datapacks` | The world generation data was refused. Keep `logs/latest.log`. If you have just changed `worldgen/` or `structures/`, restore those files. |
+| `[PROBLEM] Datapack disabled` | `/datapack enable "BurFinal/worldgen"`, then restart. |
+| `[PROBLEM] World ... not loaded` | Restart once more. If it stays the same, send the log. |
+| `/burfinal reload` refuses | The message names the file, the key, and the reason. The old settings stay active until it is fixed. |
+| A boss cannot appear | The reply to the command gives the reason. Usually it is a limit in `limits`, a cooldown, a WorldGuard region, or a lack of space. |
+| A boss does nothing | `/burfinal debug on`, then look at the console. Usually the player is in creative or spectator mode. |
+| No reward | The contribution was below `contribution.least-share` or `least-time`, or the dungeon's `lockout` is still running. |
+| There is no altar | Stand inside the building, then `/burfinal structure repair`. If it is refused, the reply gives the reason. |
+| The guide book cuts off text | A paragraph in `guide.yml` is longer than about 230 letters. Split it in two. |
+| A structure cannot be found | Enter its world first, then `/burfinal structure locate <id>`. Rare ones can be more than 10,000 blocks away; see [KATALOG.md](KATALOG.md). |
+| An integration says `does not work` in `/burfinal status` | Its version does not match. BurFinal keeps running without that plugin. |
+| High MSPT | `/burfinal status`, row `Time per tick`: how many milliseconds BurFinal needs, and how many the whole server needs. If BurFinal's part is small, the cause is something else: record it with `/spark profiler start --timeout 60`. |
+| Lag while exploring | Pre-generate the world, increase `spacing`, or choose the profile `DEFAULT`. |
+| Lag during fights | Lower `limits.*`, then record with `/spark profiler start --timeout 60`. |
 
-Kalau melapor, sertakan `logs/latest.log` dan hasil `/burfinal status`.
+When you report a problem, include `logs/latest.log` and the output of `/burfinal status`.

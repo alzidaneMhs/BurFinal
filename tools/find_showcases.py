@@ -16,8 +16,8 @@ import numpy
 from burgen import engine
 
 SIDE = 12
-WANTED = {"Gunung ekstrem": ("skybreaker_range", "crownspine_peaks"), "Pulau melayang": ("floating_crown_isles", "shattered_sky_archipelago"),
-          "Gua raksasa": ("abyssal_cavern_network", "cathedral_caverns")}
+WANTED = {"Extreme mountain": ("skybreaker_range", "crownspine_peaks"), "Floating islands": ("floating_crown_isles", "shattered_sky_archipelago"),
+          "Giant cave": ("abyssal_cavern_network", "cathedral_caverns")}
 LOW = engine.DIMENSIONS["overworld"][0]
 
 
@@ -49,7 +49,7 @@ def mountain(full):
     top = tops(full)
     z, x = numpy.unravel_index(top.argmax(), top.shape)
     near = top[max(0, z - 48):z + 49, max(0, x - 48):x + 49]
-    return top.max() - near.min(), (x, top.max() + 6, z), f"puncak di Y {top.max() + LOW}, {top.max() - near.min()} blok di atas titik terendah dalam jarak 48 blok"
+    return top.max() - near.min(), (x, top.max() + 6, z), f"peak at Y {top.max() + LOW}, {top.max() - near.min()} blocks above the lowest point within 48 blocks"
 
 
 def islands(full):
@@ -66,7 +66,7 @@ def islands(full):
         return 0, (0, 0, 0), ""
     z, x = numpy.unravel_index(score.argmax(), score.shape)
     top = tops(full)[z - 32:z + 32, x - 32:x + 32].max()
-    return score.max(), (x, top + 10, z), f"{score.max() * 100 // 4096}% dari 64 x 64 blok di sekitarnya tertutup pulau, yang tertinggi di Y {top + LOW}"
+    return score.max(), (x, top + 10, z), f"islands cover {score.max() * 100 // 4096}% of the 64 x 64 blocks around it, the highest at Y {top + LOW}"
 
 
 def cave(full):
@@ -81,7 +81,7 @@ def cave(full):
             z, x = numpy.unravel_index(value.argmax(), value.shape)
             best = int(value.max()), (x, y - value.max() // 2, z)
         run = numpy.where(full[y], 0, run + 1)
-    return best[0], best[1], f"tinggi ruangnya {best[0]} blok"
+    return best[0], best[1], f"{best[0]} blocks from floor to ceiling"
 
 
 def main():
@@ -93,13 +93,13 @@ def main():
     works = [(seed, biome, located[biome], paths, classes) for biomes in WANTED.values() for biome in biomes if located[biome]]
     with ThreadPoolExecutor(6) as pool:
         areas = {biome: rest for biome, *rest in pool.map(world, works)}
-    lines = ["## Tiga tempat untuk dilihat dulu", "", "| Yang dilihat | Biome | Ukuran | Perintah |", "|---|---|---|---|"]
+    lines = ["## Three places to see first", "", "| What to see | Biome | Size | Command |", "|---|---|---|---|"]
     for (title, biomes), measure in zip(WANTED.items(), (mountain, islands, cave)):
         (score, (x, y, z), text), biome, (_, left, front) = max(((measure(areas[biome][0]), biome, areas[biome]) for biome in biomes if biome in areas), key=lambda one: one[0][0])
         lines.append(f"| {title} | `{biome}` | {text} | `/tp {left + x} {y + LOW} {front + z}` |")
         print(lines[-1])
-    lines += ["", "Ketiganya ada di `burfinal:overworld` dan diukur dari chunk yang di-generate engine.", ""]
-    text = re.sub(r"## Tiga tempat.*?(?=## Overworld)", "", page.read_text("utf-8"), flags=re.S)
+    lines += ["", "All three are in `burfinal:overworld` and were measured in chunks that the engine generated.", ""]
+    text = re.sub(r"## Three places.*?(?=## Overworld)", "", page.read_text("utf-8"), flags=re.S)
     page.write_text(text.replace("## Overworld", "\n".join(lines) + "\n## Overworld", 1), encoding="utf-8", newline="\n")
 
 

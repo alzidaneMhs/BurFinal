@@ -22,6 +22,8 @@ The server no longer has to wait for the plugin.
 - `/burfinal status` shows how many milliseconds BurFinal needs in every tick and what for. If it is ever more than 25 ms, the console says so.
 - Blocks that are changed for a while are not searched any more whenever a chunk is loaded.
 
+The README and all pages in `docs/` are in English now.
+
 ## 0.11.0 (test version)
 
 - Players are told what there is to do. `/burfinal guide` and the Wanderer's Guide, a book that everybody gets in the worlds of BurFinal, explain the first steps, list every boss with what

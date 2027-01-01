@@ -1,35 +1,35 @@
-# Lokasi uji untuk seed `11`
+# Test locations for seed `11`
 
-Halaman ini ditulis oleh `tools/check_worldgen.py` dari hasil generate engine Minecraft 1.21.11 yang asli. Koordinatnya hanya berlaku untuk seed ini dan
-pengaturan world generation bawaan. Di dunia lain, pakai `/locate biome burfinal:<id>` atau `/burfinal structure locate <id>` dari dalam dimensinya.
+This page is written by `tools/check_worldgen.py` from worlds that the real Minecraft 1.21.11 engine generated. The coordinates are only valid for this seed and
+the default world generation settings. In any other world, use `/locate biome burfinal:<id>` or `/burfinal structure locate <id>` from inside the dimension.
 
-Masuk dimensinya dulu dengan `/burfinal world enter <overworld|nether|end>`, lalu ganti ke mode spectator dan pakai perintah `/tp` di tabel.
+Enter the dimension first with `/burfinal world enter <overworld|nether|end>`, then switch to spectator mode and use the `/tp` commands in the tables.
 
-## Tiga tempat untuk dilihat dulu
+## Three places to see first
 
-| Yang dilihat | Biome | Ukuran | Perintah |
+| What to see | Biome | Size | Command |
 |---|---|---|---|
-| Gunung ekstrem | `crownspine_peaks` | puncak di Y 251, 112 blok di atas titik terendah dalam jarak 48 blok | `/tp 4831 257 -12` |
-| Pulau melayang | `shattered_sky_archipelago` | 87% dari 64 x 64 blok di sekitarnya tertutup pulau, yang tertinggi di Y 218 | `/tp 4184 228 672` |
-| Gua raksasa | `abyssal_cavern_network` | tinggi ruangnya 104 blok | `/tp -93 5 82` |
+| Extreme mountain | `crownspine_peaks` | peak at Y 251, 112 blocks above the lowest point within 48 blocks | `/tp 4831 257 -12` |
+| Floating islands | `shattered_sky_archipelago` | islands cover 87% of the 64 x 64 blocks around it, the highest at Y 218 | `/tp 4184 228 672` |
+| Giant cave | `abyssal_cavern_network` | 104 blocks from floor to ceiling | `/tp -93 5 82` |
 
-Ketiganya ada di `burfinal:overworld` dan diukur dari chunk yang di-generate engine.
+All three are in `burfinal:overworld` and were measured in chunks that the engine generated.
 
 ## Overworld
 
-### Biome
+### Biomes
 
-| Biome | ID | Perintah |
+| Biome | ID | Command |
 |---|---|---|
-| **The Crystal Reverie** (utama) | `crystal_reverie` | `/tp -892 310 -734` |
-| **The Echoing Deep** (utama) | `echoing_deep` | `/tp -1078 310 -1822` |
-| **The Elderwild Reach** (utama) | `elderwild_reach` | `/tp -480 310 -412` |
-| **The Frostfang Expanse** (utama) | `frostfang_expanse` | `/tp -372 310 4004` |
-| **The Mycelial Abyss** (utama) | `mycelial_abyss` | `/tp -988 310 -2264` |
-| **The Scarlet Tide** (utama) | `scarlet_tide` | `/tp -2400 310 -2390` |
-| **The Sunscar Caldera** (utama) | `sunscar_caldera` | `/tp 2474 310 -86` |
-| **The Tempest Crown** (utama) | `tempest_crown` | `/tp -1652 310 -1302` |
-| **The Void Wastes** (utama) | `void_wastes` | `/tp -982 310 -1428` |
+| **The Crystal Reverie** (main) | `crystal_reverie` | `/tp -892 310 -734` |
+| **The Echoing Deep** (main) | `echoing_deep` | `/tp -1078 310 -1822` |
+| **The Elderwild Reach** (main) | `elderwild_reach` | `/tp -480 310 -412` |
+| **The Frostfang Expanse** (main) | `frostfang_expanse` | `/tp -372 310 4004` |
+| **The Mycelial Abyss** (main) | `mycelial_abyss` | `/tp -988 310 -2264` |
+| **The Scarlet Tide** (main) | `scarlet_tide` | `/tp -2400 310 -2390` |
+| **The Sunscar Caldera** (main) | `sunscar_caldera` | `/tp 2474 310 -86` |
+| **The Tempest Crown** (main) | `tempest_crown` | `/tp -1652 310 -1302` |
+| **The Void Wastes** (main) | `void_wastes` | `/tp -982 310 -1428` |
 | Abyssal Cavern Network | `abyssal_cavern_network` | `/tp 0 54 0` |
 | Ancient Impact Basin | `ancient_impact_basin` | `/tp -1054 310 800` |
 | Ancient Worldtree Roots | `ancient_worldtree_roots` | `/tp 996 118 736` |
@@ -71,9 +71,9 @@ Ketiganya ada di `burfinal:overworld` dan diukur dari chunk yang di-generate eng
 | Verdant Giant Steps | `verdant_giant_steps` | `/tp -504 310 -468` |
 | Windcarved Needles | `windcarved_needles` | `/tp -1364 310 -1012` |
 
-### Structure terdekat dari tengah dunia
+### Structures closest to the middle of the world
 
-| Structure | Tingkat | Boss | Perintah |
+| Structure | Rarity | Boss | Command |
 |---|---|---|---|
 | `ruined_caravan_camp` | common | - | `/tp 32 124 160` |
 | `canyon_colossus_gate` | epic | - | `/tp -176 186 16` |
@@ -105,9 +105,9 @@ Ketiganya ada di `burfinal:overworld` dan diukur dari chunk yang di-generate eng
 
 ## Nether
 
-### Biome
+### Biomes
 
-| Biome | ID | Perintah |
+| Biome | ID | Command |
 |---|---|---|
 | Ashen Titan Fields | `ashen_titan_fields` | `/tp -1248 250 -1664` |
 | Blackglass Inferno Peaks | `blackglass_inferno_peaks` | `/tp 2370 250 -96` |
@@ -118,9 +118,9 @@ Ketiganya ada di `burfinal:overworld` dan diukur dari chunk yang di-generate eng
 | Warped Sky Bridges | `warped_sky_bridges` | `/tp -596 250 608` |
 | Withered Bone Wastes | `withered_bone_wastes` | `/tp -1152 250 -1118` |
 
-### Structure terdekat dari tengah dunia
+### Structures closest to the middle of the world
 
-| Structure | Tingkat | Boss | Perintah |
+| Structure | Rarity | Boss | Command |
 |---|---|---|---|
 | `bloodroot_temple` | rare | - | `/tp 96 143 80` |
 | `broken_portal_nexus` | uncommon | - | `/tp 96 68 -240` |
@@ -141,11 +141,11 @@ Ketiganya ada di `burfinal:overworld` dan diukur dari chunk yang di-generate eng
 
 ## End
 
-### Biome
+### Biomes
 
-| Biome | ID | Perintah |
+| Biome | ID | Command |
 |---|---|---|
-| **The Astral Skyreach** (utama) | `astral_skyreach` | `/tp -446 250 -448` |
+| **The Astral Skyreach** (main) | `astral_skyreach` | `/tp -446 250 -448` |
 | Astral Shard Archipelago | `astral_shard_archipelago` | `/tp -768 250 768` |
 | Chorus Cathedral Groves | `chorus_cathedral_groves` | `/tp 132 250 128` |
 | Gravity-Broken Islands | `gravity_broken_islands` | `/tp 6 250 0` |
@@ -154,9 +154,9 @@ Ketiganya ada di `burfinal:overworld` dan diukur dari chunk yang di-generate eng
 | The Silent Expanse | `silent_expanse` | `/tp -2368 250 -2366` |
 | Voidfall Cliffs | `voidfall_cliffs` | `/tp -1150 250 -1118` |
 
-### Structure terdekat dari tengah dunia
+### Structures closest to the middle of the world
 
-| Structure | Tingkat | Boss | Perintah |
+| Structure | Rarity | Boss | Command |
 |---|---|---|---|
 | `voidwalker_shrine` | common | - | `/tp -208 106 96` |
 | `void_observatory` | rare | - | `/tp 112 176 -305` |

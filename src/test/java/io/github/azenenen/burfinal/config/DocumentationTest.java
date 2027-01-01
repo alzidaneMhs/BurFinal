@@ -28,14 +28,14 @@ class DocumentationTest {
         var kind = text.startsWith("skills:") ? "skills" : FOLDERS.entrySet().stream().filter(entry -> text.contains(entry.getKey())).map(Map.Entry::getValue).findFirst().orElse(null);
         if (text.startsWith("burfinal:visuals:")) {
             try {
-                Files.writeString(folder.resolve("resourcepacks/packs.yml"), text.replace("isi dari BurFinal-ResourcePack.sha1", "0123456789abcdef0123456789abcdef01234567"));
+                Files.writeString(folder.resolve("resourcepacks/packs.yml"), text);
             } catch (IOException exception) {
                 throw new UncheckedIOException(exception);
             }
         }
         if (kind != null) {
             try {
-                Files.writeString(folder.resolve(kind + "/example_" + number + ".yml"), text.replace("minecraft:overworld", "test:arena").replace("burfinal:kepala", "burfinal:prism_core"));
+                Files.writeString(folder.resolve(kind + "/example_" + number + ".yml"), text.replace("minecraft:overworld", "test:arena").replace("burfinal:my_head", "burfinal:prism_core"));
             } catch (IOException exception) {
                 throw new UncheckedIOException(exception);
             }
@@ -65,15 +65,15 @@ class DocumentationTest {
             }
         })) {
             assertEquals(List.of(), game.complaints());
-            assertTrue(game.api().boss("burfinal:penjaga_batu").isPresent());
+            assertTrue(game.api().boss("burfinal:stone_guardian").isPresent());
             var ayu = game.player("Ayu", 125, 122);
             ayu.setGameMode(GameMode.SURVIVAL);
             ayu.setOp(true);
-            game.server.dispatchCommand(ayu, "burfinal encounter start burfinal:duel_kolosseum");
+            game.server.dispatchCommand(ayu, "burfinal encounter start burfinal:lobby_duel");
             game.run(200);
             var boss = game.api().activeBosses();
             assertEquals(1, boss.size());
-            assertEquals("burfinal:penjaga_batu", boss.iterator().next().definition());
+            assertEquals("burfinal:stone_guardian", boss.iterator().next().definition());
             assertEquals(125, boss.iterator().next().location().getX(), 6);
             assertEquals(List.of(), game.complaints());
         }

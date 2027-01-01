@@ -1,36 +1,36 @@
-# Kompatibilitas
+# Compatibility
 
-## Server
+## Servers
 
 | Server | Status |
 |---|---|
-| Paper 1.21.11 | Didukung. Versi 0.1.0 lulus uji di build 133. Versi 0.9.0 dan 0.10.0 menyala di build yang sama. Versi 0.12.0 belum dicoba di sana, lihat [hasilnya](HASIL-UJI-MANUAL.md) |
-| Purpur 1.21.11 | Belum diuji. `/burfinal worldgen status` menampilkan peringatan |
-| Versi Minecraft lain | Tidak didukung. World generation sengaja tidak dimuat |
-| Spigot, Folia | Tidak didukung |
+| Paper 1.21.11 | Supported. Version 0.1.0 passed its tests on build 133. Versions 0.9.0 and 0.10.0 started on the same build. Version 0.12.0 has not been tried there yet, see the [results](HASIL-UJI-MANUAL.md) |
+| Purpur 1.21.11 | Not tested yet. `/burfinal worldgen status` shows a warning |
+| Other Minecraft versions | Not supported. World generation is deliberately not loaded |
+| Spigot, Folia | Not supported |
 
-Java 21 atau lebih baru. Dibuat dengan Paper API `1.21.11-R0.1-20261212.192922-92`.
+Java 21 or newer. Built with Paper API `1.21.11-R0.1-20261212.192922-92`.
 
-## Plugin
+## Plugins
 
-Semuanya opsional. Kalau versinya tidak cocok, bagian itu dimatikan, alasannya muncul di `/burfinal status`, dan sisanya tetap berjalan.
+All of them are optional. If a version does not match, that part is switched off, the reason appears in `/burfinal status`, and everything else keeps working.
 
-| Plugin | Yang dipakai BurFinal | Yang sudah dibuktikan |
+| Plugin | What BurFinal uses | What has been proven |
 |---|---|---|
-| BurCore (API 1.0.0) | Urutan damage dan siklus boss bersama | JAR asli di server tiruan: sendirian dan bersama yang lain. Damage sama dengan dan tanpa BurCore |
-| BurPath | Pengali damage per path (`burpath:<path>`) | Sama |
-| BurEnchant | Pengali damage per enchantment, buku di peti structure dan sebagai hadiah | Sama. BurEnchant sendiri mengabaikan sebagian `rarity-weights`-nya |
-| Akashic | Pengali damage per senjata, senjata sebagai hadiah | Sama |
-| WorldGuard | Tiga flag region | Hanya compile terhadap API asli. **Belum pernah dijalankan bersama WorldGuard** |
-| PlaceholderAPI | Placeholder `%burfinal_...%` | Isi setiap placeholder diuji. Pendaftarannya ke PlaceholderAPI asli belum |
-| Vault | - | **Tidak ada.** Uang bisa diberikan lewat `rewards.commands` |
-| ResourcePackManager | Mengenali pack gabungan yang berisi model BurFinal ([caranya](RESOURCE-PACK.md#2-memasang-pack)) | Dengan file tiruan. **Belum pernah dijalankan bersama ResourcePackManager** |
+| BurCore (API 1.0.0) | The order of damage and the shared boss lifecycle | Original JAR on a simulated server: alone and together with the others. Damage is the same with and without BurCore |
+| BurPath | Damage multipliers per path (`burpath:<path>`) | Same |
+| BurEnchant | Damage multipliers per enchantment, books in structure chests and as rewards | Same. BurEnchant itself ignores some of its `rarity-weights` |
+| Akashic | Damage multipliers per weapon, weapons as rewards | Same |
+| WorldGuard | Three region flags | Only compiled against the original API. **Never run together with WorldGuard** |
+| PlaceholderAPI | Placeholders `%burfinal_...%` | The content of every placeholder is tested. Registering them with the original PlaceholderAPI is not |
+| Vault | - | **Not available.** Money can be given through `rewards.commands` |
+| ResourcePackManager | Recognizes a merged pack that contains the models of BurFinal ([how to set it up](RESOURCE-PACK.md#2-installing-the-pack)) | With simulated files. **Never run together with ResourcePackManager** |
 
-"Server tiruan" adalah MockBukkit: plugin dan JAR-nya asli, tetapi Minecraft-nya disimulasikan. Itu membuktikan bahwa plugin saling memanggil dengan benar, bukan
-bahwa semuanya terasa benar di game.
+"Simulated server" means MockBukkit: the plugin and the JARs are real, but Minecraft is simulated. That proves that the plugins call each other correctly, not
+that everything feels right in the game.
 
 ## World generation
 
-- Dunia BurFinal terpisah dari dunia lain, jadi tidak bertabrakan dengan Terralith, Terra, atau datapack lain untuk Overworld vanilla.
-- Semua nama memakai `burfinal:`. Tidak ada file Minecraft yang diganti.
-- Structure Minecraft (desa, stronghold, dan lainnya) tidak muncul di dunia BurFinal.
+- The BurFinal worlds are separate from all others, so they do not clash with Terralith, Terra, or other datapacks for the vanilla Overworld.
+- All names use `burfinal:`. No Minecraft file is replaced.
+- Minecraft's own structures (villages, strongholds, and so on) do not appear in the BurFinal worlds.

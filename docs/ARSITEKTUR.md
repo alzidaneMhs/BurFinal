@@ -1,100 +1,100 @@
-# Arsitektur dan keputusan
+# Architecture and decisions
 
-## Jalannya plugin
+## How the plugin runs
 
-1. **Bootstrap**, sebelum Minecraft memuat registry. `BurFinalBootstrap` menulis file bawaan ke `plugins/BurFinal/`, membaca `config.yml` > `worldgen` dan
-   folder `worldgen/`, lalu menyerahkan datapack dari dalam JAR lewat Datapack Discovery API milik Paper. Kalau ada pengaturan yang berbeda dari bawaan,
-   `SettingsPack` menulis datapack kedua yang kecil di atasnya. Kesalahan di tahap ini tidak menghentikan plugin.
-2. **Enable.** Semua YAML dibaca dan diperiksa sekaligus menjadi satu `Content` yang tidak bisa berubah. Reload menukar `Content` itu hanya kalau semuanya benar.
-3. **Tick.** Hanya ada satu tugas berulang. Semua yang berjalan (pertarungan, balok sementara, penemuan, pencarian) dipanggil dari sana di main thread. Database
-   punya thread sendiri dan menyerahkan hasilnya lewat antrean.
+1. **Bootstrap**, before Minecraft loads its registries. `BurFinalBootstrap` writes the default files to `plugins/BurFinal/`, reads `config.yml` > `worldgen` and
+   the folder `worldgen/`, and then hands over the datapack inside the JAR through Paper's Datapack Discovery API. If any setting differs from the defaults,
+   `SettingsPack` writes a second, small datapack on top of it. An error at this stage does not stop the plugin.
+2. **Enable.** All YAML files are read and checked together and become one immutable `Content`. A reload only replaces that `Content` if everything is correct.
+3. **Tick.** There is a single repeating task. Everything that runs (fights, temporary blocks, discoveries, searches) is called from there, on the main thread. The
+   database has its own thread and hands over its results through a queue.
 
-| Package | Tugas |
+| Package | Task |
 |---|---|
-| `bootstrap`, `worldgen` | Datapack, pengaturan dunia, dan laporannya |
-| `config` | Membaca YAML dengan lokasi kesalahan yang tepat, file bawaan, pesan |
-| `boss`, `phase`, `ai`, `skill`, `combat`, `entity` | Satu boss: fase, keputusan, skill, damage |
-| `encounter`, `arena`, `spawn`, `dungeon` | Pertarungan sebagai satu kesatuan, tempat, dan jadwalnya |
-| `reward`, `loot`, `item` | Hadiah, peti, item sendiri |
-| `structure`, `discovery`, `biome` | Mengenali bangunan di dunia, penemuan, bahaya biome |
-| `guide` | Buku panduan, papan altar, prasasti, dan panah ke bangunan |
-| `model`, `ui` | Item display, resource pack, boss bar |
-| `integration` | Satu class per plugin lain, hanya dimuat kalau plugin itu ada |
-| `api` | Satu-satunya bagian yang boleh dipakai plugin lain |
+| `bootstrap`, `worldgen` | Datapack, world settings, and the report about them |
+| `config` | Reads YAML and reports the exact place of a mistake, default files, messages |
+| `boss`, `phase`, `ai`, `skill`, `combat`, `entity` | A single boss: phases, decisions, skills, damage |
+| `encounter`, `arena`, `spawn`, `dungeon` | A fight as a whole, its place, and its schedule |
+| `reward`, `loot`, `item` | Rewards, chests, custom items |
+| `structure`, `discovery`, `biome` | Recognizes buildings in the world, discoveries, biome hazards |
+| `guide` | Guide book, altar signs, inscriptions, and the arrow to buildings |
+| `model`, `ui` | Item displays, resource pack, boss bars |
+| `integration` | One class per other plugin, only loaded if that plugin is present |
+| `api` | The only part that other plugins may use |
 | `storage` | SQLite |
 
-Tidak ada kode yang memakai isi internal Minecraft (NMS).
+No code uses the internals of Minecraft (NMS).
 
-## Dari mana file bawaan berasal
+## Where the default files come from
 
-World generation, structure, boss, dan sebagian besar YAML ditulis oleh skrip Python di `tools/`, supaya 152 structure dan 59 boss tetap konsisten:
+World generation, structures, bosses, and most of the YAML are written by Python scripts in `tools/`, so that 152 structures and 59 bosses stay consistent:
 
-| Perintah | Menulis |
+| Command | Writes |
 |---|---|
-| `python tools/build_worldgen.py` | Datapack, template `.nbt`, `structure-index.json`, `structures/`, `terrains/`, `loot/` |
+| `python tools/build_worldgen.py` | The datapack, `.nbt` templates, `structure-index.json`, `structures/`, `terrains/`, `loot/` |
 | `python tools/build_fights.py` | `bosses/`, `skills/`, `encounters/`, `arenas/`, `dungeons/`, `models/`, `rewards/`, `spawns/`, `items.yml` |
-| `python tools/build_pack.py` | `resourcepack/`: texture, model, dan item untuk 52 boss, dari `tools/burgen/looks_*.py` |
+| `python tools/build_pack.py` | `resourcepack/`: textures, models, and items for 52 bosses, from `tools/burgen/looks_*.py` |
 | `python tools/build_catalog.py` | `docs/KATALOG.md` |
 
-Jangan mengedit hasilnya langsung di repository; ubah skripnya. Di server, file di `plugins/BurFinal/` tentu boleh diedit.
+Do not edit the results in the repository; change the scripts. On a server, the files in `plugins/BurFinal/` are of course meant to be edited.
 
-`config.yml`, `messages.yml`, `guide.yml`, `resourcepacks/packs.yml`, dan `worldgen/` ditulis tangan.
+`config.yml`, `messages.yml`, `guide.yml`, `resourcepacks/packs.yml`, and `worldgen/` are written by hand.
 
 ## Database
 
-`plugins/BurFinal/data/burfinal.db`, SQLite dengan mode WAL. Versi formatnya ada di `PRAGMA user_version` (sekarang 1).
+`plugins/BurFinal/data/burfinal.db`, SQLite in WAL mode. The version of its format is in `PRAGMA user_version` (currently 1).
 
-| Tabel | Isi |
+| Table | Content |
 |---|---|
-| `sites` | Bangunan yang sudah ditemukan atau dibangun: ID, structure, dunia, posisi |
-| `progress` | Tugas yang sudah selesai di sebuah bangunan |
-| `discoveries` | Structure, biome, dan prasasti yang ditemukan setiap pemain, dan petunjuk yang sudah ia terima |
-| `loot`, `loot_periods` | Isi peti per pemilik, dan sejak kapan isi yang sekarang berlaku |
-| `encounters`, `contributions` | Riwayat pertarungan dan bantuan setiap pemain |
-| `rewards` | Hadiah. Primary key (pertarungan, pemain) membuat hadiah dobel tidak mungkin |
-| `lockouts` | Sampai kapan seorang pemain tidak mendapat hadiah lagi |
-| `schedules` | Kapan sebuah jadwal terakhir berjalan |
-| `snapshots` | Tanah asli di bawah structure yang dibangun lewat command |
-| `blocks` | Balok sementara dari skill, supaya bisa dikembalikan setelah crash |
-| `audit` | Command admin yang mengubah sesuatu |
+| `sites` | Buildings that have been found or built: ID, structure, world, position |
+| `progress` | Tasks that are done in a building |
+| `discoveries` | Structures, biomes, and inscriptions that each player has found, and the hints they have already received |
+| `loot`, `loot_periods` | The content of chests per owner, and since when the current content is valid |
+| `encounters`, `contributions` | The history of fights and what each player contributed |
+| `rewards` | Rewards. The primary key (fight, player) makes double rewards impossible |
+| `lockouts` | Until when a player gets no further reward |
+| `schedules` | When a schedule last ran |
+| `snapshots` | The original ground below structures that were built by command |
+| `blocks` | Temporary blocks of skills, so that they can be restored after a crash |
+| `audit` | Admin commands that changed something |
 
-**Migrasi.** `Database.MIGRATIONS` berisi daftar langkah. Format baru berarti menambah satu langkah di akhir; langkah lama tidak pernah diubah. Sebelum migrasi,
-file lama disalin menjadi `burfinal.db.v<versi>.bak`. Setiap langkah berjalan dalam satu transaksi.
+**Migrations.** `Database.MIGRATIONS` is a list of steps. A new format means adding one step at the end; old steps are never changed. Before a migration, the
+old file is copied to `burfinal.db.v<version>.bak`. Each step runs in one transaction.
 
-## Keputusan
+## Decisions
 
-- **Dunia sendiri, bukan mengubah Overworld.** Dunia pemain yang sudah ada tidak bisa rusak, dan melepas plugin tidak membuat lubang di dunia utama.
-- **Tiga dimensi dari datapack, bukan dibuat lewat command.** Minecraft tidak bisa menambah dunia seperti ini saat berjalan. `/burfinal world create` hanya
-  menjelaskan caranya.
-- **ID biome dan `noise_settings/poc.json` tidak pernah dihapus dari pack**, karena `level.dat` di server lama mungkin masih menyebutnya.
-- **Badan boss dari item display, bukan entity baru.** Tanpa mod dan tanpa NMS. Serangan selalu mengenai makhluk aslinya.
-- **Fight tanpa instance dungeon.** Dungeon adalah bangunan di dunia, bukan salinan per party. Karena itu satu bangunan hanya punya satu pertarungan pada satu waktu.
-- **Hadiah paling banyak sekali.** Status "sudah diambil" ditulis sebelum barang diserahkan. Crash di antaranya menghilangkan hadiah, tetapi tidak pernah menggandakannya.
-- **Tidak ada command atau kode di dalam YAML boss.** Hadiah hanya boleh menyebut nama command yang didaftarkan di `config.yml`.
-- **Bangunan dibuat paling akhir.** Semua structure memakai langkah `top_layer_modification`, sesudah pohon, batu, dan danau. Batu besar dari chunk sebelah tidak boleh
-  mengganti balok bangunan (`protected_blocks`, tag `burfinal:building`).
-- **Bangunan membawa ruang kosongnya sendiri.** Minecraft hanya meratakan sekitar 3 blok di atas lantai. Karena itu denah menyebut udara di ruangan, arena, dan jalan ke
-  setiap peti dan altar (`tools/burgen/opening.py`), dan setiap pintu mendapat halaman landai sebagai potongan tersendiri (`yard0`, `yard1`). `Sites` hanya menghitung
-  potongan milik bangunannya.
-- **Yang tetap rusak dipasang ulang.** `Restorer` membandingkan setiap balok dengan denahnya saat pemain masih beberapa chunk jauhnya, dan hanya mengganti yang salah.
-- **Server tidak pernah menunggu.** `Grid` menghitung tempat structure dari seed, seperti Minecraft sendiri. `Locator` memakainya (2 ms per tick) dan hanya menyiapkan satu
-  chunk di latar belakang. Pekerjaan atas banyak balok berjalan lewat `Works` (3 ms per tick). `Timings` mencatat waktu setiap bagian untuk `/burfinal status`.
-- **Boss Minecraft asli (Wither, Ender Dragon, Warden) tidak disentuh.**
+- **Separate worlds instead of changing the Overworld.** Existing player worlds cannot be damaged, and removing the plugin leaves no holes in the main world.
+- **Three dimensions from the datapack, not created by command.** Minecraft cannot add worlds like these while it is running. `/burfinal world create` only
+  explains how it works.
+- **Biome IDs and `noise_settings/poc.json` are never removed from the pack**, because the `level.dat` of an old server may still mention them.
+- **Boss bodies are item displays, not new entities.** No mod and no NMS. Attacks always hit the real creature.
+- **Fights without dungeon instances.** A dungeon is a building in the world, not a copy per party. That is why a building only ever has one fight at a time.
+- **Rewards at most once.** The status "already taken" is written before the items are handed over. A crash in between loses the reward, but never doubles it.
+- **No commands or code in boss YAML.** Rewards may only refer to the name of a command that is registered in `config.yml`.
+- **Buildings are generated last.** All structures use the step `top_layer_modification`, after trees, rocks, and lakes. Large rocks from a neighbouring chunk must
+  not replace the blocks of a building (`protected_blocks`, tag `burfinal:building`).
+- **Buildings bring their own empty space.** Minecraft only levels about 3 blocks above the floor. So the plan lists the air in rooms, arenas, and on the way to
+  every chest and altar (`tools/burgen/opening.py`), and every door gets a gently sloping yard as a separate piece (`yard0`, `yard1`). `Sites` only counts the
+  pieces of the building itself.
+- **What is still broken gets repaired.** `Restorer` compares every block with the plan while the player is still a few chunks away, and only replaces the wrong ones.
+- **The server never waits.** `Grid` calculates the positions of structures from the seed, just like Minecraft itself. `Locator` uses it (2 ms per tick) and only
+  prepares a single chunk in the background. Work on many blocks goes through `Works` (3 ms per tick). `Timings` records the time of each part for `/burfinal status`.
+- **Minecraft's own bosses (Wither, Ender Dragon, Warden) are left alone.**
 
-## Berbeda dari spesifikasi
+## Differences from the specification
 
-| Spesifikasi | Kenyataannya |
+| Specification | What it is now |
 |---|---|
-| MySQL/MariaDB sebagai pilihan | Belum ada. Hanya SQLite |
-| Vault sebagai integrasi opsional | Belum ada. Uang lewat `rewards.commands` |
-| `/burfinal structure list [world] [dimension]` | Satu argumen: dimensi atau dunia, lalu halaman |
-| `/structure spawn` sebagai singkatan | Tidak dibuat, supaya tidak bertabrakan dengan plugin lain. `/bf structure spawn` tersedia |
+| MySQL/MariaDB as an option | Not available yet. Only SQLite |
+| Vault as an optional integration | Not available yet. Money goes through `rewards.commands` |
+| `/burfinal structure list [world] [dimension]` | One argument: a dimension or a world, then the page |
+| `/structure spawn` as a shortcut | Not added, to avoid clashes with other plugins. `/bf structure spawn` is available |
 
-## Performa
+## Performance
 
-Angka dan cara mengukurnya ada di [HASIL-UJI-OTOMATIS.md](HASIL-UJI-OTOMATIS.md).
+The numbers, and how they were measured, are in [HASIL-UJI-OTOMATIS.md](HASIL-UJI-OTOMATIS.md).
 
-- Pencarian pemain selalu dibatasi jarak, dan boss tanpa pemain di sekitarnya tidak berpikir.
-- Partikel, boss bar, dan model hanya dikirim ke pemain yang dekat.
-- Setiap jenis benda sementara punya batas di `config.yml` > `limits`.
-- Mencari structure dan mengubah banyak balok dicicil, jadi satu tick hanya bertambah beberapa milidetik.
+- Searches for players are always limited by distance, and a boss without players nearby does not think.
+- Particles, boss bars, and models are only sent to players who are close.
+- Every kind of temporary object has a limit in `config.yml` > `limits`.
+- Searching for structures and changing many blocks is spread over many ticks, so a single tick only takes a few milliseconds longer.

@@ -1,6 +1,6 @@
-# API untuk plugin lain
+# API for other plugins
 
-`BurFinal-api-1.0.0.jar` hanya berisi interface, snapshot, dan event. Pakai saat compile, **jangan** dimasukkan ke dalam JAR plugin kamu.
+`BurFinal-api-1.0.0.jar` only contains interfaces, snapshots, and events. Use it for compiling. **Do not** put it into the JAR of your plugin.
 
 ```groovy
 dependencies {
@@ -15,10 +15,10 @@ dependencies:
     BurFinal: {load: BEFORE, required: false, join-classpath: true}
 ```
 
-## Contoh
+## Example
 
 ```java
-package contoh;
+package example;
 
 import io.github.azenenen.burfinal.api.ApiException;
 import io.github.azenenen.burfinal.api.BurFinalApi;
@@ -30,62 +30,62 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-public final class Contoh implements Listener {
+public final class Example implements Listener {
 
-    /** Null kalau BurFinal tidak terpasang atau sedang dimatikan. */
+    /** Null if BurFinal is not installed or is shutting down. */
     private final BurFinalApi bosses = Bukkit.getServicesManager().load(BurFinalApi.class);
 
-    public void munculkan(Player player, Location tempat) {
+    public void spawn(Player player, Location place) {
         try {
-            var fight = bosses.spawnBoss("burfinal:null_herald", tempat);
-            player.sendMessage("Pertarungan " + fight.id() + " dimulai");
-        } catch (ApiException alasan) {
-            player.sendMessage(alasan.getMessage());
+            var fight = bosses.spawnBoss("burfinal:null_herald", place);
+            player.sendMessage("Fight " + fight.id() + " has started");
+        } catch (ApiException reason) {
+            player.sendMessage(reason.getMessage());
         }
     }
 
     @EventHandler
-    public void menang(BossDefeatEvent event) {
-        event.encounter().participants().forEach((player, bantuan) ->
-                Bukkit.getLogger().info(player + " membantu " + Math.round(bantuan.share() * 100) + "%"));
+    public void onDefeat(BossDefeatEvent event) {
+        event.encounter().participants().forEach((player, contribution) ->
+                Bukkit.getLogger().info(player + " contributed " + Math.round(contribution.share() * 100) + "%"));
     }
 
     @EventHandler
-    public void hadiah(BossRewardEvent event) {
+    public void onReward(BossRewardEvent event) {
         event.shares().keySet().removeIf(player -> Bukkit.getPlayer(player) == null);
     }
 }
 ```
 
-## Aturan
+## Rules
 
-- Panggil semua method di main thread. Semua event juga dipanggil di sana.
-- ID selalu ditulis dengan namespace, misalnya `burfinal:null_herald`.
-- Yang dikembalikan adalah snapshot. Isinya tidak berubah lagi dan aman disimpan.
-- `spawnBoss` memakai batas dan pemeriksaan yang sama dengan command. `ApiException` berisi alasan yang bisa ditampilkan ke pemain.
-- Selama versi mayornya sama, tidak ada yang dihapus atau diubah sampai merusak plugin lain. `version()` memberi versi yang benar-benar ada di server.
+- Call every method on the main thread. All events are called there as well.
+- IDs always include the namespace, for example `burfinal:null_herald`.
+- You get snapshots. They never change afterwards and are safe to keep.
+- `spawnBoss` uses the same limits and checks as the command. `ApiException` holds a reason that you can show to the player.
+- Within the same major version, nothing is removed or changed in a way that breaks other plugins. `version()` returns the version that is really on the server.
 
-## Method
+## Methods
 
-| Method | Fungsi |
+| Method | What it does |
 |---|---|
-| `bosses()`, `boss(id)` | Semua boss, juga yang sedang tidak hidup |
-| `activeBosses()`, `activeBoss(uuid)`, `bossOf(entity)` | Boss yang sedang hidup |
-| `encounters()`, `activeEncounters()`, `activeEncounter(uuid)`, `encounterOf(player)` | Pertarungan |
-| `structures()`, `structure(id)`, `structureAt(location)`, `hasDiscovered(player, id)` | Structure dan penemuan |
-| `spawnBoss(id, location)` | Munculkan boss |
-| `cancelEncounter(uuid)` | Akhiri tanpa pemenang dan tanpa hadiah |
-| `triggerEvent(uuid, nama)` | Beri tahu pertarungan bahwa sesuatu terjadi, untuk fase dengan `CUSTOM_ENCOUNTER_EVENT` |
+| `bosses()`, `boss(id)` | All bosses, including those that are not alive right now |
+| `activeBosses()`, `activeBoss(uuid)`, `bossOf(entity)` | Bosses that are alive |
+| `encounters()`, `activeEncounters()`, `activeEncounter(uuid)`, `encounterOf(player)` | Fights |
+| `structures()`, `structure(id)`, `structureAt(location)`, `hasDiscovered(player, id)` | Structures and discoveries |
+| `spawnBoss(id, location)` | Spawns a boss |
+| `cancelEncounter(uuid)` | Ends a fight without a winner and without rewards |
+| `triggerEvent(uuid, name)` | Tells a fight that something has happened, for phases with `CUSTOM_ENCOUNTER_EVENT` |
 
-## Event
+## Events
 
-| Event | Kapan | Bisa dibatalkan |
+| Event | When | Can be cancelled |
 |---|---|---|
-| `BossSpawnEvent` | Sebelum boss muncul | ya |
-| `EncounterStartEvent` | Sebelum pertarungan dimulai. `player()` null kalau bukan pemain yang memulai | ya |
-| `BossSkillEvent` | Sebelum skill dipakai | ya |
-| `BossPhaseEvent` | Fase baru dimulai | - |
-| `BossDefeatEvent` | Boss dikalahkan, sekali per boss | - |
-| `BossRewardEvent` | Sebelum hadiah diberikan. `shares()` boleh diubah | ya |
-| `EncounterEndEvent` | Pertarungan selesai, apa pun hasilnya | - |
-| `StructureDiscoverEvent`, `BiomeDiscoverEvent` | Penemuan pertama seorang pemain | - |
+| `BossSpawnEvent` | Before a boss appears | yes |
+| `EncounterStartEvent` | Before a fight starts. `player()` is null if it was not started by a player | yes |
+| `BossSkillEvent` | Before a skill is used | yes |
+| `BossPhaseEvent` | A new phase has started | - |
+| `BossDefeatEvent` | A boss has been defeated, once per boss | - |
+| `BossRewardEvent` | Before rewards are given. `shares()` may be changed | yes |
+| `EncounterEndEvent` | A fight is over, whatever the result | - |
+| `StructureDiscoverEvent`, `BiomeDiscoverEvent` | A player's first discovery | - |

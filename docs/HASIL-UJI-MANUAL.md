@@ -1,160 +1,160 @@
-# Hasil Pengujian Manual
+# Manual test results
 
-Diisi oleh pemilik proyek. Hasil tes otomatis ada di [HASIL-UJI-OTOMATIS.md](HASIL-UJI-OTOMATIS.md).
+Filled in by the project owner. The results of the automated tests are in [HASIL-UJI-OTOMATIS.md](HASIL-UJI-OTOMATIS.md).
 
-## Versi 0.9 sampai 0.12: sedang diuji
+## Versions 0.9 to 0.12: testing in progress
 
-Yang sudah terisi ditulis dari sembilan screenshot versi 0.9.0, lalu lima screenshot dan pesan "1, 2, 3 aman" dari pemilik proyek untuk versi 0.10.0. Bagian G dan H
-**belum pernah dicoba di game**: 0.11.0 belum sempat dipasang, dan 0.12.0 berisi keduanya.
+What is already filled in comes from nine screenshots of version 0.9.0, and from five screenshots and the message "1, 2, 3 fine" from the project owner for version
+0.10.0. Parts G and H **have never been tried in the game**: 0.11.0 was never installed, and 0.12.0 contains both.
 
-- Tanggal: 31 Desember 2026 dan 1 Januari 2027
-- Server dan build: Paper 1.21.11 build 133
+- Date: December 31, 2026 and January 1, 2027
+- Server and build: Paper 1.21.11 build 133
 - Java: 21.0.13.1.1
-- Seed: `11` (supaya koordinat di [LOKASI-UJI.md](LOKASI-UJI.md) cocok)
-- Plugin lain: Akashic, BurCore, BurEnchant, BurPath, ResourcePackManager
+- Seed: `11` (so that the coordinates in [LOKASI-UJI.md](LOKASI-UJI.md) match)
+- Other plugins: Akashic, BurCore, BurEnchant, BurPath, ResourcePackManager
 
-**Persiapan.** Server percobaan dengan folder dunia baru, `level-seed=11` di `server.properties`, dan `BurFinal-0.12.0.jar` di `plugins/`. Jadikan dirimu operator.
+**Preparation.** A test server with a new world folder, `level-seed=11` in `server.properties`, and `BurFinal-0.12.0.jar` in `plugins/`. Make yourself an operator.
 
-Cukup tulis `lulus` atau `gagal`. Kalau gagal: screenshot, koordinat, dan `logs/latest.log`.
+Simply write `passed` or `failed`. If something failed: a screenshot, the coordinates, and `logs/latest.log`.
 
-### A. Server (5 menit)
+### A. Server (5 minutes)
 
-| # | Yang dicek | Caranya | Lulus jika | Hasil |
+| # | What to check | How | Passed if | Result |
 |---|---|---|---|---|
-| 1 | Plugin menyala | Baca console | Tidak ada `ERROR`, semua baris laporan `[OK]` | lulus |
-| 2 | Status | `/burfinal status` | Storage dan world generation hijau, plugin lain yang terpasang `works` | lulus. Storage dan world generation hijau, 4 plugin `works` |
-| 3 | Semua terdaftar | `/burfinal worldgen validate` | Tidak ada masalah | lulus. 65 biome, 152 structure, 59 profil loot ada |
-| 4 | Tahan restart | `stop`, lalu nyalakan lagi | Baris 1 dan 2 tetap sama, dunia BurFinal masih ada | |
-| 5 | Pengaturan dunia | Set `worldgen.profile: DEFAULT`, restart, cek console, lalu kembalikan ke `EXTREME` dan restart | Console menyebut profil DEFAULT, tidak ada error | |
+| 1 | The plugin starts | Read the console | No `ERROR`, every line of the report is `[OK]` | passed |
+| 2 | Status | `/burfinal status` | Storage and world generation are green, the other installed plugins show `works` | passed. Storage and world generation green, 4 plugins `works` |
+| 3 | Everything is registered | `/burfinal worldgen validate` | No problems | passed. 65 biomes, 152 structures, 59 loot profiles found |
+| 4 | Survives a restart | `stop`, then start again | Rows 1 and 2 are still the same, the BurFinal worlds are still there | |
+| 5 | World settings | Set `worldgen.profile: DEFAULT`, restart, check the console, then set it back to `EXTREME` and restart | The console mentions the profile DEFAULT, no errors | |
 
-### B. Dunia (20 menit)
+### B. World (20 minutes)
 
-Masuk dengan `/burfinal world enter overworld` (lalu `nether`, `end`), ganti ke spectator, dan pakai perintah `/tp` dari [LOKASI-UJI.md](LOKASI-UJI.md).
+Enter with `/burfinal world enter overworld` (then `nether`, `end`), switch to spectator, and use the `/tp` commands from [LOKASI-UJI.md](LOKASI-UJI.md).
 
-| # | Yang dicek | Lulus jika | Hasil |
+| # | What to check | Passed if | Result |
 |---|---|---|---|
-| 6 | 10 biome utama | Terrain sesuai keterangannya di [KATALOG.md](KATALOG.md), langit dan airnya berwarna sendiri, tidak ada potongan yang rusak | |
-| 7 | Warna langit Void Wastes | Ungu gelap (**matikan shader dulu**) | lulus. Langit Void Wastes ungu di screenshot versi 0.10.0 |
-| 8 | Overworld lainnya | Beberapa biome dari tabel terlihat berbeda satu sama lain | lulus. Obsidian Divide, Celestial Monolith Fields, Cloudsea Plateaus, dan Shattered Sky Archipelago jelas berbeda |
-| 9 | Nether tanpa atap | Bisa terbang bebas, lautan lava, tidak ada bedrock di atas | |
-| 10 | End | Kepulauan, tidak ada Ender Dragon | |
-| 11 | Structure di tanah | Kunjungi 5 dari tabel: utuh, menapak, pintunya bisa dimasuki | sebagian, 1 dari 5. Fallen Hero Memorial utuh dan menapak (X 4626, Z 807) |
-| 12 | Structure di langit dan bawah tanah | Kunjungi `gravity_anomaly_station` (End, di langit) dan `abandoned_mine_complex` (Overworld, bawah tanah): utuh dan bisa dimasuki | sebagian. Desa di pulau melayang utuh (X 4461, Y 205, Z 497), dan `abandoned_mine_complex` di bawah tanah utuh. `gravity_anomaly_station` belum |
-| 13 | Pesan penemuan | Dalam mode survival, mendekat ke structure baru: judul muncul sekali | sebagian. Judul dan pesan chat muncul (sambil terbang). Belum dicek apakah hanya sekali |
-| 14 | Peti | Buka beberapa peti structure: berisi, dan kadang ada buku BurEnchant yang bisa dipasang ke item. Pemain kedua mendapat isi sendiri | sebagian. Berisi, ada buku BurEnchant (Harpoon I), dan pesannya menyebut 7 jam 59 menit sampai terisi lagi. **Bukunya terlalu jarang**, diperbaiki di 0.11.0. Pemain kedua belum dicek |
-| 15 | Pulang | `/burfinal world leave` membawa ke tempat semula | |
-| 16 | Beban | Terbang 5 menit ke daerah baru, lalu `/mspt` | MSPT kembali di bawah 50 setelah berhenti | **gagal di 0.10.0**: MSPT 178. Diperbaiki di 0.12.0, lihat baris 53 sampai 55 |
+| 6 | 10 main biomes | The terrain fits its description in [KATALOG.md](KATALOG.md), sky and water have their own color, no broken parts | |
+| 7 | Sky color of the Void Wastes | Dark purple (**turn shaders off first**) | passed. The sky of the Void Wastes is purple in a screenshot of version 0.10.0 |
+| 8 | The rest of the Overworld | Several biomes from the table look different from each other | passed. Obsidian Divide, Celestial Monolith Fields, Cloudsea Plateaus, and Shattered Sky Archipelago are clearly different |
+| 9 | Nether without a roof | You can fly freely, there is a lava ocean, no bedrock above | |
+| 10 | End | An archipelago, no Ender Dragon | |
+| 11 | Structures on the ground | Visit 5 from the table: complete, standing on the ground, the doors can be entered | partly, 1 of 5. Fallen Hero Memorial is complete and stands on the ground (X 4626, Z 807) |
+| 12 | Structures in the sky and underground | Visit `gravity_anomaly_station` (End, in the sky) and `abandoned_mine_complex` (Overworld, underground): complete and accessible | partly. The village on a floating island is complete (X 4461, Y 205, Z 497), and so is `abandoned_mine_complex` underground. `gravity_anomaly_station` not yet |
+| 13 | Discovery message | In survival mode, approach a new structure: the title appears once | partly. Title and chat message appear (while flying). Not checked yet whether only once |
+| 14 | Chests | Open several structure chests: they are filled, and sometimes contain a BurEnchant book that can be applied to an item. A second player gets their own content | partly. Filled, with a BurEnchant book (Harpoon I), and the message says 7 hours 59 minutes until the refill. **The books were too rare**, fixed in 0.11.0. Second player not checked yet |
+| 15 | Going home | `/burfinal world leave` takes you back to where you were | |
+| 16 | Load | Fly to new areas for 5 minutes, then `/mspt` | MSPT is below 50 again after you stop | **failed in 0.10.0**: MSPT 178. Fixed in 0.12.0, see rows 53 to 55 |
 
-### C. Boss (20 menit)
+### C. Bosses (20 minutes)
 
-Mode survival dengan armor diamond. `/burfinal spawn <id>` di tempat terbuka yang luas.
+Survival mode with diamond armor. `/burfinal spawn <id>` in a wide open place.
 
-| # | Yang dicek | Boss | Lulus jika | Hasil |
+| # | What to check | Boss | Passed if | Result |
 |---|---|---|---|---|
-| 17 | Bertarung | `null_herald` | Boss bar muncul, boss bergerak dan menyerang | lulus |
-| 18 | Peringatan skill | `null_herald` | Tanda di tanah muncul sebelum serangan, dan keluar dari tanda berarti tidak kena | lulus |
-| 19 | Fase | `null_herald` | Di bawah 45% ada pesan, suara, dan skill baru | lulus |
-| 20 | Hadiah | `null_herald` | Hadiah dan ringkasan setelah menang, hanya sekali | lulus. "Your part: 38%", 4 item dan 189 XP: diamond, crying obsidian, rift shard |
-| 21 | Model dari balok | `prism_golem` | Badannya menyatu tanpa celah, menghadap kamu, dan bergerak | |
-| 22 | Boss besar | `winter_sovereign` | Terasa berat tapi adil. Catat skill yang terlalu sakit atau tidak bisa dihindari | |
-| 23 | Boss terbang | `aerial_sentinel` | Terbang, dan masih bisa dipukul | |
-| 24 | Balok kembali | `winter_sovereign` | Es atau balok dari skill hilang lagi setelah pertarungan | |
-| 25 | Kabur | mana saja | Pergi jauh: boss berhenti. Kembali: nyawanya tetap | |
-| 26 | Server mati saat bertarung | mana saja | `stop` di tengah pertarungan, nyalakan: tidak ada boss atau balok yang tertinggal | |
+| 17 | Fighting | `null_herald` | The boss bar appears, the boss moves and attacks | passed |
+| 18 | Skill warnings | `null_herald` | Marks appear on the ground before an attack, and leaving the marks means you are not hit | passed |
+| 19 | Phases | `null_herald` | Below 45% there is a message, a sound, and new skills | passed |
+| 20 | Rewards | `null_herald` | Rewards and a summary after the victory, only once | passed. "Your part: 38%", 4 items and 189 XP: diamond, crying obsidian, rift shard |
+| 21 | Model made of blocks | `prism_golem` | The body is in one piece without gaps, faces you, and moves | |
+| 22 | Large boss | `winter_sovereign` | Feels hard but fair. Write down skills that hurt too much or cannot be avoided | |
+| 23 | Flying boss | `aerial_sentinel` | It flies, and can still be hit | |
+| 24 | Blocks come back | `winter_sovereign` | Ice or blocks from skills are gone after the fight | |
+| 25 | Running away | any | Go far away: the boss stops. Come back: it still has the same health | |
+| 26 | Server stops during a fight | any | `stop` in the middle of a fight, start again: no boss or blocks are left behind | |
 
-### D. Dungeon dan altar (15 menit)
+### D. Dungeons and altars (15 minutes)
 
-| # | Yang dicek | Caranya | Lulus jika | Hasil |
+| # | What to check | How | Passed if | Result |
 |---|---|---|---|---|
-| 27 | Altar | Bawa ender pearl ke altar Rift Obelisk, klik | Null Herald muncul | lulus |
-| 28 | Dungeon | `/burfinal dungeon enter null_temple`, `/burfinal give rift_shard 2`, lalu klik altar di dalam | Judul dungeon muncul saat masuk, shard terpakai, boss muncul | **gagal di 0.10.0**: judul dungeon muncul, tetapi altarnya tidak ada. Terkubur batu dari chunk sebelah. Diperbaiki di 0.11.0, lihat baris 45 |
-| 29 | Pintu | Coba keluar saat bertarung | Selalu bisa keluar | |
-| 30 | Bangun sendiri | `/burfinal structure spawn rift_obelisk`, lalu `/burfinal structure remove <instance>` | Bangunan muncul, lalu tanahnya kembali seperti semula | sebagian. Bangunan muncul. Menghapusnya belum dicek |
+| 27 | Altar | Bring an ender pearl to the altar of a Rift Obelisk, click | The Null Herald appears | passed |
+| 28 | Dungeon | `/burfinal dungeon enter null_temple`, `/burfinal give rift_shard 2`, then click the altar inside | The title of the dungeon appears on entering, the shards are used up, the boss appears | **failed in 0.10.0**: the title appeared, but there was no altar. It was buried by a rock from the neighbouring chunk. Fixed in 0.11.0, see row 45 |
+| 29 | Doors | Try to leave during a fight | You can always get out | |
+| 30 | Build it yourself | `/burfinal structure spawn rift_obelisk`, then `/burfinal structure remove <instance>` | The building appears, and afterwards the ground is as it was before | partly. The building appears. Removing it not checked yet |
 
-### E. Plugin lain dan resource pack (kalau dipakai)
+### E. Other plugins and resource pack (if used)
 
-| # | Yang dicek | Lulus jika | Hasil |
+| # | What to check | Passed if | Result |
 |---|---|---|---|
-| 31 | BurPath, BurEnchant, Akashic | Damage dan skill mereka tetap bekerja pada boss | |
-| 32 | WorldGuard: `/rg flag <region> burfinal-bosses deny` | `/burfinal spawn` ditolak di region itu | |
-| 33 | WorldGuard: `/rg flag <region> burfinal-hazards deny` | Panas atau spora biome tidak melukai di region itu | |
-| 34 | PlaceholderAPI: `/papi parse me %burfinal_bosses%` | Menampilkan angka | |
-| 35 | Purpur 1.21.11 | Bagian A lulus | |
+| 31 | BurPath, BurEnchant, Akashic | Their damage and skills still work on bosses | |
+| 32 | WorldGuard: `/rg flag <region> burfinal-bosses deny` | `/burfinal spawn` is refused in that region | |
+| 33 | WorldGuard: `/rg flag <region> burfinal-hazards deny` | Heat or spores of a biome do not hurt in that region | |
+| 34 | PlaceholderAPI: `/papi parse me %burfinal_bosses%` | Shows a number | |
+| 35 | Purpur 1.21.11 | Part A passes | |
 
-### F. Model boss (15 menit)
+### F. Boss models (15 minutes)
 
-Pasang pack-nya dulu: [caranya](RESOURCE-PACK.md#2-memasang-pack). Bandingkan dengan [gambar pratinjau](pratinjau-boss.png).
+Install the pack first: [how to do it](RESOURCE-PACK.md#2-installing-the-pack). Compare with the [preview image](pratinjau-boss.png).
 
-| # | Yang dicek | Caranya | Lulus jika | Hasil |
+| # | What to check | How | Passed if | Result |
 |---|---|---|---|---|
-| 36 | Pack dikenali | `/burfinal status` | Baris `Boss models` menghitung kamu | lulus |
-| 37 | Bentuk dan warna | `/burfinal spawn pale_huntress`, lalu `null_herald`, `astral_smith`, `dying_sun`, `winter_sovereign` | Sama dengan gambar, tidak ada kubus ungu-hitam, tidak ada bagian yang terpisah | lulus |
-| 38 | Makhluk aslinya hilang | Boss yang sama, juga dari dekat | Tidak ada armor, senjata, atau badan mob yang ikut terlihat | lulus |
-| 39 | Mata yang bersinar | `null_herald`, `void_stalker`, `shardwing`, `crown_of_the_tempest` | Mata Enderman, Spider, Phantom, atau Breeze tidak menembus modelnya | lulus |
-| 40 | Gerakan | Lari mengelilingi boss mana saja | Kepala menoleh dulu lalu badan menyusul, jalannya halus, dan ada gerakan saat menyerang | lulus |
-| 41 | Fase | `first_bloom` atau `magma_tyrant` sampai fase terakhir | Tampilannya berubah | |
-| 42 | Tanpa pack | Pemain kedua tanpa pack berdiri di dekatmu | Ia melihat boss dari balok dan bisa bertarung | |
-| 43 | Datang belakangan | Boss sudah hidup, lalu kamu masuk server | Boss terlihat utuh | |
-| 44 | Teleport | `outer_dark`, bertarung sebentar | Saat boss berpindah tempat, seluruh modelnya ikut | |
+| 36 | The pack is recognized | `/burfinal status` | The row `Boss models` counts you | passed |
+| 37 | Shape and color | `/burfinal spawn pale_huntress`, then `null_herald`, `astral_smith`, `dying_sun`, `winter_sovereign` | Same as in the image, no purple and black cubes, no separated parts | passed |
+| 38 | The real creature is hidden | The same bosses, also from up close | No armor, weapon, or mob body can be seen along with the model | passed |
+| 39 | Glowing eyes | `null_herald`, `void_stalker`, `shardwing`, `crown_of_the_tempest` | The eyes of the Enderman, Spider, Phantom, or Breeze do not shine through the model | passed |
+| 40 | Movement | Run around any boss | The head turns first and the body follows, it walks smoothly, and it moves when it attacks | passed |
+| 41 | Phases | `first_bloom` or `magma_tyrant` until the last phase | Its look changes | |
+| 42 | Without the pack | A second player without the pack stands near you | They see a boss made of blocks and can fight it | |
+| 43 | Arriving later | The boss is already alive when you join the server | The boss looks complete | |
+| 44 | Teleporting | `outer_dark`, fight for a while | When the boss changes its place, the whole model comes along | |
 
-### G. Petunjuk pemain dan perbaikan bangunan (15 menit, baru di 0.11.0)
+### G. Hints for players and repaired buildings (15 minutes, new in 0.11.0)
 
-Sebaiknya dicoba dengan akun yang **bukan** operator, supaya terlihat persis seperti pemain biasa.
+Best tried with an account that is **not** an operator, so that you see exactly what a normal player sees.
 
-| # | Yang dicek | Caranya | Lulus jika | Hasil |
+| # | What to check | How | Passed if | Result |
 |---|---|---|---|---|
-| 45 | Altar Null Temple kembali | Di dunia yang sama seperti kemarin (seed 11): `/burfinal dungeon enter null_temple` | Altar dan papan "Altar" ada, `2 × Rift Shard` tertulis di sana. Console menyebut `burfinal:null_temple ... is whole again` | |
-| 46 | Pertarungan Null Temple | Klik altar dengan 2 Rift Shard | The Hollow Sovereign muncul | |
-| 47 | Undangan | Join dengan akun yang belum pernah masuk dunia BurFinal | Satu pesan tentang tiga dunia, hanya sekali | |
-| 48 | Buku | Masuk dengan `/burfinal world enter overworld` | Dapat Wanderer's Guide. Semua halaman terbaca, tidak ada teks yang terpotong, dan tautannya bisa diklik | |
-| 49 | Panah | Klik salah satu bangunan di buku, atau klik kanan ke udara dengan Rift Shard | Panah di atas hotbar menunjuk ke arah yang benar sampai tiba | |
-| 50 | Beban pencarian | Saat panah mencari bangunan yang jauh, lihat `/mspt` | Server tidak berhenti terasa | |
-| 51 | Prasasti | `/burfinal structure locate void_gate_ruins`, lalu klik batunya | Teksnya muncul di chat dan masuk ke halaman terakhir buku | |
-| 52 | Buku BurEnchant | Buka sekitar 10 peti **baru** | Kira-kira setengahnya berisi satu buku, lebih sering di bangunan yang langka | |
+| 45 | The altar of the Null Temple is back | In the same world as last time (seed 11): `/burfinal dungeon enter null_temple` | The altar and the sign "Altar" are there, and `2 × Rift Shard` is written on it. The console says `burfinal:null_temple ... is whole again` | |
+| 46 | Fight in the Null Temple | Click the altar with 2 Rift Shards | The Hollow Sovereign appears | |
+| 47 | Invitation | Join with an account that has never been in a BurFinal world | One message about the three worlds, only once | |
+| 48 | Book | Enter with `/burfinal world enter overworld` | You get the Wanderer's Guide. Every page is readable, no text is cut off, and the links can be clicked | |
+| 49 | Arrow | Click one of the buildings in the book, or right-click the air with a Rift Shard | The arrow above the hotbar points in the right direction until you arrive | |
+| 50 | Load of a search | While the arrow searches for a building far away, look at `/mspt` | The server never noticeably stops | |
+| 51 | Inscription | `/burfinal structure locate void_gate_ruins`, then click the stone | The text appears in the chat and on the last pages of the book | |
+| 52 | BurEnchant books | Open about 10 **new** chests | About half of them contain a book, more often in rare buildings | |
 
-### H. Bangunan dan beban server (30 menit, baru di 0.12.0)
+### H. Buildings and server load (30 minutes, new in 0.12.0)
 
-Bangunan di chunk yang **sudah pernah dibuat** hanya diperbaiki kalau belum lama didatangi pemain. Untuk melihat hasil yang sebenarnya, pakai folder dunia baru
-(`level-seed=11`), atau pergi ke daerah yang belum pernah dibuka.
+Buildings in chunks that **have already been generated** are only repaired if players have not spent long there. To see the real result, use a new world folder
+(`level-seed=11`), or go to an area that nobody has visited yet.
 
-| # | Yang dicek | Caranya | Lulus jika | Hasil |
+| # | What to check | How | Passed if | Result |
 |---|---|---|---|---|
-| 53 | Mencari bangunan | `/burfinal structure locate null_temple`, sambil melihat `/mspt` | Tidak ada lonjakan, dan titiknya tepat di bangunannya | |
-| 54 | Membangun dan menghapus | `/burfinal structure spawn worldtree_hollow` di tempat luas, lalu `/burfinal structure remove <instance>` | Bangunan muncul sedikit demi sedikit, server tetap lancar, dan tanahnya kembali | |
-| 55 | Beban BurFinal | `/burfinal status` setelah bermain beberapa menit | `Time per tick` hanya beberapa milidetik, dan console tidak menulis peringatan tentang waktu per tick | |
-| 56 | Tempat tidur | Di Nether: `/burfinal structure locate lost_expedition_station` | Semua tempat tidur utuh. Di bangunan lama, yang tinggal setengah hilang | |
-| 57 | Batu prasasti | Lodestone di `broken_portal_nexus` | Ada papan "Inscription", dan ceritanya muncul saat diklik. Ini memang bukan altar | |
-| 58 | 8 dungeon | `/burfinal dungeon enter` untuk `null_temple`, `the_outer_dark_citadel`, `heart_of_the_end_sanctum`, `solar_crucible`, `the_first_flame_sanctum`, `crystalheart_sanctum`, `skygrave_citadel`, `the_drowned_dominion` | Di semuanya: pintunya terbuka, altarnya ada, dan boss-nya bisa dipanggil | |
-| 59 | Pintu bangunan | 5 bangunan mana saja di lereng atau gunung | Bisa masuk tanpa menggali, dan tidak ada tanah atau pohon di dalam ruangan | |
+| 53 | Searching for a building | `/burfinal structure locate null_temple`, while watching `/mspt` | No spike, and the position is exactly at the building | |
+| 54 | Building and removing | `/burfinal structure spawn worldtree_hollow` in a wide place, then `/burfinal structure remove <instance>` | The building appears bit by bit, the server keeps running smoothly, and the ground comes back | |
+| 55 | Load of BurFinal | `/burfinal status` after playing for a few minutes | `Time per tick` is only a few milliseconds, and the console has no warning about the time per tick | |
+| 56 | Beds | In the Nether: `/burfinal structure locate lost_expedition_station` | All beds are complete. In old buildings, half beds are gone | |
+| 57 | Inscription stone | The lodestone in `broken_portal_nexus` | There is a sign "Inscription", and the story appears when you click it. It is not meant to be an altar | |
+| 58 | 8 dungeons | `/burfinal dungeon enter` for `null_temple`, `the_outer_dark_citadel`, `heart_of_the_end_sanctum`, `solar_crucible`, `the_first_flame_sanctum`, `crystalheart_sanctum`, `skygrave_citadel`, `the_drowned_dominion` | In all of them: the door is open, the altar is there, and the boss can be summoned | |
+| 59 | Doors of buildings | Any 5 buildings on a slope or mountain | You can get in without digging, and there is no earth or tree inside the rooms | |
 
-Yang paling penting kalau waktunya sedikit: **53, 54, 55, 58, 59**, lalu 45, 46, 48, 49, dan 52.
+Most important if there is little time: **53, 54, 55, 58, 59**, then 45, 46, 48, 49, and 52.
 
 ---
 
-## Versi 0.1.0 (Proof of Concept)
+## Version 0.1.0 (proof of concept)
 
-**Kesimpulan pemilik proyek: lulus uji coba.** Kolom catatan ditulis dari tiga screenshot dan `latest.log`
-(server menyala pukul 17:40) yang dikirim pemilik proyek. Yang masih tersisa: warna langit dan Purpur.
+**Conclusion of the project owner: passed.** The notes were written from three screenshots and the `latest.log`
+(server started at 17:40) that the project owner sent. Still open at that time: the sky color and Purpur.
 
-- Tanggal: 30 Desember 2026
+- Date: December 30, 2026
 - BurFinal: 0.1.0
 - Paper 1.21.11 build: 133 (`55000b1`), Linux
 - Java: 21.0.13 (Azul Zulu)
-- Seed: belum dicatat
-- Plugin lain di server: Akashic, BurCore, BurEnchant, BurPath, ResourcePackManager
-- Client: memakai shader
+- Seed: not recorded
+- Other plugins on the server: Akashic, BurCore, BurEnchant, BurPath, ResourcePackManager
+- Client: with shaders
 
-| # | Yang dicek | Hasil (lulus / gagal) | Catatan, koordinat, screenshot |
+| # | What to check | Result (passed / failed) | Notes, coordinates, screenshots |
 |---|---|---|---|
-| 1 | Plugin dimuat | lulus | BurFinal hijau di `/plugins`, bersama 5 plugin lain |
-| 2 | Datapack ditemukan | lulus | Log: `Found the embedded datapack BurFinal/worldgen (COMPATIBLE)` |
-| 3 | Datapack enabled | lulus | Log: `[OK] Datapack enabled` |
-| 4 | Biome terdaftar | lulus | Log: `[OK] Biome registered: burfinal:void_wastes`. HUD client menulis "Void Wastes" |
-| 5 | Biome ada di dunia baru | lulus | Terlihat di sekitar X 102 Z 55 dan X 337 Z 171, tanah blackstone. Langit terlihat biru, kemungkinan karena shader. Langit ungu dicek belakangan |
-| 6 | Terrain feature muncul sendiri | lulus | Banyak batu miring dengan retakan ungu di kedua lokasi |
-| 7 | Structure muncul sendiri | lulus | Obelisk dengan 4 pilar, menapak di tanah, di dekat kedua lokasi |
-| 8 | Console tanpa error kritis | lulus | Tidak ada `ERROR` di log, dan tidak ada `WARN` dari BurFinal atau worldgen. Semua baris laporan BurFinal `[OK]` |
-| 9 | Tetap ada setelah restart | lulus | Dikonfirmasi pemilik proyek. Log: `[OK] World burfinal:poc loaded` |
-| 10 | Performa wajar | lulus | TPS 20,0 (15 menit: 19,96). Tick dalam 1 menit: median 1,1 ms, 95% di bawah 3,1 ms, terlama 30,1 ms |
+| 1 | The plugin is loaded | passed | BurFinal is green in `/plugins`, together with 5 other plugins |
+| 2 | The datapack is found | passed | Log: `Found the embedded datapack BurFinal/worldgen (COMPATIBLE)` |
+| 3 | The datapack is enabled | passed | Log: `[OK] Datapack enabled` |
+| 4 | The biome is registered | passed | Log: `[OK] Biome registered: burfinal:void_wastes`. The client HUD says "Void Wastes" |
+| 5 | The biome is in the new world | passed | Seen around X 102 Z 55 and X 337 Z 171, with blackstone ground. The sky looks blue, probably because of the shaders. The purple sky is checked later |
+| 6 | The terrain feature appears by itself | passed | Many leaning rocks with purple cracks at both places |
+| 7 | The structure appears by itself | passed | An obelisk with 4 pillars, standing on the ground, near both places |
+| 8 | No critical errors in the console | passed | No `ERROR` in the log, and no `WARN` from BurFinal or worldgen. Every line of BurFinal's report is `[OK]` |
+| 9 | Still there after a restart | passed | Confirmed by the project owner. Log: `[OK] World burfinal:poc loaded` |
+| 10 | Reasonable performance | passed | TPS 20.0 (15 minutes: 19.96). Ticks within 1 minute: median 1.1 ms, 95% below 3.1 ms, longest 30.1 ms |
 
-Purpur 1.21.11 (terpisah dari Paper): belum diuji.
+Purpur 1.21.11 (separate from Paper): not tested yet.
