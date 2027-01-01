@@ -17,7 +17,7 @@ Hasil di game ada di [HASIL-UJI-MANUAL.md](HASIL-UJI-MANUAL.md).
 
 ### Unit dan integrasi
 
-`gradlew build`: BUILD SUCCESSFUL, **229 tes di 39 class, 0 gagal, 0 dilewati**. Tes yang dilewati dihitung sebagai gagal.
+`gradlew build`: BUILD SUCCESSFUL, **231 tes di 39 class, 0 gagal, 0 dilewati**. Tes yang dilewati dihitung sebagai gagal.
 
 | Bagian | Yang dibuktikan |
 |---|---|

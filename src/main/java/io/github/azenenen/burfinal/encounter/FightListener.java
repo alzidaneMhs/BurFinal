@@ -88,6 +88,11 @@ public final class FightListener implements Listener {
         return dealing;
     }
 
+    /** The same, if this is who it is dealt to. Somebody who is hit can hit back at once, and that is no skill. */
+    public Damage dealingTo(Entity target) {
+        return target.equals(victim) ? dealing : null;
+    }
+
     /** BurCore has already applied what protects the boss from the hit that is being calculated. */
     public void reduced() {
         reduced = true;

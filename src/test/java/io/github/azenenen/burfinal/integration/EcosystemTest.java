@@ -18,7 +18,9 @@ import io.github.azenenen.burenchant.api.BurEnchantApi;
 import io.github.azenenen.burfinal.Game;
 import io.github.azenenen.burfinal.api.ApiException;
 import io.github.azenenen.burfinal.api.BurFinalApi;
+import io.github.azenenen.burfinal.combat.DamageTag;
 import io.github.azenenen.burfinal.config.Content;
+import io.github.azenenen.burfinal.encounter.Encounters;
 import io.github.azenenen.burfinal.loot.LootService;
 import io.github.azenenen.burpath.api.BurPathApi;
 import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
@@ -38,6 +40,9 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -248,6 +253,41 @@ class EcosystemTest {
         var skill = received.getFirst();
         assertEquals(Optional.of(BurKeys.parse(BOSS)), skill.boss());
         assertFalse(skill.tags().isEmpty());
+    }
+
+    /** Some enchantments hit back at once, while the skill is still being dealt. That answer is not part of the skill. */
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void hittingBackDuringASkillIsNotPartOfTheSkill(boolean withBurCore) {
+        start(withBurCore ? List.of("BurCore") : List.of(), replace("bosses/mini/null_herald.yml", "damage-cap: {enabled: true, ", "damage-cap: {enabled: false, "));
+        var player = fighter();
+        try {
+            game.api().spawnBoss(BOSS, game.ground(0, 0));
+        } catch (ApiException exception) {
+            throw new AssertionError(exception);
+        }
+        assertTrue(game.until(() -> !game.api().activeBosses().isEmpty()));
+        var entity = (LivingEntity) game.server.getEntity(game.api().activeBosses().iterator().next().entity());
+        var fights = game.<Encounters>part("encounters").listener();
+        var answers = new ArrayList<Double>();
+        game.server.getPluginManager().registerEvents(new Listener() {
+            @EventHandler(ignoreCancelled = true)
+            public void onDamage(EntityDamageEvent event) {
+                // The boss resists half of this kind, but nothing of a blow.
+                if (event.getEntity().equals(player) && fights.dealing() != null && fights.dealing().tags().contains(DamageTag.VOID)) {
+                    var before = health();
+                    entity.setNoDamageTicks(0);
+                    entity.damage(20, player);
+                    answers.add(before - health());
+                }
+            }
+        }, MockBukkit.createMockPlugin("Reflecting"));
+        for (int i = 0; i < 1200 && answers.isEmpty(); i++) {
+            player.setHealth(20);
+            player.teleport(game.ground(6, 0));
+            game.run(1);
+        }
+        assertEquals(20, answers.getFirst(), 1e-6);
     }
 
     @Test

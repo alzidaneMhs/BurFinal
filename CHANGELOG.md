@@ -10,6 +10,9 @@ Buildings, checked with the real engine of Minecraft: all 152 kinds, in the land
 - Lava and water in Lavafall Citadel and Hanging Garden Sanctuary no longer run out.
 - Buildings in existing worlds are still recognized. Those that nobody has visited yet are brought up to date when somebody comes closer.
 
+Together with BurCore, damage that a player throws back at a boss during one of its skills, for example with the enchantment Reflect, no longer counts as the same kind as the
+skill. Bosses that resist their own element took less of it, or nothing.
+
 The server no longer has to wait for the plugin.
 
 - Searching for a structure is calculated from the seed. `/locate` of Minecraft stops the server for up to a second and more. This concerns `structure locate`, `dungeon enter` and the

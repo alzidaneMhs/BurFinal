@@ -74,7 +74,7 @@ final class BurCoreHook implements DamageContributor {
         }
         var listener = encounters.listener();
         listener.boss(scene.victim()).or(() -> scene.attacker().flatMap(listener::boss)).ifPresent(boss -> details.boss(BurKeys.parse(boss.definition().id())));
-        var skill = listener.dealing();
+        var skill = listener.dealingTo(scene.victim());
         if (skill != null) {
             skill.tags().forEach(tag -> TAGS.forEach((name, own) -> {
                 if (own == tag) {
